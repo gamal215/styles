@@ -31,7 +31,8 @@
 <script>
 const W=560,H=330;
 const STYLES=[
- {id:"brushland",name:"Brushland (دراسة)",src:"من ريل Brushland نفسه — دراسة، مش فن اللعبة الأصلية",meta:"سيلويت أسود صلب على أرض ترابية، بالِت مقفول ٦ ألوان، فرشاة جافة على الأرض، rim دافي من الشمس، مفيش تدرّج جوه السيلويت.",sw:["#14100F","#2A2118","#4A4239","#96755E","#D4B79D","#E8A33C"],draw:drawBrushlandReel},
+ {id:"brushland",name:"Brushland (دراسة)",src:"من ريل Brushland نفسه (Transhuman Design) — دراسة، مش فن اللعبة الأصلية",meta:"أيزومترك مرسوم بالفرشاة: ميّة تركواز #78B5BD، عشب فاتح #CCDCB8، صنوبر #2F5655، أسقف سليت #5C8E8C، جدران كريمي، ورد بلدي #E8A9B8 — مفيش خطوط، ظل تلامس ناعم، مفيش أسود ولا أبيض صريح.",sw:["#78B5BD","#317E89","#CCDCB8","#9AB397","#2F5655","#5C8E8C","#E8A9B8"],draw:drawBrushlandPastel},
+ {id:"soundoffury",name:"The Sound of Fury (دراسة)",src:"من ريل Indie Game Joe — اللعبة The Sound of Fury لـ games by wojtek — دراسة، مش فن اللعبة الأصلية",meta:"سيلويت أسود صلب على أرض ترابية، بالِت مقفول ٦ ألوان، فرشاة جافة على الأرض، rim دافي من الشمس، مفيش تدرّج جوه السيلويت.",sw:["#14100F","#2A2118","#4A4239","#96755E","#D4B79D","#E8A33C"],draw:drawSoundOfFury},
  {id:"ink",name:"ميدان الحبر",meta:"حبر مسطّح: تعبئة فلات + حد #2b2118 + hatching شمال-فوق + هالة حوالين الشمس.",sw:["#bfe0ee","#f2ecc9","#e0b83b","#9fb84a","#d8588a","#c0563b","#2b2118"],draw:drawInk},
  {id:"noir",name:"strutf-noir",meta:"واجهة شبه سودة: #121114 خلفية، #1F2220 أسطح، #2E2D2C حدود، ولمعة ليموني واحدة بس.",sw:["#121114","#151619","#1F2220","#2E2D2C","#686C5A","#FFFFFF","#D3FD37"],draw:drawNoir},
  {id:"fishing",name:"لعبة الصيد (coast)",meta:"كاميرا ٥٨° تحت الأفق وعدسة ضيقة، مفيش سما — المية والجزيرة بس. ظل بني دافي ١٧٪ مبلور ٣-٥px، ومفيش أسود ولا أبيض صريح (أغمق #324934، أفتح #EAF6EF).",sw:["#4CCDB0","#55C6A7","#71C5A1","#EAF6EF","#EDE0BC","#E3D3A8","#C9B98C","#B08A57","#9A7548","#6E563B","#9CBC74","#567E47","#4D6547","#324934"],draw:drawFishing}
@@ -358,8 +359,44 @@ const EXTRA=[
   o:{p:{sky:["#8E9AA8","#C6CFD6"],hill1:"#F0EBE3",hill2:"#A9AFBF",ground:"#F0EBE3",sun:"#E8B04A",house:{wall:"#A27D5F",roof:"#342B31",dark:"#8C5B44"},tree:{trunk:"#4A4239",leaf:"#4A4239",leaf2:"#342B31"},figure:"#342B31"},outline:null,lw:0,texture:"pixel",pixelPal:[[52,43,49],[169,175,191],[240,235,227],[162,125,95],[142,154,168],[232,176,74]]}}
 ];
 
-/* ---------- Brushland, measured off the reel (r6): hard black silhouettes on dry ground ---------- */
-function drawBrushlandReel(cv){
+/* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
+function drawBrushlandPastel(cv){
+  styleDraw(cv,{p:{sky:["#DCEBEA","#C9DEDB"],hill1:"#CCDCB8",hill2:"#9AB397",ground:"#78B5BD",sun:"#F2E6C8",
+    house:{wall:"#E6DCC4",roof:"#5C8E8C",dark:"#8C6A4F"},tree:{trunk:"#6E5A46",leaf:"#E8A9B8",leaf2:"#B49BD0"},figure:"#3E5A55"},
+    outline:null,lw:0,extra:(g,S)=>{
+      const H0=S.horizon;
+      g.fillStyle="#78B5BD";g.fillRect(0,H0,W,H-H0);
+      g.save();g.globalAlpha=0.35;g.fillStyle="#317E89";g.fillRect(0,H0,W,12);g.restore();
+      const cx=(S.house.x+S.house.w/2+S.tree.x)/2, cy=S.house.y+20;
+      g.fillStyle="#9AB397";g.beginPath();g.ellipse(cx,cy+10,258,92,0,0,Math.PI*2);g.fill();
+      g.fillStyle="#CCDCB8";g.beginPath();g.ellipse(cx,cy,244,78,0,0,Math.PI*2);g.fill();
+      g.fillStyle="#DCEBEA";
+      for(let i=0;i<520;i++){const x=Math.random()*W,y=H0+Math.random()*(H-H0);
+        if(((x-cx)/258)**2+((y-cy)/92)**2<1.12)continue;
+        g.globalAlpha=0.18+Math.random()*0.45;g.fillRect(x,y,2,1.3)}
+      g.globalAlpha=1;
+      const h=S.house;
+      g.fillStyle="#E6DCC4";housePath(g,h);g.fill();
+      g.fillStyle="#8C6A4F";g.fillRect(h.x+h.w*0.46,h.y-h.h*0.55,h.w*0.1,h.h*0.55);
+      g.fillStyle="#5C8E8C";g.beginPath();g.moveTo(h.x-12,h.y-h.h+2);g.lineTo(h.x+h.w/2,h.y-h.h-h.roof);g.lineTo(h.x+h.w+12,h.y-h.h+2);g.closePath();g.fill();
+      g.fillStyle="#3E6B70";g.fillRect(h.x-12,h.y-h.h+2,h.w+24,5);
+      const t=S.tree;
+      g.fillStyle="#6E5A46";g.fillRect(t.x-6,t.y-t.h,12,t.h);
+      g.fillStyle="#E8A9B8";g.beginPath();g.ellipse(t.x,t.y-t.h-8,t.r,t.r*0.9,0,0,Math.PI*2);g.fill();
+      g.fillStyle="#B49BD0";g.beginPath();g.ellipse(t.x+t.r*0.45,t.y-t.h+2,t.r*0.62,t.r*0.6,0,0,Math.PI*2);g.fill();
+      g.fillStyle="#F2C6D2";g.beginPath();g.ellipse(t.x-t.r*0.3,t.y-t.h-18,t.r*0.5,t.r*0.42,0,0,Math.PI*2);g.fill();
+      g.fillStyle="#3E5A55";figurePath(g,S.figure);g.fill();
+      for(let i=0;i<260;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
+        const x=cx+Math.cos(a)*244*r,y=cy+Math.sin(a)*78*r;
+        g.globalAlpha=0.5;g.fillStyle=Math.random()<0.72?"#9AB397":"#CCDCB8";g.fillRect(x,y,3,2)}
+      g.globalAlpha=0.9;g.fillStyle="#E8D06A";
+      for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());
+        const x=cx+Math.cos(a)*244*r,y=cy+Math.sin(a)*78*r;g.fillRect(x,y,2,2)}
+      g.globalAlpha=1;
+    }});
+}
+/* ---------- The Sound of Fury, measured off the reel (r6): hard black silhouettes on dry ground ---------- */
+function drawSoundOfFury(cv){
   styleDraw(cv,{p:{sky:["#BFC9BE","#E3E6DA"],hill1:"#8C8262",hill2:"#6E6A4C",ground:"#96755E",sun:"#E8D9B0",
     house:{wall:"#D4B79D",roof:"#4A4239",dark:"#8C5B44"},tree:{trunk:"#2A2118",leaf:"#2A2118",leaf2:"#14100F"},figure:"#14100F"},
     outline:null,lw:0,extra:(g,S)=>{
