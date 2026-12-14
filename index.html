@@ -117,12 +117,39 @@
 .cell.s28{padding:0;background:#EFE3C8;border:0;border-radius:0;box-shadow:inset 0 0 0 3px #2E4A3A,inset 0 0 0 7px #EFE3C8,inset 0 0 0 8px #C9A227}
 .cell.s28 h2{font-family:"Copperplate",Georgia,serif;font-size:17px;letter-spacing:3px;color:#2E4A3A;padding:16px 18px 0;text-align:center}
 .cell.s28 .meta,.cell.s28 .src{color:#5C6B52;padding:0 18px 10px;text-align:center}
+
+.cell.s29{padding:0;background:#E9E9EA;border:0;border-radius:10px}
+.cell.s29 h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:800;letter-spacing:.5px;color:#1A1A1A;padding:14px 14px 2px}
+.cell.s29 .meta,.cell.s29 .src{color:#5A5A5E;padding:0 14px 10px}
+.cell.s30{padding:0;background:#FF5935;border:0;border-radius:0}
+.cell.s30 h2{font-family:"Arial Black",Impact,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:-.5px;color:#32130C;padding:12px 14px 0}
+.cell.s30 .meta,.cell.s30 .src{color:#6E2617;padding:0 14px 10px;font-weight:600}
+.cell.s31{padding:0;background:#0E0E0E;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px #262627}
+.cell.s31 h2{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:1px;color:#F2F2F2;padding:14px 16px 2px}
+.cell.s31 h2::after{content:"";display:block;width:46px;height:3px;background:#58E0B0;margin-top:8px}
+.cell.s31 .meta,.cell.s31 .src{color:#8A8A8C;padding:0 16px 10px}
+.cell.s32{padding:0;background:#606F6B;border:0;border-radius:6px}
+.cell.s32 h2{font-family:Georgia,serif;font-size:18px;letter-spacing:.5px;color:#EEF1E6;padding:14px 16px 2px}
+.cell.s32 .meta,.cell.s32 .src{color:#C9D3CE;padding:0 16px 10px}
+.cell.s33{padding:0;background:linear-gradient(#F2F0EE 0 52%,#2A2320 52% 100%);border:0;border-radius:8px}
+.cell.s33 h2{font-family:Georgia,serif;font-size:18px;color:#1E1A18;padding:14px 16px 2px}
+.cell.s33 .meta{color:#4A4442;padding:0 16px 10px}
+.cell.s33 .src{color:#D6CFCB;padding:0 16px 10px}
+#toolbox{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+#toolbox h2{font-size:15px;margin-bottom:8px}
+#toolbox .tool{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;color:var(--dim);line-height:1.7;padding:8px 0;border-bottom:1px dashed #26262A}
+#toolbox .tool a{color:var(--accent);text-decoration:none;font-weight:700}
+#toolbox .tag{font-size:10.5px;color:var(--bg);background:var(--accent);border-radius:99px;padding:1px 7px}
 </style>
 </head>
 <body>
 <h1>مكتبة الستايلات <span class="badge">مقارنة</span></h1>
 <div class="sub">نفس المشهد بالظبط — سما، تلال، بيت، شجرة، أرضية، شخص، ومصدر نور واحد — مرسوم بنفس الهندسة في كل ستايل. الستايلات خيارات متساوية للمقارنة والاختيار، مفيش ستايل افتراضي مفروض.</div>
 <div class="grid" id="grid"></div>
+<div id="toolbox">
+  <h2>صندوق أدوات مجاني</h2>
+  <div class="tool"><a href="https://github.com/JDhruv14/line-art-animation" target="_blank" rel="noopener">line-art-animation</a><span class="tag">MIT</span><span>مكتبة TypeScript + SVG بترسم مشاهد خطية متحركة (بيت، شجر، عربية، ناس بتمشي) بنهاري وليلي — كريمي #DAC4AE / #E8DBCB على #11141C. مجاني، يصلح لحكايات والشورتس.</span></div>
+</div>
 <div class="foot">نفس الهندسة بالضبط في كل الستايلات (نفس الإحداثيات ونفس العناصر). اللي بيتغير هو اللون والحدود والإضاءة والتظليل.</div>
 <script>
 const W=560,H=330;
@@ -456,7 +483,12 @@ const EXTRA=[
  {id:"zellige",name:"زليج إسلامي (نجوم وتماسك)",src:"بانل زليج: نجوم ثمانية متكرّرة ومربعات بينها، ميدالية كبيرة في النص، إطار دهب",meta:"زليج: لازورد #1B3A6B، تركواز #2E8C8C، كريمي #EFE6D2، طيني #B4653A، دهب #D9A441، خط #12203A — تماسك هندسي بحت، صفر تظليل، كل الخطوط 1.5px.",sw:["#1B3A6B","#2E8C8C","#EFE6D2","#B4653A","#D9A441"],draw:drawZellige,shell:"s25"},
  {id:"khatt",name:"خط عربي (بوستر كوفي)",src:"بوستر بخط عربي عريض على أخضر غامق، إطار هندسي كوفي، وقرص دهب صغير",meta:"خط عربي: أخضر #0E2A22، دهب #D9A441، كريمي #F2E6C8 — حرف واحد كبير هو البطل، إطار من مربعات، صفر تدرّج، صفر ظل.",sw:["#0E2A22","#D9A441","#F2E6C8"],draw:drawKhatt,shell:"s26"},
  {id:"y2k",name:"Y2K كروم (هولوجرام)",src:"شكل كروم لامع على أرضية بنفسجي، تدرّج قزحي، نجوم لامعة ووهج عدسة",meta:"Y2K: كروم #FFFFFF→#C9D6E8→#6E7FA8→#2B2F4A، خلفية #141233→#2B2F4A، قزحية #FF5AC8/#5AD8FF بـoverlay، نجوم ٤ رؤوس — لمعة عالية جدًا وصفر خطوط.",sw:["#FFFFFF","#C9D6E8","#6E7FA8","#2B2F4A","#FF5AC8","#5AD8FF"],draw:drawY2K,shell:"s27"},
- {id:"nouveau",name:"Art Nouveau (قوس ونبات)",src:"بروفايل ستايل مِتشا جوّه قوس، خصلات شعر بتلتف زي النبات، وإطار زخرفي",meta:"Art Nouveau: كريمي #EFE3C8، أخضر #2E4A3A، دهب #C9A227، طيني #B4645A، أزرق مغبّر #6B7FA8 — خطوط منحنية 2px، هالة دهب، صفر زوايا قايمة.",sw:["#EFE3C8","#2E4A3A","#C9A227","#B4645A","#6B7FA8"],draw:drawNouveau,shell:"s28"}
+ {id:"nouveau",name:"Art Nouveau (قوس ونبات)",src:"بروفايل ستايل مِتشا جوّه قوس، خصلات شعر بتلتف زي النبات، وإطار زخرفي",meta:"Art Nouveau: كريمي #EFE3C8، أخضر #2E4A3A، دهب #C9A227، طيني #B4645A، أزرق مغبّر #6B7FA8 — خطوط منحنية 2px، هالة دهب، صفر زوايا قايمة.",sw:["#EFE3C8","#2E4A3A","#C9A227","#B4645A","#6B7FA8"],draw:drawNouveau,shell:"s28"},
+ {id:"lineup",name:"Lineup (دراسة) — سطح محايد ولون واحد",src:"صفحة متجر: سطح رمادي ٧٧٪، موديل بلونه #785F52، وأكسنت برتقالي واحد بس — مش فن اللعبة الأصلية",meta:"Lineup: #D6D0D2 / #DDDDDF / #E3E3E4 / #EBEBEC / #FAFBFB + #785F52 + برتقالي #F2622E — القاعدة: حاجة واحدة بس بلون، والباقي رمادي. دراسة، مش فن اللعبة الأصلية.",sw:["#FAFBFB","#EBEBEC","#E3E3E4","#DDDDDF","#D6D0D2","#785F52","#F2622E"],draw:drawLineup,shell:"s29"},
+ {id:"fitness",name:"Fitness UI (دراسة) — رقم ورا شكل",src:"شاشة تمرين: أورنج بيملا الكادر، رقم أسود ضخم، وشكل مقصوص جوّه الرقم — مش فن اللعبة الأصلية",meta:"Fitness: #FF5935 25٪ / #7B3121 23٪ / #6E2617 28٪ / #32130C 20٪ — عيلة لون واحدة، الرقم هو الخلفية والشكل مقصوص منه. دراسة، مش فن اللعبة الأصلية.",sw:["#FF5935","#7B3121","#6E2617","#32130C"],draw:drawFitness,shell:"s30"},
+ {id:"pizza",name:"Pizza Delivery UI (دراسة) — أسود ولمسة نعناعية",src:"كارت تتبّع أوردر: أسود ٨٨٪، خط تقدّم ولمسة نعناعية واحدة شايلة المعنى — مش فن اللعبة الأصلية",meta:"Pizza UI: #0E0E0E 44٪ / #0F0E10 31٪ / #262627 13٪ + نعناعي #58E0B0 — الأكسنت الصغير هو اللي بيقول «إيه اللي بيحصل». دراسة، مش فن اللعبة الأصلية.",sw:["#0E0E0E","#0F0E10","#262627","#58E0B0"],draw:drawPizza,shell:"s31"},
+ {id:"pop",name:"Prince of Persia: The Lost Crown (دراسة)",src:"غابة ضباب تركواز، أرض دافية، وشجرة واحدة بيضا مضيئة، كاميرا 2.5D جانبية بميل بسيط — مش فن اللعبة الأصلية",meta:"PoP: ضباب #A6C0BB / #8A9385 / #606F6B، أرض #826E4D / #4D483B، نقطة تركيز #EEF1E6 — دافئ تحت بارد، ونقطة بيضا واحدة بس. دراسة، مش فن اللعبة الأصلية.",sw:["#A6C0BB","#8A9385","#606F6B","#826E4D","#4D483B","#EEF1E6"],draw:drawPop,shell:"s32"},
+ {id:"onecolor",name:"قاعدة اللون الواحد (مبدأ ألوان)",src:"سطح غالب ٧٧٪ + لون مشبع واحد شايل المعنى + غوامق متلوّنة مش رمادية — الكرسي الأحمر هو الحاجة الوحيدة المشبعة",meta:"مبدأ: سطح #E7E5E2 بياخد ~٧٧٪ من الكادر، لون واحد مشبع #E2453A بيسحب العين على طول، والغامق #2A2320 بنّي مش رمادي محايد — تلات أدوار، مفيش رابع.",sw:["#E7E5E2","#CFCCC8","#E2453A","#2A2320","#4A4038"],draw:drawOneColor,shell:"s33"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -1862,6 +1894,184 @@ function drawNouveau(cv){                  // art nouveau: profile in an arch, w
     g.beginPath();g.arc(x,H-26,10,Math.PI+0.2,Math.PI*2-0.2);g.stroke()}
   g.strokeStyle=blue;g.lineWidth=1.2;g.strokeRect(30,30,W-60,H-60);
 }
+
+/* ---------- batch 9: colour-led UI studies + one-colour principle ---------- */
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);
+  g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
+function drawLineup(cv){                   // Lineup: neutral surface, one coloured subject, one orange accent
+  const g=cv.getContext("2d");
+  const n1="#D6D0D2",n2="#DDDDDF",n3="#E3E3E4",n4="#EBEBEC",n5="#FAFBFB",brown="#785F52",orange="#F2622E",ink="#1A1A1A";
+  g.fillStyle=n4;g.fillRect(0,0,W,H);
+  // page header
+  g.fillStyle=n1;g.fillRect(24,18,86,8);g.fillRect(24,32,54,6);
+  g.fillStyle=n2;g.fillRect(W-150,18,126,22);
+  // product card (white) with photo area (light grey)
+  g.fillStyle=n5;rrect(g,24,60,300,244,12);g.fill();
+  g.fillStyle=n2;rrect(g,34,70,280,150,8);g.fill();
+  // the model: the only thing in colour
+  g.fillStyle=brown;
+  g.beginPath();g.arc(174,108,17,0,7);g.fill();                       // head
+  g.beginPath();g.moveTo(152,128);g.quadraticCurveTo(174,118,196,128);g.lineTo(200,196);g.lineTo(148,196);g.closePath();g.fill(); // hoodie
+  g.fillRect(156,196,16,26);g.fillRect(180,196,16,26);                // legs
+  g.fillStyle="#5E4A40";g.fillRect(154,222,20,8);g.fillRect(178,222,20,8);
+  // price + name bars
+  g.fillStyle=n1;g.fillRect(34,232,120,9);g.fillRect(34,248,74,7);
+  // the single orange accent: the shop button
+  g.fillStyle=orange;rrect(g,34,266,120,26,13);g.fill();
+  g.fillStyle=n5;g.fillRect(50,276,88,6);
+  // thumbnails: one selected with an orange ring
+  for(let i=0;i<4;i++){const x=190+i*32;g.fillStyle=n3;rrect(g,x,266,26,26,6);g.fill();
+    if(i===1){g.strokeStyle=orange;g.lineWidth=2.4;rrect(g,x-2,264,30,30,8);g.stroke()}}
+  // right column: spec bars, all grey
+  g.fillStyle=n5;rrect(g,340,60,196,244,12);g.fill();
+  for(let i=0;i<5;i++){g.fillStyle=i===0?n1:n3;g.fillRect(356,80+i*34,i===0?120:150,8);g.fillStyle=n3;g.fillRect(356,94+i*34,96,5)}
+  g.fillStyle=n2;g.fillRect(356,258,164,30);
+}
+function drawFitness(cv){                  // Fitness UI: one hue family, huge numeral, figure cut out of it
+  const g=cv.getContext("2d");
+  const o1="#FF5935",o2="#7B3121",o3="#6E2617",dark="#32130C";
+  g.fillStyle=o1;g.fillRect(0,0,W,H);
+  // the numeral is the background
+  g.fillStyle=dark;g.textAlign="center";g.textBaseline="alphabetic";
+  g.font="900 300px 'Arial Black',Impact,sans-serif";
+  g.fillText("3",W*0.5,H*0.86);
+  // the figure is cut out of the numeral: same fill as the field, dark contour
+  const cx=W*0.5,base=H*0.90;
+  const limbs=[[cx-6,base-104,cx-50,base-162],[cx+6,base-104,cx+50,base-162],
+               [cx-8,base-72,cx-32,base],[cx+8,base-72,cx+32,base]];
+  // outline pass, then the field-colour fill on top: a clean cut-out
+  g.lineCap="round";
+  limbs.forEach(([x1,y1,x2,y2])=>{g.strokeStyle=o3;g.lineWidth=24;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()});
+  g.fillStyle=o3;
+  g.beginPath();g.ellipse(cx,base-96,21,33,0,0,7);g.fill();
+  g.beginPath();g.arc(cx,base-136,17,0,7);g.fill();
+  limbs.forEach(([x1,y1,x2,y2])=>{g.strokeStyle=o1;g.lineWidth=19;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()});
+  g.fillStyle=o1;
+  g.beginPath();g.ellipse(cx,base-96,18,30,0,0,7);g.fill();
+  g.beginPath();g.arc(cx,base-136,14,0,7);g.fill();
+  // UI bits in the darker tints
+  g.fillStyle=dark;g.textAlign="center";g.font="600 16px Arial,sans-serif";
+  g.fillText("Push day",W*0.5,44);
+  g.fillStyle=o2;g.fillRect(60,H-34,W-120,6);
+  g.fillStyle=dark;g.fillRect(60,H-34,(W-120)*0.45,6);
+  g.fillStyle=dark;g.beginPath();g.arc(60+(W-120)*0.45,H-31,6,0,7);g.fill();
+}
+function drawPizza(cv){                    // Pizza UI: near-black, one mint accent carrying the meaning
+  const g=cv.getContext("2d");
+  const k1="#0E0E0E",k2="#0F0E10",k3="#262627",mint="#58E0B0",txt="#F2F2F2";
+  g.fillStyle=k1;g.fillRect(0,0,W,H);
+  g.fillStyle=k2;rrect(g,44,34,W-88,H-68,18);g.fill();
+  g.strokeStyle=k3;g.lineWidth=1.6;rrect(g,44,34,W-88,H-68,18);g.stroke();
+  // header bars
+  g.fillStyle=k3;g.fillRect(68,58,150,9);g.fillRect(68,74,90,7);
+  // scooter icon in grey lines
+  g.strokeStyle="#6E6E70";g.lineWidth=3;g.lineCap="round";
+  g.beginPath();g.arc(120,150,13,0,7);g.stroke();g.beginPath();g.arc(182,150,13,0,7);g.stroke();
+  g.beginPath();g.moveTo(120,150);g.lineTo(148,124);g.lineTo(182,150);g.stroke();
+  g.beginPath();g.moveTo(148,124);g.lineTo(160,110);g.stroke();
+  // a small mint package on the scooter: the one coloured thing
+  g.fillStyle=mint;rrect(g,150,96,26,20,4);g.fill();
+  // progress: grey track, mint fill, mint knob
+  g.fillStyle=k3;g.fillRect(68,200,W-136,4);
+  g.fillStyle=mint;g.fillRect(68,200,(W-136)*0.38,4);
+  g.beginPath();g.arc(68+(W-136)*0.38,202,7,0,7);g.fill();
+  // labels
+  g.fillStyle="#7A7A7C";g.font="500 11px Arial,sans-serif";
+  g.fillText("Confirmed",64,226);g.fillText("Picked up",W*0.44,226);g.fillText("On the way",W-140,226);
+  // the action: a mint pill button (meaning lives here)
+  g.fillStyle=mint;rrect(g,68,248,150,34,17);g.fill();
+  g.fillStyle=k1;g.fillRect(88,262,110,6);
+  // secondary ghost button
+  g.strokeStyle=k3;g.lineWidth=1.6;rrect(g,W-230,248,150,34,17);g.stroke();
+  g.fillStyle=txt;g.globalAlpha=0.5;g.fillRect(W-212,262,100,6);g.globalAlpha=1;
+}
+function drawPop(cv){                      // Prince of Persia: cool fog, warm ground, one burnt-white focus
+  const g=cv.getContext("2d");
+  const fog1="#A6C0BB",fog2="#8A9385",fog3="#606F6B",warm1="#826E4D",warm2="#4D483B",white="#EEF1E6";
+  const sky=g.createLinearGradient(0,0,0,H*0.62);
+  sky.addColorStop(0,fog1);sky.addColorStop(1,fog2);
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  // distant trunks in fog: irregular widths, heights and leans
+  const trunks=[[18,20,0.56],[-10,26,0.50],[104,14,0.44],[150,30,0.52],[232,18,0.40],[300,24,0.50],[360,12,0.42],[420,28,0.54],[500,16,0.46],[548,22,0.52]];
+  trunks.forEach(([x,w,h],i)=>{
+    g.fillStyle=i%2?fog3:fog2;
+    g.beginPath();g.moveTo(x,0);g.lineTo(x+w,0);g.lineTo(x+w+(i%2?8:-8),H*h);g.lineTo(x+(i%2?-6:6),H*h);g.closePath();g.fill();
+    g.fillStyle=fog3;g.beginPath();g.ellipse(x+w/2,H*0.06,44+((i*13)%34),20,0,0,7);g.fill();
+  });
+  // canopy masses hanging into the top of the frame
+  g.fillStyle="rgba(96,111,107,0.85)";
+  for(let i=0;i<6;i++){const x=30+i*98;g.beginPath();g.ellipse(x,10,70+((i*9)%30),34,0,0,7);g.fill()}
+  // fog veil pushing the far trunks back
+  const veil=g.createLinearGradient(0,0,0,H*0.58);
+  veil.addColorStop(0,"rgba(166,192,187,0.55)");veil.addColorStop(0.6,"rgba(166,192,187,0.38)");
+  veil.addColorStop(1,"rgba(166,192,187,0)");
+  g.fillStyle=veil;g.fillRect(0,0,W,H*0.58);
+  // fog bands
+  g.fillStyle="rgba(166,192,187,0.55)";g.fillRect(0,H*0.30,W,H*0.14);
+  g.fillStyle="rgba(166,192,187,0.35)";g.fillRect(0,H*0.44,W,H*0.10);
+  // warm ground: a tilted plane (2.5D side camera, slight downward tilt)
+  g.fillStyle=warm1;g.beginPath();g.moveTo(-20,H*0.60);g.lineTo(W+20,H*0.52);g.lineTo(W+20,H+20);g.lineTo(-20,H+20);g.closePath();g.fill();
+  g.fillStyle=warm2;g.beginPath();g.moveTo(-20,H*0.80);g.lineTo(W+20,H*0.72);g.lineTo(W+20,H+20);g.lineTo(-20,H+20);g.closePath();g.fill();
+  // rock slabs
+  g.fillStyle=fog3;g.beginPath();g.moveTo(0,H*0.62);g.lineTo(96,H*0.56);g.lineTo(140,H*0.68);g.lineTo(40,H*0.74);g.closePath();g.fill();
+  g.fillStyle="#6E7A72";g.beginPath();g.moveTo(W-40,H*0.58);g.lineTo(W+20,H*0.55);g.lineTo(W+20,H*0.72);g.lineTo(W-90,H*0.70);g.closePath();g.fill();
+  // the one focus: a burnt-white glowing tree
+  const tx=W*0.40,ty=H*0.66;
+  const glow=g.createRadialGradient(tx,ty-H*0.22,10,tx,ty-H*0.22,W*0.34);
+  glow.addColorStop(0,"rgba(238,241,230,0.95)");glow.addColorStop(0.45,"rgba(238,241,230,0.45)");
+  glow.addColorStop(1,"rgba(238,241,230,0)");
+  g.fillStyle=glow;g.fillRect(0,0,W,H);
+  g.fillStyle=white;
+  for(let i=0;i<22;i++){const a=i/22*6.28,r=40+((i*13)%5)*13;
+    g.beginPath();g.arc(tx+Math.cos(a)*r*1.35,ty-H*0.26+Math.sin(a)*r*0.60,18+((i*7)%4)*7,0,7);g.fill()}
+  g.fillStyle="rgba(238,241,230,0.75)";
+  g.beginPath();g.ellipse(tx,ty-H*0.30,W*0.19,H*0.075,0,0,7);g.fill();
+  // trunk: warm, glowing rim
+  g.strokeStyle=warm1;g.lineWidth=15;g.lineCap="round";
+  g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(tx-16,ty-70,tx+6,ty-140);g.stroke();
+  g.strokeStyle=white;g.lineWidth=2.4;
+  g.beginPath();g.moveTo(tx+7,ty);g.quadraticCurveTo(tx-8,ty-70,tx+13,ty-138);g.stroke();
+  // character silhouette with a staff, small against the tree
+  const px=W*0.55,py=H*0.78;
+  g.fillStyle=warm2;
+  g.beginPath();g.ellipse(px,py-26,9,20,0,0,7);g.fill();
+  g.beginPath();g.arc(px,py-50,8,0,7);g.fill();
+  g.fillRect(px-8,py-6,6,16);g.fillRect(px+2,py-6,6,16);
+  g.strokeStyle=warm2;g.lineWidth=3;g.beginPath();g.moveTo(px+12,py-58);g.lineTo(px+20,py+6);g.stroke();
+  g.fillStyle=white;g.beginPath();g.arc(px+12,py-60,4,0,7);g.fill();
+  // foreground rocks closing the bottom corners
+  g.fillStyle="#3B3730";
+  g.beginPath();g.moveTo(0,H);g.lineTo(0,H*0.86);g.lineTo(W*0.16,H*0.90);g.lineTo(W*0.24,H);g.closePath();g.fill();
+  g.beginPath();g.moveTo(W,H);g.lineTo(W,H*0.82);g.lineTo(W*0.80,H*0.88);g.lineTo(W*0.72,H);g.closePath();g.fill();
+}
+function drawOneColor(cv){                 // the one-colour principle: 77% surface, one saturated object, tinted darks
+  const g=cv.getContext("2d");
+  const surf="#E7E5E2",surf2="#CFCCC8",accent="#E2453A",dark="#2A2320",dark2="#4A4038";
+  // the dominant surface: a wall taking most of the frame
+  g.fillStyle=surf;g.fillRect(0,0,W,H*0.72);
+  // tinted dark floor (brown-black, not neutral grey)
+  g.fillStyle=dark;g.fillRect(0,H*0.72,W,H*0.28);
+  // a grey mass for depth (still neutral)
+  g.fillStyle=surf2;g.fillRect(0,H*0.52,W,H*0.20);
+  g.fillStyle=dark2;g.fillRect(W*0.06,H*0.60,W*0.26,H*0.12);
+  // the single saturated object
+  const cx=W*0.62,cy=H*0.72;
+  g.fillStyle=accent;
+  g.fillRect(cx-44,cy-56,88,10);                       // seat
+  g.fillRect(cx-44,cy-46,9,50);g.fillRect(cx+35,cy-46,9,50);   // front legs
+  g.fillRect(cx-44,cy-112,9,56);                       // back post
+  g.fillRect(cx-44,cy-112,52,9);                       // top rail
+  g.fillRect(cx+1,cy-104,7,48);                        // second back post
+  g.fillRect(cx-38,cy-70,44,7);                        // back slat
+  // its shadow on the tinted floor (dark, not black)
+  g.fillStyle="rgba(20,14,12,0.55)";g.beginPath();g.ellipse(cx,cy+8,58,10,0,0,7);g.fill();
+  // role chips: surface / accent / dark, in order
+  const chip=(x,c,w)=>{g.fillStyle=c;g.fillRect(x,H-26,w,16)};
+  chip(W-206,surf,58);chip(W-140,accent,58);chip(W-74,dark,58);
+  g.strokeStyle=surf2;g.lineWidth=1;g.strokeRect(W-206.5,H-26.5,58,16);
+}
+
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
