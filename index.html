@@ -13,7 +13,8 @@
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;width:100%}
   .cell{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
   .cell h2{font-size:14px;font-weight:700;padding:12px 14px 0}
-  .cell .meta{color:var(--dim);font-size:11.5px;padding:4px 14px 12px;line-height:1.6}
+  .cell .src{font-size:11px;color:#8b8b96;margin:2px 0 6px;line-height:1.5}
+.meta{color:var(--dim);font-size:11.5px;padding:4px 14px 12px;line-height:1.6}
   canvas{display:block;width:100%;height:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .badge{display:inline-block;font-size:10.5px;color:var(--bg);background:var(--accent);border-radius:99px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
   .todo{border-style:dashed}
@@ -30,7 +31,7 @@
 <script>
 const W=560,H=330;
 const STYLES=[
- {id:"brushland",name:"Brushland",meta:"لوحة دافية: مفتاح دافي من الشمس، ظل بارد، حدود صلبة، رامب ٨ ألوان، rim دهبي على الشخص.",sw:["#0a0812","#1a152a","#382c40","#60443e","#92643e","#c28e50","#e4b878","#f7e4bc"],draw:drawBrushland},
+ {id:"brushland",name:"Brushland (دراسة)",src:"من ريل Brushland نفسه — دراسة، مش فن اللعبة الأصلية",meta:"سيلويت أسود صلب على أرض ترابية، بالِت مقفول ٦ ألوان، فرشاة جافة على الأرض، rim دافي من الشمس، مفيش تدرّج جوه السيلويت.",sw:["#14100F","#2A2118","#4A4239","#96755E","#D4B79D","#E8A33C"],draw:drawBrushlandReel},
  {id:"ink",name:"ميدان الحبر",meta:"حبر مسطّح: تعبئة فلات + حد #2b2118 + hatching شمال-فوق + هالة حوالين الشمس.",sw:["#bfe0ee","#f2ecc9","#e0b83b","#9fb84a","#d8588a","#c0563b","#2b2118"],draw:drawInk},
  {id:"noir",name:"strutf-noir",meta:"واجهة شبه سودة: #121114 خلفية، #1F2220 أسطح، #2E2D2C حدود، ولمعة ليموني واحدة بس.",sw:["#121114","#151619","#1F2220","#2E2D2C","#686C5A","#FFFFFF","#D3FD37"],draw:drawNoir},
  {id:"fishing",name:"لعبة الصيد (coast)",meta:"كاميرا ٥٨° تحت الأفق وعدسة ضيقة، مفيش سما — المية والجزيرة بس. ظل بني دافي ١٧٪ مبلور ٣-٥px، ومفيش أسود ولا أبيض صريح (أغمق #324934، أفتح #EAF6EF).",sw:["#4CCDB0","#55C6A7","#71C5A1","#EAF6EF","#EDE0BC","#E3D3A8","#C9B98C","#B08A57","#9A7548","#6E563B","#9CBC74","#567E47","#4D6547","#324934"],draw:drawFishing}
@@ -298,7 +299,7 @@ function styleDraw(cv,o){
       let r=0,gg=0,b=0,n=0;
       for(let yy=y;yy<Math.min(H,y+px);yy+=2)for(let xx=x;xx<Math.min(W,x+px);xx+=2){const i=(yy*W+xx)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++}
       r/=n;gg/=n;b/=n;
-      const pal=[[27,27,47],[62,74,107],[127,168,201],[242,226,179],[192,122,78],[78,122,78]];
+      const pal=o.pixelPal||[[27,27,47],[62,74,107],[127,168,201],[242,226,179],[192,122,78],[78,122,78]];
       let best=pal[0],bd=1e9;
       for(const c of pal){const dd=(c[0]-r)*(c[0]-r)+(c[1]-gg)*(c[1]-gg)+(c[2]-b)*(c[2]-b);if(dd<bd){bd=dd;best=c}}
       g.fillStyle="rgb("+best[0]+","+best[1]+","+best[2]+")";g.fillRect(x,y,px,px);
@@ -352,8 +353,37 @@ const EXTRA=[
     g.strokeStyle="#7FBF6A";const pts=[];for(let i=0;i<=14;i++){const a=i/14*Math.PI*2;pts.push([S.tree.x+Math.cos(a)*S.tree.r,S.tree.y-S.tree.h-6+Math.sin(a)*S.tree.r*0.86])}wob(pts);
     g.strokeStyle="#8C6A4F";wob([[S.tree.x-5,S.tree.y],[S.tree.x-5,S.tree.y-S.tree.h]]);
     g.strokeStyle="#F2B134";wob([[0,S.horizon],[W*0.5,S.horizon+6],[W,S.horizon]]);
-  }}}
+  }}},
+ {id:"witchbrook",name:"Witchbrook شتاء (دراسة)",src:"من ريل Witchbrook الشتوي (Chucklefish) — دراسة، مش فن اللعبة الأصلية",meta:"بكسل ٨px، تلج #F0EBE3 وظلّه البارد #A9AFBF، طوب #A27D5F، أغمق لون #342B31 مش أسود، لمبات دافية #E8B04A، سماء #8E9AA8، شجرة شتوية عريانة #4A4239.",sw:["#342B31","#A9AFBF","#F0EBE3","#A27D5F","#8E9AA8","#E8B04A"],
+  o:{p:{sky:["#8E9AA8","#C6CFD6"],hill1:"#F0EBE3",hill2:"#A9AFBF",ground:"#F0EBE3",sun:"#E8B04A",house:{wall:"#A27D5F",roof:"#342B31",dark:"#8C5B44"},tree:{trunk:"#4A4239",leaf:"#4A4239",leaf2:"#342B31"},figure:"#342B31"},outline:null,lw:0,texture:"pixel",pixelPal:[[52,43,49],[169,175,191],[240,235,227],[162,125,95],[142,154,168],[232,176,74]]}}
 ];
+
+/* ---------- Brushland, measured off the reel (r6): hard black silhouettes on dry ground ---------- */
+function drawBrushlandReel(cv){
+  styleDraw(cv,{p:{sky:["#BFC9BE","#E3E6DA"],hill1:"#8C8262",hill2:"#6E6A4C",ground:"#96755E",sun:"#E8D9B0",
+    house:{wall:"#D4B79D",roof:"#4A4239",dark:"#8C5B44"},tree:{trunk:"#2A2118",leaf:"#2A2118",leaf2:"#14100F"},figure:"#14100F"},
+    outline:null,lw:0,extra:(g,S)=>{
+      // one flat near-black silhouette for everything that matters, ragged brush edge
+      g.fillStyle="#14100F";
+      g.beginPath();g.moveTo(S.house.x-8,S.house.y-S.house.h);g.lineTo(S.house.x+S.house.w/2,S.house.y-S.house.h-S.house.roof);g.lineTo(S.house.x+S.house.w+8,S.house.y-S.house.h);g.closePath();g.fill();
+      housePath(g,S.house);g.fill();
+      const t=S.tree;
+      g.fillRect(t.x-6,t.y-t.h,12,t.h);
+      g.beginPath();g.ellipse(t.x,t.y-t.h-6,t.r,t.r*0.9,0,0,Math.PI*2);g.fill();
+      for(let i=0;i<26;i++){const a=i/26*Math.PI*2;g.beginPath();g.arc(t.x+Math.cos(a)*t.r*0.98,t.y-t.h-6+Math.sin(a)*t.r*0.88,2.2+Math.random()*3,0,Math.PI*2);g.fill()}
+      figurePath(g,S.figure);g.fill();
+      // dry-brush streaks in the dirt
+      g.save();g.globalAlpha=0.20;g.strokeStyle="#2A2118";g.lineWidth=1.5;
+      for(let i=0;i<110;i++){const y=S.horizon+Math.random()*(H-S.horizon),x=Math.random()*W,l=5+Math.random()*22;g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y+Math.random()*2-1);g.stroke()}
+      g.restore();
+      // single warm rim on the sun side
+      g.save();g.globalAlpha=0.55;g.strokeStyle="#E8A33C";g.lineWidth=2.2;
+      g.beginPath();g.ellipse(t.x,t.y-t.h-6,t.r,t.r*0.9,0,Math.PI*1.12,Math.PI*1.72);g.stroke();
+      g.beginPath();g.moveTo(S.house.x+S.house.w/2,S.house.y-S.house.h-S.house.roof);g.lineTo(S.house.x+S.house.w+8,S.house.y-S.house.h);g.stroke();
+      g.restore();
+    }});
+}
+
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,sw:x.sw,draw:(cv)=>styleDraw(cv,x.o)})});
@@ -361,8 +391,9 @@ STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell"+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
+  const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;
-  d.appendChild(h);d.appendChild(m);
+  d.appendChild(h);d.appendChild(m);d.appendChild(sd);
   if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
   d.appendChild(cv);grid.appendChild(d);
   s.draw(cv);
