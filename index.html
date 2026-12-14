@@ -104,6 +104,19 @@
 .cell.s24{padding:0;background:#615B50;border:0;border-radius:4px;box-shadow:inset 0 4px 0 #8A7D6C}
 .cell.s24 h2{font-family:"Arial Narrow",Impact,sans-serif;font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#F0EBE2;padding:16px 14px 2px}
 .cell.s24 .meta,.cell.s24 .src{color:#D8D2C6;padding:0 14px 10px}
+
+.cell.s25{padding:0;background:#1B3A6B;border:0;border-radius:0;box-shadow:inset 0 0 0 6px #1B3A6B,inset 0 0 0 8px #D9A441}
+.cell.s25 h2{font-family:Georgia,serif;font-size:17px;letter-spacing:1px;color:#EFE6D2;padding:14px 16px 2px}
+.cell.s25 .meta,.cell.s25 .src{color:#A9C6D8;padding:0 16px 10px}
+.cell.s26{padding:0;background:#0E2A22;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #D9A441}
+.cell.s26 h2{font-family:"Amiri",Georgia,serif;font-size:20px;letter-spacing:1px;color:#F2E6C8;padding:16px 18px 2px;text-align:center}
+.cell.s26 .meta,.cell.s26 .src{color:#9FBFA8;padding:0 18px 10px;text-align:center}
+.cell.s27{padding:0;background:linear-gradient(160deg,#141233,#2B2F4A 60%,#6E7FA8);border:0;border-radius:14px;overflow:hidden}
+.cell.s27 h2{font-family:"Arial Black",Impact,sans-serif;font-size:19px;letter-spacing:1px;color:#EAF6FF;text-shadow:0 1px 0 #6E7FA8,0 2px 6px rgba(255,90,200,.45);padding:14px 16px 2px}
+.cell.s27 .meta,.cell.s27 .src{color:#B9C6E0;padding:0 16px 10px}
+.cell.s28{padding:0;background:#EFE3C8;border:0;border-radius:0;box-shadow:inset 0 0 0 3px #2E4A3A,inset 0 0 0 7px #EFE3C8,inset 0 0 0 8px #C9A227}
+.cell.s28 h2{font-family:"Copperplate",Georgia,serif;font-size:17px;letter-spacing:3px;color:#2E4A3A;padding:16px 18px 0;text-align:center}
+.cell.s28 .meta,.cell.s28 .src{color:#5C6B52;padding:0 18px 10px;text-align:center}
 </style>
 </head>
 <body>
@@ -439,7 +452,11 @@ const EXTRA=[
  {id:"lastmoon",name:"Last Moon (دراسة) — كاميرا من فوق مايلة",src:"غابة من فوق بميل بسيط، شمس غروب باردة #658AE0/#4D4891، وشخصية صغيرة بفانوس دافي، شريط UI صغير في الكورنر",meta:"Last Moon: #658AE0 24٪ / #4D4891 22٪ / #B98BA5 15٪ / #9E5196 15٪ / #F6EADF 13٪ — ضوء واحد دافي بس (الفانوس)، الباقي بارد، صفر أوتلاین، شجر كورنر مدوّر. — دراسة، مش فن اللعبة الأصلية.",sw:["#658AE0","#4D4891","#B98BA5","#9E5196","#F6EADF"],draw:drawLastMoon,shell:"s21"},
  {id:"lufona",name:"LUFONA: Lior's Nocturne (دراسة) — ضوء واحد",src:"ليل #0B0D1D، ضوء دهبي واحد #D1C681 بيملا الكادر، سيلويت مجنّح جوّاه، وعلامة بوصلة في الكورنر",meta:"LUFONA: #0B0D1D 21٪ + #D1C681 20٪ / #958E66 18٪ / #F1EEC5 11٪ — تباين عالي، مصدر ضوء واحد هو البطل والتهديد، صفر تدرّج برّه الهالة. — دراسة، مش فن اللعبة الأصلية.",sw:["#0B0D1D","#D1C681","#958E66","#F1EEC5"],draw:drawLufona,shell:"s22"},
  {id:"pandora",name:"Legacy of Pandora (دراسة) — حبر وأمفورا",src:"كتل حبر سودا، أمفورا يونانية كريمية، وشريط تدرّج برتقالي — عنوان بخط عريض",meta:"Pandora: #141314 + #040405 47٪ / #68434A 19٪ / #BF8B55 13٪ / #F4C778 13٪ — أسود مسيطر، حواف كريمي، تدرّج برتقالي واحد، صفر تظليل ناعم. — دراسة، مش فن اللعبة الأصلية.",sw:["#141314","#040405","#68434A","#BF8B55","#F4C778"],draw:drawPandora,shell:"s23"},
- {id:"actnormal",name:"Act Normal (دراسة) — طين مات وصورة جماعية",src:"أربع شخصيات طينية واقفة في صف على خلفية خرسانة، مسطرة أطوال ورا، إضاءة استوديو مسطحة",meta:"Act Normal: #615B50 20٪ / #23211C 19٪ / #383832 18٪ / #4E4233 15٪ / #8A7D6C 15٪ / #B0A392 12٪ — تظليل ناعم من غير لمعان، صفر أوتلاین، وقفة مسطحة مسرحية. — دراسة، مش فن اللعبة الأصلية.",sw:["#615B50","#23211C","#383832","#4E4233","#8A7D6C","#B0A392"],draw:drawActNormal,shell:"s24"}
+ {id:"actnormal",name:"Act Normal (دراسة) — طين مات وصورة جماعية",src:"أربع شخصيات طينية واقفة في صف على خلفية خرسانة، مسطرة أطوال ورا، إضاءة استوديو مسطحة",meta:"Act Normal: #615B50 20٪ / #23211C 19٪ / #383832 18٪ / #4E4233 15٪ / #8A7D6C 15٪ / #B0A392 12٪ — تظليل ناعم من غير لمعان، صفر أوتلاین، وقفة مسطحة مسرحية. — دراسة، مش فن اللعبة الأصلية.",sw:["#615B50","#23211C","#383832","#4E4233","#8A7D6C","#B0A392"],draw:drawActNormal,shell:"s24"},
+ {id:"zellige",name:"زليج إسلامي (نجوم وتماسك)",src:"بانل زليج: نجوم ثمانية متكرّرة ومربعات بينها، ميدالية كبيرة في النص، إطار دهب",meta:"زليج: لازورد #1B3A6B، تركواز #2E8C8C، كريمي #EFE6D2، طيني #B4653A، دهب #D9A441، خط #12203A — تماسك هندسي بحت، صفر تظليل، كل الخطوط 1.5px.",sw:["#1B3A6B","#2E8C8C","#EFE6D2","#B4653A","#D9A441"],draw:drawZellige,shell:"s25"},
+ {id:"khatt",name:"خط عربي (بوستر كوفي)",src:"بوستر بخط عربي عريض على أخضر غامق، إطار هندسي كوفي، وقرص دهب صغير",meta:"خط عربي: أخضر #0E2A22، دهب #D9A441، كريمي #F2E6C8 — حرف واحد كبير هو البطل، إطار من مربعات، صفر تدرّج، صفر ظل.",sw:["#0E2A22","#D9A441","#F2E6C8"],draw:drawKhatt,shell:"s26"},
+ {id:"y2k",name:"Y2K كروم (هولوجرام)",src:"شكل كروم لامع على أرضية بنفسجي، تدرّج قزحي، نجوم لامعة ووهج عدسة",meta:"Y2K: كروم #FFFFFF→#C9D6E8→#6E7FA8→#2B2F4A، خلفية #141233→#2B2F4A، قزحية #FF5AC8/#5AD8FF بـoverlay، نجوم ٤ رؤوس — لمعة عالية جدًا وصفر خطوط.",sw:["#FFFFFF","#C9D6E8","#6E7FA8","#2B2F4A","#FF5AC8","#5AD8FF"],draw:drawY2K,shell:"s27"},
+ {id:"nouveau",name:"Art Nouveau (قوس ونبات)",src:"بروفايل ستايل مِتشا جوّه قوس، خصلات شعر بتلتف زي النبات، وإطار زخرفي",meta:"Art Nouveau: كريمي #EFE3C8، أخضر #2E4A3A، دهب #C9A227، طيني #B4645A، أزرق مغبّر #6B7FA8 — خطوط منحنية 2px، هالة دهب، صفر زوايا قايمة.",sw:["#EFE3C8","#2E4A3A","#C9A227","#B4645A","#6B7FA8"],draw:drawNouveau,shell:"s28"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -1669,6 +1686,182 @@ function drawActNormal(cv){                // Act Normal: clay figures, height c
   [0.28,0.42,0.56,0.70].forEach(x=>{g.beginPath();g.ellipse(W*x,H*0.782,28,6,0,0,7);g.fill()});
 }
 
+
+/* ---------- batch 8: zellige, Arabic kufic poster, Y2K chrome, art nouveau ---------- */
+function drawZellige(cv){                  // zellige: 8-fold star tessellation, one big medallion, gold frame
+  const g=cv.getContext("2d");
+  const lapis="#1B3A6B",turq="#2E8C8C",cream="#EFE6D2",terra="#B4653A",gold="#D9A441",line="#12203A";
+  g.fillStyle=lapis;g.fillRect(0,0,W,H);
+  const star=(x,y,r,rot,fill)=>{g.fillStyle=fill;g.beginPath();
+    for(let i=0;i<16;i++){const a=rot+i*Math.PI/8;const rr=i%2?r*0.46:r;
+      const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;i?g.lineTo(px,py):g.moveTo(px,py)}
+    g.closePath();g.fill();g.strokeStyle=line;g.lineWidth=1.4;g.stroke()};
+  const cell=44;
+  for(let ry=-1;ry*cell<H+cell;ry++)for(let cx=-1;cx*cell<W+cell;cx++){
+    const x=cx*cell+(ry%2?cell/2:0),y=ry*cell;
+    star(x,y,cell*0.44,0,cream);
+    // the cross that fills the gap between four stars
+    g.fillStyle=turq;g.beginPath();
+    g.moveTo(x+cell/2,y-cell*0.10);g.lineTo(x+cell*0.62,y);g.lineTo(x+cell/2,y+cell*0.10);g.lineTo(x+cell*0.38,y);g.closePath();g.fill();
+    g.strokeStyle=line;g.lineWidth=1;g.stroke();
+    if((cx+ry)%3===0){g.fillStyle=terra;g.beginPath();g.arc(x,y,cell*0.11,0,7);g.fill()}
+  }
+  // central medallion: a big star over the field
+  const mx=W*0.5,my=H*0.5;
+  g.fillStyle=lapis;g.beginPath();g.arc(mx,my,86,0,7);g.fill();
+  g.strokeStyle=gold;g.lineWidth=2.4;g.beginPath();g.arc(mx,my,86,0,7);g.stroke();
+  star(mx,my,74,Math.PI/8,gold);
+  star(mx,my,50,0,terra);
+  star(mx,my,30,Math.PI/8,cream);
+  g.fillStyle=turq;g.beginPath();g.arc(mx,my,11,0,7);g.fill();
+  // frame
+  g.strokeStyle=gold;g.lineWidth=3;g.strokeRect(9,9,W-18,H-18);
+  g.strokeStyle=cream;g.lineWidth=1;g.strokeRect(15,15,W-30,H-30);
+}
+function drawKhatt(cv){                    // Arabic type poster: one huge word, kufic frame, gold disc
+  const g=cv.getContext("2d");
+  const green="#0E2A22",gold="#D9A441",cream="#F2E6C8";
+  g.fillStyle=green;g.fillRect(0,0,W,H);
+  // kufic frame: a band of squares and short bars
+  const frame=(y0,h)=>{
+    g.fillStyle=gold;g.fillRect(0,y0,W,h);
+    g.fillStyle=green;
+    for(let x=0;x<W;x+=22){g.fillRect(x+4,y0+4,14,h-8)}
+    for(let x=11;x<W;x+=22){g.fillStyle=green;g.fillRect(x,y0+h*0.35,3,h*0.3);g.fillStyle=gold;g.fillRect(x+3,y0+4,0,0)}
+  };
+  frame(0,16);frame(H-16,16);
+  // side rules
+  g.fillStyle=gold;g.fillRect(24,26,2,H-52);g.fillRect(W-26,26,2,H-52);
+  // the word: one huge letterform, the hero of the poster
+  g.save();
+  g.direction="rtl";g.textAlign="center";g.textBaseline="middle";
+  g.fillStyle=gold;
+  g.font="700 132px 'Amiri','Noto Naskh Arabic','Geeza Pro',Georgia,serif";
+  g.fillText("\u0646\u0648\u0631",W*0.5,H*0.47);
+  g.fillStyle=cream;
+  g.font="400 22px 'Amiri','Noto Naskh Arabic',Georgia,serif";
+  g.fillText("\u062E\u0637 \u0643\u0648\u0641\u064A \u0645\u0628\u0646\u064A \u0639\u0644\u0649 \u0634\u0628\u0643\u0629",W*0.5,H*0.70);
+  g.restore();
+  // gold disc with a crescent cut, above the word
+  g.fillStyle=gold;g.beginPath();g.arc(W*0.5,H*0.185,26,0,7);g.fill();
+  g.fillStyle=green;g.beginPath();g.arc(W*0.5+9,H*0.175,22,0,7);g.fill();
+  // small square accents in the corners
+  g.fillStyle=cream;
+  [[34,34],[W-46,34],[34,H-46],[W-46,H-46]].forEach(([x,y])=>{g.fillRect(x,y,12,12)});
+}
+function drawY2K(cv){                      // Y2K: chrome mass, iridescent overlay, sparkles, lens flare
+  const g=cv.getContext("2d");
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#141233");bg.addColorStop(0.55,"#2B2F4A");bg.addColorStop(1,"#6E7FA8");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // chrome torus-ish blob: concentric metallic bands
+  const cx=W*0.5,cy=H*0.52;
+  const chrome=(r0,r1,ry)=>{
+    const mg=g.createLinearGradient(cx-r1,cy-r1*ry,cx+r1,cy+r1*ry);
+    mg.addColorStop(0,"#FFFFFF");mg.addColorStop(0.18,"#C9D6E8");
+    mg.addColorStop(0.38,"#6E7FA8");mg.addColorStop(0.52,"#2B2F4A");
+    mg.addColorStop(0.66,"#C9D6E8");mg.addColorStop(0.82,"#FFFFFF");mg.addColorStop(1,"#6E7FA8");
+    g.fillStyle=mg;g.beginPath();g.ellipse(cx,cy,r1,r1*ry,0,0,7);g.fill();
+    if(r0>0){g.globalCompositeOperation="destination-out";g.beginPath();g.ellipse(cx,cy,r0,r0*ry,0,0,7);g.fill();g.globalCompositeOperation="source-over"}
+  };
+  chrome(58,120,0.72);
+  // iridescent overlay
+  g.globalCompositeOperation="overlay";
+  const iri=g.createLinearGradient(cx-120,cy-90,cx+120,cy+90);
+  iri.addColorStop(0,"#FF5AC8");iri.addColorStop(0.5,"#5AD8FF");iri.addColorStop(1,"#B6FF5A");
+  g.fillStyle=iri;g.globalAlpha=0.55;g.beginPath();g.ellipse(cx,cy,120,86,0,0,7);g.fill();
+  g.globalAlpha=1;g.globalCompositeOperation="source-over";
+  // inner shadow ring + specular
+  g.strokeStyle="rgba(255,255,255,0.85)";g.lineWidth=2;
+  g.beginPath();g.ellipse(cx,cy,58,42,0,Math.PI*1.05,Math.PI*1.75);g.stroke();
+  g.fillStyle="rgba(255,255,255,0.9)";g.beginPath();g.ellipse(cx-38,cy-34,20,9,-0.5,0,7);g.fill();
+  // sparkles: four-point stars
+  const spark=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();
+    g.moveTo(x,y-r);g.quadraticCurveTo(x+r*0.18,y-r*0.18,x+r,y);g.quadraticCurveTo(x+r*0.18,y+r*0.18,x,y+r);
+    g.quadraticCurveTo(x-r*0.18,y+r*0.18,x-r,y);g.quadraticCurveTo(x-r*0.18,y-r*0.18,x,y-r);g.fill()};
+  spark(W*0.18,H*0.24,26,"#FFFFFF");spark(W*0.82,H*0.30,18,"#5AD8FF");
+  spark(W*0.28,H*0.78,14,"#FF5AC8");spark(W*0.74,H*0.72,22,"#FFFFFF");
+  // chrome star at the left, same metallic ramp
+  const star=(x,y,r)=>{const mg=g.createLinearGradient(x-r,y-r,x+r,y+r);
+    mg.addColorStop(0,"#FFFFFF");mg.addColorStop(0.35,"#C9D6E8");mg.addColorStop(0.6,"#2B2F4A");
+    mg.addColorStop(0.8,"#FFFFFF");mg.addColorStop(1,"#6E7FA8");
+    g.fillStyle=mg;g.beginPath();
+    for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5;const rr=i%2?r*0.45:r;
+      const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;i?g.lineTo(px,py):g.moveTo(px,py)}
+    g.closePath();g.fill();
+    g.strokeStyle="rgba(255,255,255,0.6)";g.lineWidth=1.4;g.stroke()};
+  star(W*0.20,H*0.72,34);
+  g.fillStyle="rgba(255,255,255,0.95)";g.beginPath();g.ellipse(cx-34,cy-40,26,7,-0.42,0,7);g.fill();
+  // lens flare streak
+  g.globalCompositeOperation="screen";
+  const fl=g.createLinearGradient(0,H*0.22,W,H*0.10);
+  fl.addColorStop(0,"rgba(90,216,255,0)");fl.addColorStop(0.45,"rgba(255,255,255,0.55)");
+  fl.addColorStop(0.55,"rgba(255,90,200,0.45)");fl.addColorStop(1,"rgba(90,216,255,0)");
+  g.fillStyle=fl;g.fillRect(0,H*0.10,W,H*0.14);
+  g.globalCompositeOperation="source-over";
+}
+function drawNouveau(cv){                  // art nouveau: profile in an arch, whiplash hair, floral frame
+  const g=cv.getContext("2d");
+  const cream="#EFE3C8",green="#2E4A3A",gold="#C9A227",terra="#B4645A",blue="#6B7FA8";
+  g.fillStyle=cream;g.fillRect(0,0,W,H);
+  const ax=W*0.5,ay=H*0.54,aw=W*0.29,ah=H*0.40;
+  // arch
+  g.fillStyle=green;
+  g.beginPath();g.moveTo(ax-aw,ay+ah);g.lineTo(ax-aw,ay-ah*0.35);
+  g.quadraticCurveTo(ax-aw*0.9,ay-ah*1.12,ax,ay-ah*1.12);
+  g.quadraticCurveTo(ax+aw*0.9,ay-ah*1.12,ax+aw,ay-ah*0.35);
+  g.lineTo(ax+aw,ay+ah);g.closePath();g.fill();
+  // gold halo
+  g.fillStyle=gold;g.beginPath();g.arc(ax,ay-ah*0.18,aw*0.60,0,7);g.fill();
+  // hair mass behind the head (green), with a wavy edge
+  g.fillStyle=green;
+  g.beginPath();g.moveTo(ax+6,ay-ah*0.72);
+  g.quadraticCurveTo(ax+70,ay-ah*0.74,ax+78,ay-ah*0.20);
+  g.quadraticCurveTo(ax+84,ay+ah*0.22,ax+30,ay+ah*0.42);
+  g.quadraticCurveTo(ax+52,ay+ah*0.02,ax+40,ay-ah*0.30);
+  g.quadraticCurveTo(ax+28,ay-ah*0.58,ax+6,ay-ah*0.72);g.closePath();g.fill();
+  // profile head, facing left
+  const hx=ax-6,hy=ay-ah*0.16,sc=1.05;
+  g.fillStyle=cream;
+  g.beginPath();
+  g.moveTo(hx+22*sc,hy-60*sc);
+  g.quadraticCurveTo(hx-4*sc,hy-64*sc,hx-14*sc,hy-46*sc);
+  g.quadraticCurveTo(hx-19*sc,hy-34*sc,hx-17*sc,hy-25*sc);
+  g.lineTo(hx-22*sc,hy-20*sc);
+  g.lineTo(hx-16*sc,hy-17*sc);
+  g.quadraticCurveTo(hx-20*sc,hy-12*sc,hx-15*sc,hy-9*sc);
+  g.quadraticCurveTo(hx-18*sc,hy-3*sc,hx-12*sc,hy+2*sc);
+  g.quadraticCurveTo(hx-2*sc,hy+5*sc,hx+3*sc,hy+14*sc);
+  g.lineTo(hx+20*sc,hy+14*sc);
+  g.quadraticCurveTo(hx+26*sc,hy-20*sc,hx+22*sc,hy-60*sc);
+  g.closePath();g.fill();
+  g.strokeStyle=green;g.lineWidth=2;g.stroke();
+  // eye, brow, lips
+  g.fillStyle=green;g.beginPath();g.ellipse(hx-11*sc,hy-30*sc,5*sc,2.4*sc,-0.12,0,7);g.fill();
+  g.strokeStyle=green;g.lineWidth=2;g.beginPath();g.moveTo(hx-19*sc,hy-38*sc);g.quadraticCurveTo(hx-11*sc,hy-41*sc,hx-4*sc,hy-37*sc);g.stroke();
+  g.strokeStyle=terra;g.lineWidth=2.2;g.beginPath();g.moveTo(hx-18*sc,hy-9*sc);g.quadraticCurveTo(hx-15*sc,hy-7*sc,hx-13*sc,hy-9*sc);g.stroke();
+  // whiplash strands flowing right out of the hair mass
+  g.strokeStyle=green;g.lineWidth=3;g.lineCap="round";
+  for(let i=0;i<3;i++){
+    g.beginPath();g.moveTo(ax+30,ay-ah*(0.55-i*0.08));
+    g.bezierCurveTo(ax+96,ay-ah*(0.46-i*0.06),ax+112,ay+ah*(0.10+i*0.06),ax+52,ay+ah*(0.52+i*0.05));
+    g.stroke();
+  }
+  // gold flower buds along the outer strand
+  for(let i=0;i<4;i++){const x=ax+64+i*15,y=ay+ah*(0.46+i*0.04);
+    g.fillStyle=gold;g.beginPath();g.arc(x,y,5,0,7);g.fill();
+    g.fillStyle=terra;g.beginPath();g.arc(x,y,2,0,7);g.fill()}
+  // corner flourishes inside the frame
+  const curl=(x,y,sx,sy)=>{g.strokeStyle=gold;g.lineWidth=2;
+    g.beginPath();g.moveTo(x,y+18*sy);g.quadraticCurveTo(x,y,x+18*sx,y);g.stroke();
+    g.beginPath();g.arc(x+22*sx,y+8*sy,7,0,7);g.stroke()};
+  curl(38,38,1,1);curl(W-38,38,-1,1);curl(38,H-38,1,-1);curl(W-38,H-38,-1,-1);
+  // border
+  g.strokeStyle=gold;g.lineWidth=2;
+  for(let x=60;x<W-60;x+=40){g.beginPath();g.arc(x,26,10,0.2,Math.PI-0.2);g.stroke();
+    g.beginPath();g.arc(x,H-26,10,Math.PI+0.2,Math.PI*2-0.2);g.stroke()}
+  g.strokeStyle=blue;g.lineWidth=1.2;g.strokeRect(30,30,W-60,H-60);
+}
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
