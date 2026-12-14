@@ -33,7 +33,7 @@ const STYLES=[
  {id:"brushland",name:"Brushland",meta:"لوحة دافية: مفتاح دافي من الشمس، ظل بارد، حدود صلبة، رامب ٨ ألوان، rim دهبي على الشخص.",sw:["#0a0812","#1a152a","#382c40","#60443e","#92643e","#c28e50","#e4b878","#f7e4bc"],draw:drawBrushland},
  {id:"ink",name:"ميدان الحبر",meta:"حبر مسطّح: تعبئة فلات + حد #2b2118 + hatching شمال-فوق + هالة حوالين الشمس.",sw:["#bfe0ee","#f2ecc9","#e0b83b","#9fb84a","#d8588a","#c0563b","#2b2118"],draw:drawInk},
  {id:"noir",name:"strutf-noir",meta:"واجهة شبه سودة: #121114 خلفية، #1F2220 أسطح، #2E2D2C حدود، ولمعة ليموني واحدة بس.",sw:["#121114","#151619","#1F2220","#2E2D2C","#686C5A","#FFFFFF","#D3FD37"],draw:drawNoir},
- {id:"fishing",name:"ستايل لعبة الصيد",meta:"بانتظار المرجع: محتاج فريم أو بالِت من جيمي عشان أعمله زي ما هو، مش هخترع ستايل وأسميه باسمه.",draw:drawTodo,todo:true}
+ {id:"fishing",name:"لعبة الصيد (coast)",meta:"كاميرا ٥٨° تحت الأفق وعدسة ضيقة، مفيش سما — المية والجزيرة بس. ظل بني دافي ١٧٪ مبلور ٣-٥px، ومفيش أسود ولا أبيض صريح (أغمق #324934، أفتح #EAF6EF).",sw:["#4CCDB0","#55C6A7","#71C5A1","#EAF6EF","#EDE0BC","#E3D3A8","#C9B98C","#B08A57","#9A7548","#6E563B","#9CBC74","#567E47","#4D6547","#324934"],draw:drawFishing}
 ];
 
 /* ---------- shared geometry: the exact same scene for every style ---------- */
@@ -184,6 +184,59 @@ function drawTodo(cv){
   g.fillStyle="#686C5A";g.font="12.5px Tahoma";
   g.fillText("محتاج الفريم أو البالِت بتاعه من جيمي",W/2,H/2+16);
   g.fillText("مش هخترع ستايل وأسميه باسمه",W/2,H/2+36);
+}
+
+/* ---------- 4. fishing / coast ---------- */
+function drawFishing(cv){
+  const g=cv.getContext("2d"),S=scene(g);
+  const WA={l:"#4CCDB0",m:"#55C6A7",d:"#71C5A1",foam:"#EAF6EF"};
+  const SD={b:"#E3D3A8",l:"#EDE0BC",w:"#C9B98C"};
+  const WD={m:"#B08A57",l:"#9A7548",d:"#6E563B"};
+  const FG={m:"#567E47",d:"#4D6547",x:"#324934",hi:"#9CBC74"};
+  // no sky: the whole frame is water
+  g.fillStyle=WA.m;g.fillRect(0,0,W,H);
+  const wg=g.createRadialGradient(W*0.68,H*0.18,20,W*0.68,H*0.18,W*0.95);
+  wg.addColorStop(0,WA.l);wg.addColorStop(1,WA.d);
+  g.globalAlpha=0.55;g.fillStyle=wg;g.fillRect(0,0,W,H);g.globalAlpha=1;
+  // 13% moving light-reflection grid
+  g.strokeStyle="rgba(255,255,255,0.13)";g.lineWidth=1;
+  for(let y=8;y<H;y+=14){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  for(let x=10;x<W;x+=22){g.beginPath();g.moveTo(x,0);g.lineTo(x+7,H);g.stroke()}
+  const cy=H*0.62;
+  // island: transparent water over a sandy bed, wet rim + foam line at the sand edge
+  const island=()=>{g.beginPath();for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;
+    const wob=1+0.055*Math.sin(a*3+1.2)+0.03*Math.cos(a*5);
+    const x=W*0.5+Math.cos(a)*W*0.41*wob, y=cy+16+Math.sin(a)*H*0.30*wob;
+    i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
+  island();g.fillStyle=SD.b;g.fill();
+  g.save();island();g.clip();
+  const sg=g.createLinearGradient(0,cy-H*0.3,0,cy+H*0.32);
+  sg.addColorStop(0,SD.l);sg.addColorStop(1,SD.b);g.fillStyle=sg;g.fillRect(0,0,W,H);
+  g.restore();
+  g.lineWidth=5;g.strokeStyle=SD.w;island();g.stroke();
+  g.lineWidth=2.5;g.strokeStyle=WA.foam;g.stroke();
+  // warm brown shadows, 17%, 3-5px blur, short (single high sun)
+  const shadow=(x,y,rx,ry,bl)=>{g.save();g.filter="blur("+bl+"px)";g.fillStyle="rgba(110,86,59,0.17)";g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();g.restore()};
+  shadow(W*0.34,cy+2,30,10,5);shadow(W*0.48,cy+6,24,9,5);shadow(W*0.63,cy+22,9,4,3);
+  // house (wood)
+  const hx=W*0.25,hy=cy+2,hw=66,hh=42;
+  g.fillStyle=WD.m;g.fillRect(hx,hy-hh,hw,hh);
+  g.fillStyle=WD.l;g.fillRect(hx,hy-hh,hw*0.34,hh);
+  g.fillStyle=WD.d;g.beginPath();g.moveTo(hx-7,hy-hh);g.lineTo(hx+hw/2,hy-hh-27);g.lineTo(hx+hw+7,hy-hh);g.closePath();g.fill();
+  g.fillStyle=WD.d;g.fillRect(hx+hw*0.42,hy-hh*0.62,hw*0.18,hh*0.62);
+  // tree (foliage, no pure black in the darkest green)
+  const tx=W*0.47,ty=cy+8,th=56;
+  g.fillStyle=WD.d;g.fillRect(tx-4,ty-th,8,th);
+  g.fillStyle=FG.m;g.beginPath();g.ellipse(tx,ty-th-8,31,26,0,0,Math.PI*2);g.fill();
+  g.fillStyle=FG.d;g.beginPath();g.ellipse(tx+12,ty-th-2,19,15,0,0,Math.PI*2);g.fill();
+  g.fillStyle=FG.x;g.beginPath();g.ellipse(tx+16,ty-th+8,14,10,0,0,Math.PI*2);g.fill();
+  g.fillStyle=FG.hi;g.beginPath();g.ellipse(tx-9,ty-th-15,16,12,0,0,Math.PI*2);g.fill();
+  // the character is ~5% of screen height, fixed camera
+  const fh=H*0.05,fx=W*0.63,fy=cy+22;
+  g.fillStyle=WD.m;g.fillRect(fx-3,fy-fh+4,6,fh-4);
+  g.fillStyle=WD.d;g.fillRect(fx-3,fy-fh*0.5,6,2.4);
+  g.fillStyle="#E3D3A8";g.beginPath();g.arc(fx,fy-fh+2.6,3,0,Math.PI*2);g.fill();
+  g.fillStyle=WD.d;g.fillRect(fx-4.2,fy-fh+1,8.4,1.8);
 }
 
 /* ---------- build ---------- */
