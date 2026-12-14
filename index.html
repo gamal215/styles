@@ -173,6 +173,8 @@
  .deep th,.deep td{padding:6px 4px}
 }
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.s34{padding:0;background:#D9D8D3;border:0;border-radius:3px;box-shadow:inset 0 0 0 1px #B9B6AE}
+.s35{padding:0;background:#071229;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px #16233C}
 </style>
 </head>
 <body>
@@ -549,6 +551,9 @@ const EXTRA=[
  {id:"pizza",name:"Pizza Delivery UI (دراسة) — أسود ولمسة نعناعية",src:"كارت تتبّع أوردر: أسود ٨٨٪، خط تقدّم ولمسة نعناعية واحدة شايلة المعنى — مش فن اللعبة الأصلية",meta:"Pizza UI: #0E0E0E 44٪ / #0F0E10 31٪ / #262627 13٪ + نعناعي #58E0B0 — الأكسنت الصغير هو اللي بيقول «إيه اللي بيحصل». دراسة، مش فن اللعبة الأصلية.",sw:["#0E0E0E","#0F0E10","#262627","#58E0B0"],draw:drawPizza,shell:"s31"},
  {id:"pop",name:"Prince of Persia: The Lost Crown (دراسة)",src:"غابة ضباب تركواز، أرض دافية، وشجرة واحدة بيضا مضيئة، كاميرا 2.5D جانبية بميل بسيط — مش فن اللعبة الأصلية",meta:"PoP: ضباب #A6C0BB / #8A9385 / #606F6B، أرض #826E4D / #4D483B، نقطة تركيز #EEF1E6 — دافئ تحت بارد، ونقطة بيضا واحدة بس. دراسة، مش فن اللعبة الأصلية.",sw:["#A6C0BB","#8A9385","#606F6B","#826E4D","#4D483B","#EEF1E6"],draw:drawPop,shell:"s32"},
  {id:"onecolor",name:"قاعدة اللون الواحد (مبدأ ألوان)",src:"سطح غالب ٧٧٪ + لون مشبع واحد شايل المعنى + غوامق متلوّنة مش رمادية — الكرسي الأحمر هو الحاجة الوحيدة المشبعة",meta:"مبدأ: سطح #E7E5E2 بياخد ~٧٧٪ من الكادر، لون واحد مشبع #E2453A بيسحب العين على طول، والغامق #2A2320 بنّي مش رمادي محايد — تلات أدوار، مفيش رابع.",sw:["#E7E5E2","#CFCCC8","#E2453A","#2A2320","#4A4038"],draw:drawOneColor,shell:"s33"}
+,
+ {id:"voxdoc",name:"VOX وثائقي (كولاج ورقي)",src:"من فيديو Beshoy Magdy «ستايل VOX» + الريل بتاعه — ورق كريمي وشبكة طباعية، أحمر واحد، صور أرشيف أبيض وأسود بإطار أبيض، ورقم سيريف كبير",meta:"VOX: ورق #D9D8D3، شبكة #CFCDC6، أحمر #B21621، أسود #141210، رمادي فوتو #8C8A85، إطار أبيض #FFFFFF — خط أحمر 7px فوق وتحت، الرقم السيريف ١٦٪ من ارتفاع الكادر، الكابشن الأحمر ٤٪، وكل صورة بإطار أبيض وظل خفيف.",sw:["#D9D8D3","#B21621","#141210","#8C8A85","#FFFFFF"],draw:drawVoxDoc,shell:"s34"},
+ {id:"flatnight",name:"فيكتور ليلي (شرح تطبيق)",src:"من فيديو Amin Khaled لتطبيق «إيد واحدة» — شارع بالليل بفيكتور مسطح، شبابيك دافية على سما كحلي، من غير خطوط",meta:"فيكتور ليلي: سما #071229، ظل #1F1622، شبابيك #C17942 / #9A5B37، جلد #6A4338، شاشة #F1F4F4 — صفر outlines، النور بتدرّج شعاعي دافي، والشخصية سيلويت بنور rim دافي.",sw:["#071229","#1F1622","#C17942","#9A5B37","#F1F4F4"],draw:drawFlatNight,shell:"s35"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -2133,6 +2138,138 @@ function drawOneColor(cv){                 // the one-colour principle: 77% surf
 }
 
 /* ---------- build ---------- */
+
+// ---------- VOX editorial documentary (cream paper, one red ink, archival photos) ----------
+function drawVoxDoc(cv){
+  const g=cv.getContext("2d");
+  const paper="#D9D8D3", ink="#141210", red="#B21621", frame="#FFFFFF";
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  // printer grid
+  g.strokeStyle="#CFCDC6";g.lineWidth=1;
+  for(let x=0;x<W;x+=40){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.stroke()}
+  for(let y=0;y<H;y+=40){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke()}
+  // red rules top and bottom
+  g.fillStyle=red;g.fillRect(0,0,W,7);g.fillRect(0,H-7,W,7);
+  // archival photo helper: white frame + grayscale scene + soft shadow
+  const photo=(x,y,w,h,rot,kind)=>{
+    g.save();g.translate(x+w/2,y+h/2);g.rotate(rot);
+    g.fillStyle="rgba(20,18,16,0.22)";g.fillRect(-w/2+3,-h/2+4,w,h);
+    g.fillStyle=frame;g.fillRect(-w/2,-h/2,w,h);
+    const b=7, iw=w-b*2, ih=h-b*2;
+    g.save();g.beginPath();g.rect(-w/2+b,-h/2+b,iw,ih);g.clip();
+    if(kind==="crowd"){
+      const sk=g.createLinearGradient(0,-h/2+b,0,-h/2+b+ih);
+      sk.addColorStop(0,"#B8B6B1");sk.addColorStop(1,"#7E7C78");
+      g.fillStyle=sk;g.fillRect(-w/2+b,-h/2+b,iw,ih);
+      // building fronts
+      g.fillStyle="#6E6C68";g.fillRect(-w/2+b,-h/2+b,iw,ih*0.34);
+      g.fillStyle="#8C8A85";
+      for(let i=0;i<7;i++){g.fillRect(-w/2+b+i*(iw/7)+2,-h/2+b+4,iw/7-5,ih*0.16)}
+      // crowd: rows of dark figures
+      for(let r=0;r<4;r++){
+        const yy=-h/2+b+ih*0.46+r*ih*0.16, sc=1-r*0.13;
+        for(let i=0;i<11;i++){
+          const xx=-w/2+b+((i*17+r*9)%iw);
+          g.fillStyle="rgba(28,26,24,"+(0.72-r*0.12)+")";
+          g.beginPath();g.arc(xx,yy-7*sc,3.6*sc,0,7);g.fill();
+          g.fillRect(xx-4*sc,yy-4*sc,8*sc,10*sc);
+        }
+      }
+      // hanging lamps
+      g.fillStyle="rgba(240,238,232,0.75)";
+      for(let i=0;i<5;i++){g.beginPath();g.arc(-w/2+b+12+i*(iw/5),-h/2+b+ih*0.30,2.6,0,7);g.fill()}
+    }else{
+      // newspaper clipping: headline bar + text lines + an inset photo
+      g.fillStyle="#EFEDE7";g.fillRect(-w/2+b,-h/2+b,iw,ih);
+      g.fillStyle="#26241F";g.fillRect(-w/2+b+7,-h/2+b+8,iw*0.66,ih*0.13);
+      g.fillStyle="#6E6C68";
+      for(let i=0;i<7;i++){g.fillRect(-w/2+b+7,-h/2+b+ih*0.24+i*ih*0.075,iw-14,2.5)}
+      g.fillStyle="#8C8A85";g.fillRect(-w/2+b+7,-h/2+b+ih*0.24+7*ih*0.075+3,iw*0.55,2.5);
+      // inset photo block (grayscale scene)
+      g.fillStyle="#3A3835";g.fillRect(-w/2+b+7,-h/2+b+ih*0.20+3,iw*0.30,ih*0.001);
+      g.fillStyle="#B8B6B1";g.fillRect(-w/2+b+iw*0.42,-h/2+b+ih*0.22,iw*0.50,ih*0.42);
+      g.fillStyle="#5A5854";g.fillRect(-w/2+b+iw*0.42,-h/2+b+ih*0.22,iw*0.50,ih*0.12);
+      for(let i=0;i<5;i++){g.fillStyle="rgba(40,38,34,0.55)";
+        g.beginPath();g.arc(-w/2+b+iw*0.47+i*10,-h/2+b+ih*0.50,3.4,0,7);g.fill();
+        g.fillRect(-w/2+b+iw*0.47+i*10-3.6,-h/2+b+ih*0.52,7.2,ih*0.10)}
+    }
+    g.restore();g.restore();
+  };
+  photo(24,118,196,132,-0.07,"crowd");
+  photo(150,58,168,112,0.08,"lab");
+  // black label + red serif numeral
+  g.fillStyle=ink;g.textAlign="right";g.font="600 20px Georgia,'Times New Roman',serif";
+  g.fillText("نهاية",W-34,116);
+  g.fillStyle=red;g.font="700 78px Georgia,'Times New Roman',serif";
+  g.fillText("2019",W-30,196);
+  // red caption line
+  g.textAlign="center";g.font="600 12px Tahoma,Arial,sans-serif";g.fillStyle=red;
+  g.fillText("ازاي تعمل ستايل الموشن جرافيكس",W*0.5,H-22);
+}
+// ---------- flat vector night scene (warm windows vs navy, no outlines) ----------
+function drawFlatNight(cv){
+  const g=cv.getContext("2d");
+  const navy="#071229", deep="#1F1622", amber="#C17942", amber2="#9A5B37", skin="#6A4338";
+  const sky=g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#050D1F");sky.addColorStop(0.55,navy);sky.addColorStop(1,deep);
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  // far buildings
+  g.fillStyle="#0D1930";
+  for(let i=0;i<9;i++){const bw=44+((i*29)%26),bh=70+((i*37)%70);g.fillRect(i*64-10,H*0.62-bh,bw,bh)}
+  // lit shop band
+  const bandY=H*0.44, bandH=H*0.30;
+  const glow=g.createLinearGradient(0,bandY,0,bandY+bandH);
+  glow.addColorStop(0,"#E09155");glow.addColorStop(0.55,amber);glow.addColorStop(1,amber2);
+  g.fillStyle=glow;g.fillRect(0,bandY,W,bandH);
+  // window mullions + silhouettes of people inside
+  g.fillStyle="rgba(31,22,34,0.55)";
+  for(let i=0;i<6;i++){g.fillRect(i*(W/6)+W/6-5,bandY,5,bandH)}
+  g.fillStyle="rgba(31,22,34,0.42)";
+  for(let i=0;i<5;i++){const x=26+i*104;g.beginPath();g.arc(x,bandY+bandH*0.52,9,0,7);g.fill();
+    g.fillRect(x-11,bandY+bandH*0.56,22,bandH*0.44)}
+  // awning + dark ground
+  g.fillStyle="#12182B";g.fillRect(0,bandY-12,W,12);
+  g.fillStyle="#0A1120";g.fillRect(0,bandY+bandH,W,H-bandY-bandH);
+  // warm light spill on the pavement
+  const spill=g.createRadialGradient(W*0.5,bandY+bandH,10,W*0.5,bandY+bandH,W*0.72);
+  spill.addColorStop(0,"rgba(224,145,85,0.34)");spill.addColorStop(0.5,"rgba(224,145,85,0.12)");
+  spill.addColorStop(1,"rgba(224,145,85,0)");
+  g.fillStyle=spill;g.fillRect(0,bandY+bandH-10,W,H-bandY-bandH+10);
+  // distant lit windows
+  g.fillStyle="rgba(224,145,85,0.5)";
+  for(let i=0;i<7;i++){const x=18+i*79,y=H*0.62-58+((i*23)%30);g.fillRect(x,y,7,9);g.fillRect(x+14,y,7,9)}
+  // the figure: flat silhouette with a warm rim, holding a lit phone
+  const px=W*0.60, py=H*0.95, k=1.34;
+  g.fillStyle="#0B1120";
+  g.beginPath();g.moveTo(px-26*k,py);g.quadraticCurveTo(px-22*k,py-58*k,px-6*k,py-70*k);
+  g.lineTo(px+14*k,py-70*k);g.quadraticCurveTo(px+28*k,py-56*k,px+30*k,py);g.closePath();g.fill();
+  g.beginPath();g.arc(px+4*k,py-82*k,15*k,0,7);g.fill();
+  g.beginPath();g.moveTo(px-2*k,py-96*k);g.quadraticCurveTo(px+2*k,py-104*k,px+16*k,py-98*k);
+  g.quadraticCurveTo(px+8*k,py-94*k,px-2*k,py-96*k);g.fill();
+  // warm rim on the light side
+  g.strokeStyle="rgba(224,145,85,0.9)";g.lineWidth=2.4;
+  g.beginPath();g.moveTo(px-24*k,py);g.quadraticCurveTo(px-20*k,py-56*k,px-5*k,py-68*k);g.stroke();
+  g.beginPath();g.arc(px+4*k,py-82*k,15*k,Math.PI*0.85,Math.PI*1.55);g.stroke();
+  // phone + screen glow
+  g.fillStyle="#0B1120";g.fillRect(px-30*k,py-52*k,15*k,24*k);
+  g.fillStyle="#F1F4F4";g.fillRect(px-28*k,py-50*k,11*k,20*k);
+  const sg=g.createRadialGradient(px-22*k,py-40*k,2,px-22*k,py-40*k,64);
+  sg.addColorStop(0,"rgba(220,242,246,0.55)");sg.addColorStop(1,"rgba(220,242,246,0)");
+  g.fillStyle=sg;g.fillRect(px-90,py-120,140,140);
+  // street lamp with a warm cone
+  const lx=W*0.16;
+  g.fillStyle="#0A1120";g.fillRect(lx-2,H*0.30,4,H*0.36);
+  g.fillStyle="#E09155";g.beginPath();g.arc(lx,H*0.30,6,0,7);g.fill();
+  const cone=g.createLinearGradient(0,H*0.30,0,H*0.68);
+  cone.addColorStop(0,"rgba(224,145,85,0.30)");cone.addColorStop(1,"rgba(224,145,85,0)");
+  g.fillStyle=cone;g.beginPath();g.moveTo(lx-6,H*0.31);g.lineTo(lx+6,H*0.31);
+  g.lineTo(lx+56,H*0.68);g.lineTo(lx-56,H*0.68);g.closePath();g.fill();
+  // foreground frame wedges (parallax)
+  g.fillStyle="#050A15";
+  g.beginPath();g.moveTo(0,H);g.lineTo(0,H*0.72);g.lineTo(W*0.16,H*0.86);g.lineTo(W*0.22,H);g.closePath();g.fill();
+  g.beginPath();g.moveTo(W,H);g.lineTo(W,H*0.78);g.lineTo(W*0.84,H*0.90);g.lineTo(W*0.78,H);g.closePath();g.fill();
+}
+
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
