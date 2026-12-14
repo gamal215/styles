@@ -345,17 +345,12 @@ const EXTRA=[
  {id:"anime-cel",name:"أنمي cel",src:"كاميرا ٣/٤ + نسب chibi + خط رفيع + ظل صلب + تدرّج ممنوع",meta:"تظليل حافّتين بحافة صلبة، خط خارجي #241E28 ١.٢px، بالِت محدود ٧ ألوان، نسبة chibi: بيت قصير وشجرة كبيرة والشخصية براس كبيرة.",sw:["#7EC8F0","#BFE8FF","#4E9B4E","#2F6B34","#F2C49B","#E0A87E","#241E28"],
   o:{d2:{cam:"3quarter",shape:"rounded",prop:"chibi",shadow:"hard",line:"thin",tex:"flat",lineCol:"#241E28",
     pal:{sky0:"#7EC8F0",sky1:"#BFE8FF",ground:"#8FCB78",hill:"#6FB86F",sun:"#FFF3D0",wall:"#F2E6CF",wallDark:"#D9BFA0",roof:"#C4563F",trunk:"#7A5638",leaf:"#4E9B4E",leafDark:"#2F6B34",fig:"#3A3350",shadowHard:"rgba(36,30,40,0.30)"}}}},
- {id:"manga",name:"مانجا / ويبتون",src:"كاميرا جانبية + خط حبر ٤px + screentone نقط + أبيض وأسود بس",meta:"أبيض وأسود: حبر #111 على ورق #F7F4EC، خط ٤px، screentone نقط ٤٥° كل ٦px على الأرض، كاميرا جانبية مسطّحة.",sw:["#F7F4EC","#111111"],
-  o:{d2:{cam:"sideon",shape:"boxy",prop:"realistic",shadow:"contact",line:"thick",tex:"tone",lineCol:"#111111",
-    pal:{sky0:"#F7F4EC",sky1:"#F7F4EC",ground:"#E7E2D5",hill:"#DCD7C9",sun:"#F7F4EC",wall:"#F7F4EC",wallDark:"#111111",roof:"#111111",trunk:"#111111",leaf:"#F7F4EC",leafDark:"#111111",fig:"#111111"}}}},
- {id:"pixel",name:"بكسل آرت",meta:"بلوكات ٨px بتكميم ٤ مستويات، بالِت ٦ ألوان، مفيش خطوط ناعمة ولا تدرّجات.",sw:["#1B1B2F","#3E4A6B","#7FA8C9","#F2E2B3","#C07A4E","#4E7A4E"],
-  o:{p:{sky:["#3E4A6B","#7FA8C9"],hill1:"#4E7A4E",hill2:"#3A5C3E",ground:"#7A6A4E",sun:"#F2E2B3",house:{wall:"#C07A4E",roof:"#1B1B2F",dark:"#8C5636"},tree:{trunk:"#5A422E",leaf:"#4E7A4E",leaf2:"#3A5C3E"},figure:"#1B1B2F"},outline:null,lw:0,texture:"pixel"}},
+ {id:"manga",name:"مانجا / ويبتون (بانل)",src:"بانل أبيض وأسود: وش بتعبير، بالونة كلام، screentone وسرعة خطوط",meta:"بانل مانجا: حبر #111 على ورق #F7F4EC، screentone ٤٥°، خطوط سرعة، بالونة كلام، إطار ٨px.",sw:["#F7F4EC","#111111"],draw:drawMangaPanel},
+ {id:"pixel",name:"بكسل آرت (مرحلة منصّات)",src:"مشهد منصّات كامل: أرضية بلاطات، منصّات، عملات، وHUD — مش نفس البيت",meta:"مرحلة منصّات: سماء #5C94FC، بلاطات طوب #C84C0C/#E07020، عشب #00A800، عملات #FCD800، لاعب #F83800، HUD فيه ٣ قلوب وسكور.",sw:["#5C94FC","#C84C0C","#E07020","#00A800","#FCD800","#F83800"],draw:drawPixelPlatformer},
  {id:"flat",name:"فيكتور مسطّح",src:"كاميرا من فوق + أشكال مدوّرة + شخصية عصوية + ظل AO بس",meta:"أشكال فلات بدون أي خط خارجي، ٥ ألوان جريئة، كاميرا من فوق، شخصية عصوية، ظل تلامس ناعم (AO) بدل ظل اتجاهي.",sw:["#F5F0E6","#2E5C8A","#E4572E","#17BEBB","#FFC914"],
   o:{d2:{cam:"topdown",shape:"rounded",prop:"stick",shadow:"ao",line:"none",tex:"flat",
     pal:{sky0:"#F5F0E6",sky1:"#F5F0E6",ground:"#FFC914",hill:"#17BEBB",sun:"#E4572E",wall:"#F5F0E6",wallDark:"#D8D2C4",roof:"#E4572E",trunk:"#2E5C8A",leaf:"#17BEBB",leafDark:"#0E8C8A",fig:"#2E5C8A"}}}},
- {id:"neon",name:"سايبربنك نيون",src:"كاميرا منظورية بنقطة تهرّب + أشكال مضلّعة + ظل طويل + توهّج",meta:"خلفية #0A0616، نيون ماجنتا #FF2E88 وسيان #21E6C1 وأصفر #FFE93B، منظور بنقطة تهرّب، ظل طويل ممدود، توهّج ١٨.",sw:["#0A0616","#1B0F33","#FF2E88","#21E6C1","#FFE93B"],
-  o:{d2:{cam:"persp",shape:"poly",prop:"realistic",shadow:"long",line:"thin",tex:"flat",lineCol:"#21E6C1",glow:18,
-    pal:{sky0:"#0A0616",sky1:"#1B0F33",ground:"#120A24",hill:"#2A1450",sun:"#FF2E88",wall:"#1B0F33",wallDark:"#2A1450",roof:"#FF2E88",trunk:"#2A1450",leaf:"#21E6C1",leafDark:"#0E7A6B",fig:"#FFE93B",shadowLong:"#000010"}}}},
+ {id:"neon",name:"سايبربنك نيون (شارع ليلي)",src:"شارع ليلي بمنظور: لافتات نيون، كابلات، أرض مبلولة بتعكس",meta:"شارع ليلي بمنظور: ماجنتا #FF2E88، سيان #21E6C1، أصفر #FFE93B، توهّج ٢٢، انعكاس مبلول، كابلات.",sw:["#0A0616","#241033","#FF2E88","#21E6C1","#FFE93B"],draw:drawNeonStreet},
  {id:"gouache",name:"جوانش / ألوان مائية",src:"كاميرا ٣/٤ + أشكال مترعشة + ضربات فرشاة + AO",meta:"ورق #F2E8D5، ألوان مطفية، أشكال بحواف مترعشة، ضربات فرشاة على الأرض، ظل AO، من غير خط خارجي.",sw:["#F2E8D5","#A8B5A2","#6E8B74","#C9A26B","#8C6A4F"],
   o:{d2:{cam:"3quarter",shape:"wobbly",prop:"chibi",shadow:"ao",line:"none",tex:"brush",
     pal:{sky0:"#E8EEF0",sky1:"#F2E8D5",ground:"#C9A26B",hill:"#A8B5A2",sun:"#F0DCA8",wall:"#E4D6BC",wallDark:"#C0AC8C",roof:"#8C6A4F",trunk:"#8C6A4F",leaf:"#6E8B74",leafDark:"#54705A",fig:"#6E5A46"}}}},
@@ -535,9 +530,99 @@ function draw2(cv,c){
   if(line==="sil"){g.save();g.globalCompositeOperation="source-over";g.fillStyle=c.silCol||"#14100F";}
 }
 
+
+/* ---------- per-subject scenes: each card is a different game screenshot, not the same house ---------- */
+function drawPixelPlatformer(cv){
+  const g=cv.getContext("2d"),T=16;
+  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#5C94FC");sky.addColorStop(1,"#9AD0FF");
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  // clouds
+  g.fillStyle="#FFFFFF";[[80,52],[300,38],[470,66]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,13,0,7);g.arc(x+16,y+3,11,0,7);g.arc(x-15,y+4,10,0,7);g.fill()});
+  // hills
+  g.fillStyle="#00A800";g.beginPath();g.arc(120,H-70,90,Math.PI,0);g.fill();g.beginPath();g.arc(430,H-70,110,Math.PI,0);g.fill();
+  // tiled ground
+  for(let y=H-3*T;y<H;y+=T)for(let x=0;x<W;x+=T){
+    g.fillStyle=((x/T+y/T)%2)?"#C84C0C":"#E07020";g.fillRect(x,y,T,T);
+    g.fillStyle="#F8B878";g.fillRect(x+1,y+1,T-2,3);
+  }
+  // platforms
+  const plat=(x,y,n)=>{for(let i=0;i<n;i++){g.fillStyle=((i)%2)?"#C84C0C":"#E07020";g.fillRect(x+i*T,y,T,T);g.fillStyle="#F8B878";g.fillRect(x+i*T+1,y+1,T-2,3)}};
+  plat(96,H-5*T,4);plat(288,H-7*T,3);plat(432,H-9*T,4);
+  // coins
+  g.fillStyle="#FCD800";
+  [[120,H-6*T],[310,H-8*T],[460,H-10*T],[480,H-10*T]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,6,0,7);g.fill();g.fillStyle="#F8E890";g.fillRect(x-1,y-4,2,8);g.fillStyle="#FCD800"});
+  // player sprite (blocky)
+  const px=200,py=H-5*T-26;
+  g.fillStyle="#F83800";g.fillRect(px,py+10,14,10);            // overalls
+  g.fillStyle="#FCA044";g.fillRect(px+2,py,10,10);             // head
+  g.fillStyle="#000000";g.fillRect(px+4,py+4,2,3);g.fillRect(px+9,py+4,2,3);
+  g.fillStyle="#F83800";g.fillRect(px-2,py+12,4,4);g.fillRect(px+12,py+12,4,4);
+  // HUD
+  g.fillStyle="rgba(0,0,0,0.55)";g.fillRect(8,8,150,26);
+  g.fillStyle="#FCD800";for(let i=0;i<3;i++){g.beginPath();g.arc(24+i*18,21,6,0,7);g.fill()}
+  g.fillStyle="#FFFFFF";g.font="bold 13px monospace";g.textAlign="left";g.fillText("x 07",86,26);
+}
+function drawMangaPanel(cv){
+  const g=cv.getContext("2d");
+  g.fillStyle="#F7F4EC";g.fillRect(0,0,W,H);
+  // screentone background
+  g.fillStyle="#111";g.globalAlpha=0.35;
+  for(let y=0;y<H;y+=6)for(let x=((y/6)%2)*3;x<W;x+=6){g.beginPath();g.arc(x,y,1.2,0,7);g.fill()}
+  g.globalAlpha=1;
+  // speed lines from the left
+  g.strokeStyle="#111";g.lineWidth=1.4;
+  for(let i=0;i<26;i++){const y=i*13+4;g.beginPath();g.moveTo(0,y);g.lineTo(120+Math.random()*80,y);g.stroke()}
+  // face: hair mass, jaw, eye, mouth
+  g.fillStyle="#111";
+  g.beginPath();g.moveTo(300,60);g.quadraticCurveTo(420,40,450,140);g.quadraticCurveTo(470,230,400,286);g.quadraticCurveTo(330,320,286,250);g.quadraticCurveTo(262,170,300,60);g.fill();
+  g.fillStyle="#F7F4EC";
+  g.beginPath();g.moveTo(320,120);g.quadraticCurveTo(410,110,428,190);g.quadraticCurveTo(438,268,368,286);g.quadraticCurveTo(306,296,300,220);g.quadraticCurveTo(298,160,320,120);g.fill();
+  // eye
+  g.fillStyle="#111";g.beginPath();g.ellipse(352,190,26,15,-0.2,0,7);g.fill();
+  g.fillStyle="#F7F4EC";g.beginPath();g.ellipse(356,188,9,7,0,0,7);g.fill();
+  g.fillStyle="#111";g.beginPath();g.arc(358,188,5,0,7);g.fill();
+  // brow + mouth
+  g.strokeStyle="#111";g.lineWidth=5;g.beginPath();g.moveTo(322,164);g.quadraticCurveTo(352,150,384,164);g.stroke();
+  g.lineWidth=4;g.beginPath();g.moveTo(340,252);g.quadraticCurveTo(364,268,388,250);g.stroke();
+  // speech bubble
+  g.fillStyle="#FFFFFF";g.strokeStyle="#111";g.lineWidth=3;
+  g.beginPath();g.moveTo(60,60);g.lineTo(250,60);g.quadraticCurveTo(268,60,268,80);g.lineTo(268,140);g.quadraticCurveTo(268,160,250,160);g.lineTo(140,160);g.lineTo(110,190);g.lineTo(112,160);g.lineTo(60,160);g.quadraticCurveTo(42,160,42,140);g.lineTo(42,80);g.quadraticCurveTo(42,60,60,60);g.fill();g.stroke();
+  g.fillStyle="#111";g.font="bold 20px sans-serif";g.textAlign="right";g.fillText("لأ، مش هسيبها",240,120);
+  // panel border
+  g.strokeStyle="#111";g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);
+}
+function drawNeonStreet(cv){
+  const g=cv.getContext("2d");
+  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#0A0616");sky.addColorStop(1,"#241033");
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  const vx=W/2,vy=H*0.46;
+  // road
+  g.fillStyle="#0E0A18";g.beginPath();g.moveTo(vx-40,vy);g.lineTo(vx+40,vy);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  // buildings both sides
+  const blk=(x,w,h,col)=>{g.fillStyle=col;g.fillRect(x,vy-h,w,h+H)};
+  blk(-10,150,190,"#150B24");blk(120,90,150,"#1B0F2E");blk(430,120,200,"#150B24");blk(360,80,140,"#1B0F2E");
+  // windows
+  g.fillStyle="#FFE93B";
+  for(let i=0;i<40;i++){const x=Math.random()<0.5?Math.random()*210:330+Math.random()*220,y=vy-Math.random()*180;g.globalAlpha=0.25+Math.random()*0.5;g.fillRect(x,y,5,7)}
+  g.globalAlpha=1;
+  // neon signs
+  const sign=(x,y,w,h,col,txt)=>{g.save();g.shadowColor=col;g.shadowBlur=22;g.fillStyle=col;g.fillRect(x,y,w,h);g.shadowBlur=0;g.fillStyle="#0A0616";g.font="bold 14px sans-serif";g.textAlign="center";g.fillText(txt,x+w/2,y+h/2+5);g.restore()};
+  sign(30,vy-150,66,26,"#FF2E88","OPEN");sign(452,vy-170,74,26,"#21E6C1","NOODLE");sign(150,vy-110,40,70,"#FFE93B","");
+  // cables
+  g.strokeStyle="#0A0616";g.lineWidth=3;
+  for(let i=0;i<3;i++){g.beginPath();g.moveTo(0,vy-200+i*18);g.quadraticCurveTo(vx,vy-150+i*26,W,vy-190+i*14);g.stroke()}
+  // wet reflection: mirrored streaks
+  g.save();g.globalAlpha=0.35;
+  ["#FF2E88","#21E6C1","#FFE93B"].forEach((c,i)=>{g.fillStyle=c;const x=[60,480,170][i];for(let k=0;k<12;k++){g.fillRect(x-14+Math.random()*28,vy+20+k*14,10+Math.random()*22,3)}});
+  g.restore();
+  // figure silhouette with rim
+  g.fillStyle="#05030C";g.beginPath();g.arc(vx+18,vy+52,9,0,7);g.fill();g.fillRect(vx+10,vy+60,17,46);
+  g.strokeStyle="#21E6C1";g.lineWidth=2;g.beginPath();g.arc(vx+18,vy+52,9,-1.2,1.2);g.stroke();
+}
+
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
-EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
+EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell v"+(STYLES.indexOf(s)%4)+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
@@ -547,7 +632,7 @@ STYLES.forEach(s=>{
   d.appendChild(h);d.appendChild(m);d.appendChild(sd);
   if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
   d.appendChild(cv);grid.appendChild(d);
-  s.draw(cv);
+  try{s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
 });
 </script>
 </body>
