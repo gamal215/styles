@@ -1,2 +1,11 @@
-# styles
-Style library: one scene compared in every preset
+# مكتبة الستايلات
+
+صفحة واحدة للمقارنة: **index.html** → https://gamal215.github.io/styles/
+
+كل بريسِت بيتعرض على نفس المشهد (نفس الهندسة: سما/تلال/بيت/شجرة/أرضية/شخص/مصدر نور)، والبريسِتات خيارات متساوية — مفيش ستايل افتراضي مفروض.
+
+الملفات المرجعية المكتوبة:
+- styles/coast.md (ستايل لعبة الصيد)
+- دليل Brushland وstrutf-noir وميدان الحبر مع فريق الأرت.
+
+compare.html مجرد تحويل لـ index.html عشان يفضل لينك واحد بس.
