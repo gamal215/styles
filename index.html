@@ -48,6 +48,12 @@
 .cell.s8{padding:0;background:#0F380F;border:10px solid #306230;border-radius:4px}
 .cell.s8 h2{font-family:ui-monospace,monospace;color:#9BBC0F;letter-spacing:3px;text-transform:uppercase;font-size:12px;padding:8px 10px 0}
 .cell.s8 .meta,.cell.s8 .src{color:#8BAC0F;padding:0 10px 8px}
+
+.cell.s9{padding:0;background:#08080C;border:0;border-radius:0}
+.cell.s9 h2{font-weight:300;letter-spacing:4px;text-transform:uppercase;font-size:13px;color:#F2F2F6;padding:12px 12px 0}
+.cell.s9 .meta{color:#8A8A96}
+.cell.s9 .src{color:#5C5C68}
+.cell.s9 canvas{border-top:2px solid #D7FF3B;border-bottom:0}
 </style>
 </head>
 <body>
@@ -61,7 +67,7 @@ const STYLES=[
  {id:"brushland",name:"Brushland (دراسة)",src:"من ريل Brushland نفسه (Transhuman Design) — دراسة، مش فن اللعبة الأصلية",meta:"أيزومترك مرسوم بالفرشاة: ميّة تركواز #78B5BD، عشب فاتح #CCDCB8، صنوبر #2F5655، أسقف سليت #5C8E8C، جدران كريمي، ورد بلدي #E8A9B8 — مفيش خطوط، ظل تلامس ناعم، مفيش أسود ولا أبيض صريح.",sw:["#78B5BD","#317E89","#CCDCB8","#9AB397","#2F5655","#5C8E8C","#E8A9B8"],draw:drawBrushlandPastel},
  {id:"soundoffury",name:"The Sound of Fury (دراسة)",src:"من ريل Indie Game Joe — اللعبة The Sound of Fury لـ games by wojtek — دراسة، مش فن اللعبة الأصلية",meta:"سيلويت أسود صلب على أرض ترابية، بالِت مقفول ٦ ألوان، فرشاة جافة على الأرض، rim دافي من الشمس، مفيش تدرّج جوه السيلويت.",sw:["#14100F","#2A2118","#4A4239","#96755E","#D4B79D","#E8A33C"],draw:drawSoundOfFury},
  {id:"ink",name:"ميدان الحبر (فنار)",src:"فنار على جرف بحبر أسود، فراغ سالب على اليمين — مش نفس البيت",meta:"حبر: ورق #EDE7DA، حبر #2A2A33، غسيل ١٦٪، hatch على الجرف، شعاع ضوء #F2C46B ٢٠٪، خط ١.٢px.",sw:["#EDE7DA","#2A2A33","#C9CFC4","#F2C46B"],draw:drawLighthouse},
- {id:"noir",name:"strutf-noir",meta:"واجهة شبه سودة: #121114 خلفية، #1F2220 أسطح، #2E2D2C حدود، ولمعة ليموني واحدة بس.",sw:["#121114","#151619","#1F2220","#2E2D2C","#686C5A","#FFFFFF","#D3FD37"],draw:drawNoir},
+ {id:"noir",name:"strutf-noir (شباك مضاء)",src:"واجهة مبنى بالليل: شباك واحد مضاء وفيه سيلويت، مطر، ولمسة لون واحدة — مش نفس البيت",meta:"strutf-noir: أسود #08080C، جدران #101018/#141420، شقوق #1B1B26، شباك #FFE93B، ولمسة واحدة #D7FF3B — عنصر أكسنت واحد بس على الشاشة، والباقي أبيض/رمادي أو أسود.",sw:["#08080C","#101018","#1B1B26","#FFE93B","#D7FF3B"],draw:drawNoirWindow,shell:"s9"},
  {id:"fishing",name:"لعبة الصيد (مرفأ)",src:"مرفأ: بحر متحرك، رصيف خشب، مركبين بشراع، خط رغوة — مش نفس البيت",meta:"مرفأ: ميّة #4CCDB0 شفافة فوق قاع رملي، رغوة #EAF6EF، خشب #9A7548/#6E563B، انعكاس شبكة متحركة ١٣٪، شمس واحدة عالية وظلال قصيرة دافية.",sw:["#4CCDB0","#EAF6EF","#9A7548","#6E563B","#B08A57","#EDE7DA"],draw:drawHarbour},
 ];
 
@@ -906,6 +912,38 @@ function drawGameboyRoom(cv){              // game boy: top-down dungeon room, c
     let k=Math.round(Math.max(0,Math.min(255,lum))/85);k=Math.max(0,Math.min(3,k));
     const c=pal[k];g.fillStyle="rgb("+c[0]+","+c[1]+","+c[2]+")";g.fillRect(x,y,2,2);
   }
+}
+
+
+function drawNoirWindow(cv){               // strutf-noir: one lit window in a dark facade, one accent only
+  const g=cv.getContext("2d");
+  g.fillStyle="#08080C";g.fillRect(0,0,W,H);
+  // facade blocks, off-centre left
+  g.fillStyle="#101018";g.fillRect(0,0,W*0.62,H);
+  g.fillStyle="#141420";g.fillRect(0,0,W*0.30,H);
+  // brick joints
+  g.strokeStyle="#1B1B26";g.lineWidth=1;
+  for(let y=0;y<H;y+=18){g.beginPath();g.moveTo(0,y);g.lineTo(W*0.62,y);g.stroke()}
+  // the one lit window, rule of thirds
+  const wx=W*0.22,wy=H*0.30,ww=W*0.20,wh=H*0.30;
+  g.fillStyle="#FFE93B";g.fillRect(wx,wy,ww,wh);
+  g.fillStyle="#08080C";g.fillRect(wx+ww*0.46,wy,3,wh);g.fillRect(wx,wy+wh*0.46,ww,3);
+  // silhouette in the window: head + shoulders
+  g.fillStyle="#08080C";
+  g.beginPath();g.arc(wx+ww*0.52,wy+wh*0.56,ww*0.11,0,7);g.fill();
+  g.beginPath();g.moveTo(wx+ww*0.30,wy+wh);g.quadraticCurveTo(wx+ww*0.52,wy+wh*0.62,wx+ww*0.74,wy+wh);g.closePath();g.fill();
+  // glow spill on the wall
+  g.save();g.globalAlpha=0.10;g.fillStyle="#FFE93B";
+  g.beginPath();g.ellipse(wx+ww/2,wy+wh/2,ww*1.5,wh*1.1,0,0,7);g.fill();g.restore();
+  // rain streaks on the right, empty side
+  g.strokeStyle="#1E1E2A";g.lineWidth=1.4;
+  for(let i=0;i<120;i++){const x=W*0.64+Math.random()*W*0.36,y=Math.random()*H;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+16);g.stroke()}
+  // one accent rule, the only other colour on the card
+  g.fillStyle="#D7FF3B";g.fillRect(W*0.64,H*0.78,W*0.30,2);
+  // vignette
+  const vg=g.createRadialGradient(wx+ww/2,wy+wh/2,H*0.2,W*0.5,H*0.5,H*0.95);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,0.78)");
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
 }
 
 /* ---------- build ---------- */
