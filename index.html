@@ -140,12 +140,59 @@
 #toolbox .tool{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;color:var(--dim);line-height:1.7;padding:8px 0;border-bottom:1px dashed #26262A}
 #toolbox .tool a{color:var(--accent);text-decoration:none;font-weight:700}
 #toolbox .tag{font-size:10.5px;color:var(--bg);background:var(--accent);border-radius:99px;padding:1px 7px}
+
+.deep{margin-top:26px;background:#101114;border:1px solid #2A2C31;border-radius:16px;padding:18px 18px 20px}
+.deep h2{font-size:20px;color:#EEF1E6;letter-spacing:.3px}
+.deep .lead{color:#9AA39C;font-size:12.5px;line-height:1.8;margin-top:6px;max-width:980px}
+.deep .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.deep .scene{background:#16181C;border:1px solid #262A2E;border-radius:10px;overflow:hidden}
+.deep .scene canvas{display:block;width:100%;height:auto;border-bottom:1px solid #262A2E}
+.deep .scene .cap{font-size:11.5px;color:#A9B2AB;padding:8px 10px;line-height:1.6}
+.deep .scene .cap b{color:#EEF1E6;font-weight:700}
+.deep table{width:100%;border-collapse:collapse;margin-top:16px;font-size:11.5px}
+.deep th,.deep td{border-bottom:1px solid #23262B;padding:7px 6px;text-align:start;vertical-align:middle}
+.deep th{color:#7F8A82;font-weight:600;font-size:11px}
+.deep td.area{color:#EEF1E6;font-weight:700;white-space:nowrap}
+.deep .chip{display:inline-flex;align-items:center;gap:5px;color:#B9C1BA}
+.deep .chip i{width:14px;height:14px;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.deep .diagram{margin-top:16px;background:#16181C;border:1px solid #262A2E;border-radius:10px;overflow:hidden}
+.deep .diagram canvas{display:block;width:100%;height:auto}
+.deep .spec{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;margin-top:16px}
+.deep .spec div{font-size:12px;color:#B3BCB4;line-height:1.75}
+.deep .spec b{color:#EEF1E6}
 </style>
 </head>
 <body>
 <h1>مكتبة الستايلات <span class="badge">مقارنة</span></h1>
 <div class="sub">نفس المشهد بالظبط — سما، تلال، بيت، شجرة، أرضية، شخص، ومصدر نور واحد — مرسوم بنفس الهندسة في كل ستايل. الستايلات خيارات متساوية للمقارنة والاختيار، مفيش ستايل افتراضي مفروض.</div>
 <div class="grid" id="grid"></div>
+<section class="deep" id="popdeep">
+  <h2>Prince of Persia: The Lost Crown — دراسة عميقة (2.5D)</h2>
+  <div class="lead">مبنية على ٥ لقطات رسمية من صفحة اللعبة على ستيم (1920×1080)، وكل لون تحت مقيس بالبكسل من اللقطات نفسها، مش من الوصف. الستايل نفسه مش منسوخ: القواعد هي اللي بتتاخد، والمشاهد هنا مرسومة من الصفر.</div>
+  <div class="scenes">
+    <div class="scene"><canvas id="deep-forest" width="720" height="420"></canvas><div class="cap"><b>غابة</b> — ضباب تركوازي، أرض دافية، ونقطة تركيز واحدة burnt-white. أعمق مشهد في اللعبة.</div></div>
+    <div class="scene"><canvas id="deep-interior" width="720" height="420"></canvas><div class="cap"><b>داخل / بئر رأسي</b> — حجر رملي دافي حوّل الفراغ، والفراغ نفسه سما/تركواز فاتح. اللاعب بيتقرأ بالبرودة جوّه الدفء.</div></div>
+    <div class="scene"><canvas id="deep-boss" width="720" height="420"></canvas><div class="cap"><b>أرينا زعيم</b> — أرضية رملية فاتحة، عمارة باهتة ورا، وغبار معلّق. الزعيم بياخد أكبر كتلة، واللاعب صغير.</div></div>
+  </div>
+  <table>
+    <tr><th>النوع</th><th>بعيد (سما/ضباب)</th><th>وسط (عمارة)</th><th>قريب (أرض/إطار)</th><th>نقطة الضوء</th><th>أكسنت الشخصية</th></tr>
+    <tr><td class="area">غابة</td><td><span class="chip"><i style="background:#61615F"></i>#61615F</span></td><td><span class="chip"><i style="background:#70706B"></i>#70706B</span></td><td><span class="chip"><i style="background:#5B462E"></i>#5B462E</span></td><td><span class="chip"><i style="background:#EEF1E6"></i>#EEF1E6</span></td><td><span class="chip"><i style="background:#DB6245"></i>#DB6245</span></td></tr>
+    <tr><td class="area">داخل / بئر</td><td><span class="chip"><i style="background:#A8B5A4"></i>#A8B5A4</span></td><td><span class="chip"><i style="background:#AE734B"></i>#AE734B</span></td><td><span class="chip"><i style="background:#493327"></i>#493327</span></td><td><span class="chip"><i style="background:#D9E2DA"></i>#D9E2DA</span></td><td><span class="chip"><i style="background:#4A8FA8"></i>#4A8FA8</span></td></tr>
+    <tr><td class="area">أرينا زعيم</td><td><span class="chip"><i style="background:#72685B"></i>#72685B</span></td><td><span class="chip"><i style="background:#8A6642"></i>#8A6642</span></td><td><span class="chip"><i style="background:#9E6C43"></i>#9E6C43</span></td><td><span class="chip"><i style="background:#D7B271"></i>#D7B271</span></td><td><span class="chip"><i style="background:#7BE07A"></i>#7BE07A</span></td></tr>
+    <tr><td class="area">سطح خارجي (غروب)</td><td><span class="chip"><i style="background:#4D5279"></i>#4D5279</span></td><td><span class="chip"><i style="background:#7E6886"></i>#7E6886</span></td><td><span class="chip"><i style="background:#614043"></i>#614043</span></td><td><span class="chip"><i style="background:#DFBACD"></i>#DFBACD</span></td><td><span class="chip"><i style="background:#D78D8B"></i>#D78D8B</span></td></tr>
+    <tr><td class="area">معبد (داخل)</td><td><span class="chip"><i style="background:#563934"></i>#563934</span></td><td><span class="chip"><i style="background:#6E4C44"></i>#6E4C44</span></td><td><span class="chip"><i style="background:#6D4530"></i>#6D4530</span></td><td><span class="chip"><i style="background:#D59C90"></i>#D59C90</span></td><td><span class="chip"><i style="background:#EA9D71"></i>#EA9D71</span></td></tr>
+  </table>
+  <div class="diagram"><canvas id="deep-layers" width="2240" height="560"></canvas></div>
+  <div class="spec">
+    <div><b>طبقات:</b> ٧ طبقات بمعاملات سكرول 0.05 / 0.15 / 0.35 / 0.70 / 1.00 / 1.30 / 1.10 (الضباب فوق الكل).</div>
+    <div><b>الضباب:</b> شريط أفق بارتفاع ١٨٪ بألفا 0.35 + غلالة على الكادر كله 0.12 + هالة خلف مستوى اللعب. الضباب هو اللي بيعمل العمق، مش الـblur.</div>
+    <div><b>مصدر الضوء:</b> واحد بس، هالة قطرها ٤٠٪ من العرض بتدرّجين، والجسم المضيء نفسه لونه #EEF1E6 صلب.</div>
+    <div><b>قراءة الشخصية:</b> سيلويت أغمق من الخلفية بـ٣ درجات على الأقل + rim ٢px من ناحية الضوء + أكسنت واحد ≤ ٣٪ من الكادر.</div>
+    <div><b>حرارة اللون:</b> بارد بعيد، دافي قريب. مفيش رمادي محايد: الغامق بيتلوّن (بنّي أو أزرق) على حسب المنطقة.</div>
+    <div><b>UI:</b> شريط داكن شبه شفاف، خط ١px، وأكسنت واحد. صفر تدرّجات، صفر ظلال.</div>
+  </div>
+</section>
+
 <div id="toolbox">
   <h2>صندوق أدوات مجاني</h2>
   <div class="tool"><a href="https://github.com/JDhruv14/line-art-animation" target="_blank" rel="noopener">line-art-animation</a><span class="tag">MIT</span><span>مكتبة TypeScript + SVG بترسم مشاهد خطية متحركة (بيت، شجر، عربية، ناس بتمشي) بنهاري وليلي — كريمي #DAC4AE / #E8DBCB على #11141C. مجاني، يصلح لحكايات والشورتس.</span></div>
@@ -2086,6 +2133,148 @@ STYLES.forEach(s=>{
   d.appendChild(cv);grid.appendChild(d);
   try{const ctx0=cv.getContext("2d");ctx0.setTransform(2,0,0,2,0,0);s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
 });
+
+/* ---------- deep study: Prince of Persia 2.5D, measured palettes ---------- */
+function popScene(cv,mode){
+  const g=cv.getContext("2d");g.setTransform(2,0,0,2,0,0);
+  const w=cv.width/2,h=cv.height/2;
+  const P={
+    forest:{far:"#61615F",far2:"#B5BAAB",mid:"#70706B",near:"#5B462E",near2:"#67493A",light:"#EEF1E6",accent:"#DB6245",dark:"#251E16"},
+    interior:{far:"#A8B5A4",far2:"#6E8A86",mid:"#AE734B",near:"#493327",near2:"#8F5E3E",light:"#D9E2DA",accent:"#4A8FA8",dark:"#312822"},
+    boss:{far:"#72685B",far2:"#8A6642",mid:"#8A6642",near:"#9E6C43",near2:"#844020",light:"#D7B271",accent:"#7BE07A",dark:"#1E140E"}
+  }[mode];
+  // L0 sky / atmosphere
+  const sky=g.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,P.far);sky.addColorStop(0.62,P.far2);sky.addColorStop(1,P.mid);
+  g.fillStyle=sky;g.fillRect(0,0,w,h);
+  // L1 far silhouettes
+  g.fillStyle=P.far2;g.globalAlpha=0.7;
+  for(let i=0;i<6;i++){const x=i*(w/5)-10;g.fillRect(x,h*0.08,24,h*0.46);
+    g.beginPath();g.ellipse(x+12,h*0.08,32,11,0,0,7);g.fill()}
+  g.globalAlpha=1;
+  if(mode==="interior"){
+    // warm stone masses with a cool shaft of light between them
+    g.fillStyle=P.mid;g.fillRect(0,h*0.10,w*0.30,h*0.78);g.fillRect(w*0.66,h*0.10,w*0.34,h*0.78);
+    g.fillStyle=P.near2;
+    for(let i=0;i<4;i++){g.fillRect(w*0.02+i*w*0.070,h*0.10,w*0.014,h*0.78);g.fillRect(w*0.70+i*w*0.078,h*0.10,w*0.014,h*0.78)}
+    // the arch: a rounded opening with the teal void inside
+    const ax=w*0.32,aw=w*0.34,atop=h*0.16,abot=h*0.86;
+    g.fillStyle=P.dark;g.beginPath();g.moveTo(ax,abot);g.lineTo(ax,atop+aw*0.30);
+    g.quadraticCurveTo(ax,atop,ax+aw/2,atop);g.quadraticCurveTo(ax+aw,atop,ax+aw,atop+aw*0.30);
+    g.lineTo(ax+aw,abot);g.closePath();g.fill();
+    g.fillStyle=P.far2;g.beginPath();g.moveTo(ax+10,abot);g.lineTo(ax+10,atop+aw*0.32);
+    g.quadraticCurveTo(ax+10,atop+10,ax+aw/2,atop+10);g.quadraticCurveTo(ax+aw-10,atop+10,ax+aw-10,atop+aw*0.32);
+    g.lineTo(ax+aw-10,abot);g.closePath();g.fill();
+    // distant bridge inside the void + a bright sky sliver at the top
+    g.fillStyle=P.light;g.globalAlpha=0.85;g.fillRect(ax+10,atop+10,aw-20,10);g.globalAlpha=1;
+    g.fillStyle=P.far;g.fillRect(ax+16,h*0.52,aw-32,6);
+    g.fillStyle=P.dark;g.fillRect(0,abot,w,h-abot);
+  } else if(mode==="boss"){
+    // pale distant architecture, hazy
+    g.fillStyle=P.mid;g.fillRect(0,h*0.14,w,h*0.38);
+    g.fillStyle=P.far2;
+    for(let i=0;i<5;i++){g.fillRect(w*0.05+i*w*0.20,h*0.14,w*0.055,h*0.38)}
+    g.fillStyle=P.light;g.globalAlpha=0.30;g.fillRect(0,h*0.26,w,h*0.02);g.globalAlpha=1;
+    // sand floor with a lit lip
+    g.fillStyle=P.near;g.fillRect(0,h*0.52,w,h*0.48);
+    g.fillStyle=P.light;g.fillRect(0,h*0.52,w,4);
+    g.fillStyle=P.near2;g.fillRect(0,h*0.70,w,h*0.04);
+    // the boss: one huge mass on the right, darker than everything
+    g.fillStyle=P.dark;
+    g.beginPath();g.moveTo(w*0.62,h*0.90);g.quadraticCurveTo(w*0.66,h*0.52,w*0.80,h*0.44);
+    g.quadraticCurveTo(w*0.94,h*0.50,w*0.98,h*0.90);g.closePath();g.fill();
+    g.beginPath();g.ellipse(w*0.80,h*0.42,w*0.10,h*0.09,0,0,7);g.fill();
+    g.fillStyle=P.accent;g.globalAlpha=0.85;
+    g.beginPath();g.arc(w*0.86,h*0.40,4,0,7);g.fill();g.globalAlpha=1;
+  } else {
+    // forest: trunks, canopy mass, red foliage, warm ground
+    g.fillStyle=P.mid;
+    for(let i=0;i<7;i++){const x=i*(w/6.2)+8,bw=11+((i*7)%3)*7;
+      g.beginPath();g.moveTo(x,h*0.04);g.lineTo(x+bw,h*0.04);g.lineTo(x+bw+7,h*0.64);g.lineTo(x-5,h*0.64);g.closePath();g.fill()}
+    g.fillStyle=P.dark;
+    for(let i=0;i<7;i++){g.beginPath();g.ellipse(i*(w/6)+18,h*0.01,46,13,0,0,7);g.fill()}
+    g.fillStyle=P.accent;g.globalAlpha=0.55;
+    for(let i=0;i<9;i++){g.beginPath();g.ellipse(30+i*54,h*0.30+((i*13)%40),16,9,0,0,7);g.fill()}
+    g.globalAlpha=1;
+    g.fillStyle=P.near;g.fillRect(0,h*0.64,w,h*0.36);
+    g.fillStyle=P.near2;g.fillRect(0,h*0.64,w,4);
+    // the glowing tree: the one focal object
+    g.strokeStyle="#3B2A1C";g.lineWidth=9;g.lineCap="round";
+    g.beginPath();g.moveTo(w*0.245,h*0.68);g.quadraticCurveTo(w*0.234,h*0.46,w*0.248,h*0.28);g.stroke();
+    g.lineWidth=4;g.beginPath();g.moveTo(w*0.240,h*0.44);g.lineTo(w*0.185,h*0.33);
+    g.moveTo(w*0.244,h*0.40);g.lineTo(w*0.305,h*0.31);g.stroke();
+    g.fillStyle="#F3EEDC";
+    const bl=[[0.248,0.235,13],[0.205,0.265,9],[0.292,0.255,8],[0.232,0.295,7],[0.276,0.290,6],[0.185,0.335,6]];
+    for(const q of bl){g.beginPath();g.arc(w*q[0],h*q[1],q[2],0,7);g.fill()}
+    g.fillStyle=P.accent;g.globalAlpha=0.5;
+    for(let i=0;i<5;i++){g.beginPath();g.arc(w*(0.19+i*0.028),h*(0.34+((i*11)%26)/100),3,0,7);g.fill()}
+    g.globalAlpha=1
+  }
+  // L3 gameplay-adjacent detail
+  g.fillStyle=P.dark;
+  if(mode==="interior"){g.fillRect(w*0.34,h*0.72,w*0.30,7);g.fillRect(w*0.44,h*0.58,w*0.20,6)}
+  else if(mode==="boss"){g.fillRect(w*0.08,h*0.64,w*0.26,7);g.fillRect(w*0.42,h*0.70,w*0.22,7)}
+  else {g.fillRect(w*0.16,h*0.70,w*0.24,7);g.fillRect(w*0.52,h*0.62,w*0.28,7)}
+  // fog: a soft band, not a stripe
+  const fog=g.createLinearGradient(0,h*0.36,0,h*0.66);
+  fog.addColorStop(0,"rgba(196,208,200,0)");fog.addColorStop(0.5,"rgba(196,208,200,0.26)");
+  fog.addColorStop(1,"rgba(196,208,200,0)");
+  g.fillStyle=fog;g.fillRect(0,h*0.36,w,h*0.30);
+  // L4 character: dark silhouette + light rim + one accent
+  const px=w*0.46,py=(mode==="interior"?h*0.72:(mode==="boss"?h*0.60:h*0.66));
+  g.fillStyle=P.dark;
+  g.beginPath();g.ellipse(px,py-12,6.4,14,0,0,7);g.fill();
+  g.beginPath();g.arc(px,py-29,5.8,0,7);g.fill();
+  g.fillRect(px-5,py-2,4.2,9);g.fillRect(px+1,py-2,4.2,9);
+  g.strokeStyle=P.light;g.lineWidth=1.6;
+  g.beginPath();g.arc(px,py-29,5.8,Math.PI*0.9,Math.PI*1.9);g.stroke();
+  g.beginPath();g.moveTo(px+5,py-21);g.lineTo(px+6.5,py-4);g.stroke();
+  g.fillStyle=P.accent;g.fillRect(px-7.5,py-18,3.4,11);
+  // L5 foreground frame
+  g.fillStyle=P.dark;
+  g.beginPath();g.moveTo(0,h);g.lineTo(0,h*0.86);g.lineTo(w*0.20,h*0.93);g.lineTo(w*0.26,h);g.closePath();g.fill();
+  g.beginPath();g.moveTo(w,h);g.lineTo(w,h*0.82);g.lineTo(w*0.78,h*0.90);g.lineTo(w*0.70,h);g.closePath();g.fill();
+  // L6 focal light
+  const lx=(mode==="interior"?w*0.49:(mode==="boss"?w*0.30:w*0.24)),ly=(mode==="interior"?h*0.40:h*0.32);
+  g.globalCompositeOperation="screen";
+  const halo=g.createRadialGradient(lx,ly,4,lx,ly,w*0.42);
+  halo.addColorStop(0,"rgba(238,241,230,0.45)");halo.addColorStop(0.45,"rgba(238,241,230,0.14)");
+  halo.addColorStop(1,"rgba(238,241,230,0)");
+  g.fillStyle=halo;g.fillRect(0,0,w,h);
+  g.globalCompositeOperation="source-over";
+}
+function popLayers(cv){
+  const g=cv.getContext("2d");g.setTransform(2,0,0,2,0,0);
+  const w=cv.width/2,h=cv.height/2;
+  g.fillStyle="#101114";g.fillRect(0,0,w,h);
+  const L=[["L0 سما/ضباب",0.05,"#61615F"],["L1 سيلويت بعيد",0.15,"#70706B"],["L2 عمارة وسطى",0.35,"#8A6642"],
+           ["L3 تفاصيل قريبة",0.70,"#9E6C43"],["L4 مستوى اللعب 1×",1.00,"#D7B271"],["L5 إطار أمامي",1.30,"#251E16"],
+           ["L6 ضوء بؤري (screen)",1.10,"#EEF1E6"]];
+  const pad=90,rowH=(h-40)/L.length;
+  g.font="600 11px system-ui,Arial,sans-serif";g.textBaseline="middle";
+  L.forEach(([name,f,col],i)=>{
+    const y=14+i*rowH;
+    g.fillStyle=col;g.globalAlpha=i===6?0.35:0.9;
+    g.fillRect(pad,y+4,(w-pad-70)*(0.35+f*0.5),rowH-14);
+    g.globalAlpha=1;
+    g.strokeStyle="#2A2C31";g.lineWidth=1;g.strokeRect(pad,y+4,(w-pad-70)*(0.35+f*0.5),rowH-14);
+    g.fillStyle="#C7CEC8";g.textAlign="right";g.fillText(name,w-12,y+rowH/2-2);
+    g.fillStyle="#7F8A82";g.textAlign="left";g.fillText("×"+f.toFixed(2),12,y+rowH/2-2);
+  });
+  g.strokeStyle="#3A3E44";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(pad,h-16);g.lineTo(w-70,h-16);g.stroke();
+  g.fillStyle="#7F8A82";g.textAlign="center";g.font="600 10.5px system-ui,Arial,sans-serif";
+  g.fillText("اتجاه سكرول الكاميرا →",(pad+w-70)/2,h-7);
+}
+
+
+/* deep section paint */
+try{
+  popScene(document.getElementById("deep-forest"),"forest");
+  popScene(document.getElementById("deep-interior"),"interior");
+  popScene(document.getElementById("deep-boss"),"boss");
+  popLayers(document.getElementById("deep-layers"));
+}catch(e){console.error("DEEPFAIL "+e.message)}
 </script>
 
 <!-- © notice -->
