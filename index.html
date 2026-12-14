@@ -10,7 +10,7 @@
   body{background:var(--bg);color:var(--fg);font-family:Tahoma,'Segoe UI',Arial,sans-serif;padding:26px 26px 34px;width:1148px;margin:0 auto}
   h1{font-size:22px;font-weight:700;letter-spacing:.2px}
   .sub{color:var(--dim);font-size:13px;margin-top:6px;line-height:1.7;max-width:900px}
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px;width:100%}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;width:100%}
   .cell{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
   .cell h2{font-size:14px;font-weight:700;padding:12px 14px 0}
   .cell .meta{color:var(--dim);font-size:11.5px;padding:4px 14px 12px;line-height:1.6}
@@ -26,7 +26,7 @@
 <h1>مكتبة الستايلات <span class="badge">مقارنة</span></h1>
 <div class="sub">نفس المشهد بالظبط — سما، تلال، بيت، شجرة، أرضية، شخص، ومصدر نور واحد — مرسوم بنفس الهندسة في كل ستايل. الستايلات خيارات متساوية للمقارنة والاختيار، مفيش ستايل افتراضي مفروض.</div>
 <div class="grid" id="grid"></div>
-<div class="foot">الهندسة واحدة في الأربعة (نفس الإحداثيات ونفس العناصر). اللي بيتغير هو اللون والحدود والإضاءة والتظليل.</div>
+<div class="foot">نفس الهندسة بالضبط في كل الستايلات (نفس الإحداثيات ونفس العناصر). اللي بيتغير هو اللون والحدود والإضاءة والتظليل.</div>
 <script>
 const W=560,H=330;
 const STYLES=[
@@ -239,8 +239,124 @@ function drawFishing(cv){
   g.fillStyle=WD.d;g.fillRect(fx-4.2,fy-fh+1,8.4,1.8);
 }
 
+
+/* ---------- generic style renderer: same geometry, different rules ---------- */
+function styleDraw(cv,o){
+  const g=cv.getContext("2d"),S=scene(g);
+  const P=o.p;
+  // sky
+  if(o.flatSky){g.fillStyle=P.sky[0];g.fillRect(0,0,W,S.horizon);}
+  else{const sg=g.createLinearGradient(0,0,0,S.horizon);sg.addColorStop(0,P.sky[0]);sg.addColorStop(1,P.sky[1]);g.fillStyle=sg;g.fillRect(0,0,W,S.horizon);}
+  // sun (glow optional)
+  if(o.glow){g.save();g.shadowColor=P.sun;g.shadowBlur=o.glow;g.fillStyle=P.sun;g.beginPath();g.arc(S.sun.x,S.sun.y,S.sun.r,0,Math.PI*2);g.fill();g.restore();}
+  else{g.fillStyle=P.sun;g.beginPath();g.arc(S.sun.x,S.sun.y,S.sun.r,0,Math.PI*2);g.fill();}
+  // hills
+  hillPath(g,S.hills[0],P.hill1,o.outline,o.lw);hillPath(g,S.hills[1],P.hill2,o.outline,o.lw);
+  // ground
+  g.fillStyle=P.ground;g.fillRect(0,S.horizon,W,H-S.horizon);
+  // hard cast shadows before objects (cel / flat)
+  if(o.hardShadow){
+    g.fillStyle=o.hardShadow;
+    g.beginPath();g.moveTo(S.house.x+8,S.house.y);g.lineTo(S.house.x+70,S.house.y);g.lineTo(S.house.x+96,S.house.y+18);g.lineTo(S.house.x+30,S.house.y+18);g.closePath();g.fill();
+    g.beginPath();g.ellipse(S.tree.x+26,S.tree.y+6,34,9,0,0,Math.PI*2);g.fill();
+    g.beginPath();g.ellipse(S.figure.x+16,S.figure.y+2,16,5,0,0,Math.PI*2);g.fill();
+  }
+  // house
+  housePath(g,S.house);
+  if(o.shadowSide){ // two-tone: lit face + shadow face
+    g.save();housePath(g,S.house);g.clip();
+    g.fillStyle=P.house.wall;g.fillRect(0,0,W,H);
+    g.fillStyle=P.house.dark;g.fillRect(S.house.x+S.house.w*0.58,S.house.y-S.house.h,S.house.w,S.house.h+S.house.roof);
+    g.restore();
+    g.fillStyle=P.house.roof;g.beginPath();g.moveTo(S.house.x-8,S.house.y-S.house.h);g.lineTo(S.house.x+S.house.w/2,S.house.y-S.house.h-S.house.roof);g.lineTo(S.house.x+S.house.w+8,S.house.y-S.house.h);g.closePath();g.fill();
+  } else {g.fillStyle=P.house.wall;g.fill();g.fillStyle=P.house.roof;g.beginPath();g.moveTo(S.house.x-8,S.house.y-S.house.h);g.lineTo(S.house.x+S.house.w/2,S.house.y-S.house.h-S.house.roof);g.lineTo(S.house.x+S.house.w+8,S.house.y-S.house.h);g.closePath();g.fill();}
+  if(o.outline){g.strokeStyle=o.outline;g.lineWidth=o.lw;housePath(g,S.house);g.stroke();}
+  g.fillStyle=P.house.door||P.house.dark;g.fillRect(S.house.x+S.house.w*0.42,S.house.y-S.house.h*0.6,S.house.w*0.16,S.house.h*0.6);
+  // tree
+  const t=S.tree;
+  g.fillStyle=P.tree.trunk;g.fillRect(t.x-5,t.y-t.h,10,t.h);
+  g.fillStyle=P.tree.leaf;g.beginPath();g.ellipse(t.x,t.y-t.h-6,t.r,t.r*0.86,0,0,Math.PI*2);g.fill();
+  if(o.shadowSide){g.save();g.beginPath();g.ellipse(t.x,t.y-t.h-6,t.r,t.r*0.86,0,0,Math.PI*2);g.clip();g.fillStyle=P.tree.leaf2;g.beginPath();g.ellipse(t.x+t.r*0.55,t.y-t.h-2,t.r*0.7,t.r*0.7,0,0,Math.PI*2);g.fill();g.restore();}
+  if(o.outline){g.strokeStyle=o.outline;g.lineWidth=o.lw;g.beginPath();g.ellipse(t.x,t.y-t.h-6,t.r,t.r*0.86,0,0,Math.PI*2);g.stroke();g.strokeRect(t.x-5,t.y-t.h,10,t.h);}
+  // figure
+  figurePath(g,S.figure);g.fillStyle=P.figure;g.fill();
+  if(o.outline){g.strokeStyle=o.outline;g.lineWidth=o.lw;figurePath(g,S.figure);g.stroke();}
+  // texture passes
+  if(o.texture==="tone"){ // manga screentone: 45deg dots on the shadow side of everything
+    g.save();g.globalAlpha=0.5;g.fillStyle="#111111";
+    for(let y=S.horizon;y<H;y+=6)for(let x=((y/6)%2)*3;x<W;x+=6){g.beginPath();g.arc(x,y,1.15,0,Math.PI*2);g.fill()}
+    g.restore();
+  }
+  if(o.texture==="grain"){
+    g.save();g.globalAlpha=0.10;
+    for(let i=0;i<2600;i++){const x=Math.random()*W,y=Math.random()*H;g.fillStyle=Math.random()<0.5?"#000000":"#FFFFFF";g.fillRect(x,y,1.4,1.4)}
+    g.restore();
+  }
+  if(o.texture==="pixel"){ // quantise: redraw over with 8px blocks
+    const px=8,img=g.getImageData(0,0,W,H),d=img.data;
+    for(let y=0;y<H;y+=px)for(let x=0;x<W;x+=px){
+      let r=0,gg=0,b=0,n=0;
+      for(let yy=y;yy<Math.min(H,y+px);yy+=2)for(let xx=x;xx<Math.min(W,x+px);xx+=2){const i=(yy*W+xx)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++}
+      r/=n;gg/=n;b/=n;
+      const pal=[[27,27,47],[62,74,107],[127,168,201],[242,226,179],[192,122,78],[78,122,78]];
+      let best=pal[0],bd=1e9;
+      for(const c of pal){const dd=(c[0]-r)*(c[0]-r)+(c[1]-gg)*(c[1]-gg)+(c[2]-b)*(c[2]-b);if(dd<bd){bd=dd;best=c}}
+      g.fillStyle="rgb("+best[0]+","+best[1]+","+best[2]+")";g.fillRect(x,y,px,px);
+    }
+  }
+  if(o.texture==="bleed"){ // gouache bleeding edges: soft re-stamp of the shapes
+    g.save();g.globalAlpha=0.16;g.filter="blur(6px)";
+    hillPath(g,S.hills[0],P.hill1);hillPath(g,S.hills[1],P.hill2);
+    housePath(g,S.house);g.fillStyle=P.house.wall;g.fill();
+    g.beginPath();g.ellipse(t.x,t.y-t.h-6,t.r,t.r*0.86,0,0,Math.PI*2);g.fillStyle=P.tree.leaf;g.fill();
+    g.restore();
+  }
+  if(o.extra)o.extra(g,S,P,o);
+  if(o.vignette){const vg=g.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,H*0.95);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,o.vignette);g.fillStyle=vg;g.fillRect(0,0,W,H);}
+}
+const EXTRA=[
+ {id:"anime-cel",name:"أنمي cel",meta:"تظليل حافّتين بحافة صلبة (مفيش تدرّج)، خط خارجي #241E28 ٢px، بالِت محدود ٧ ألوان.",sw:["#7EC8F0","#BFE8FF","#4E9B4E","#2F6B34","#F2C49B","#E0A87E","#241E28"],
+  o:{p:{sky:["#7EC8F0","#BFE8FF"],hill1:"#6FB86F",hill2:"#4E9B4E",ground:"#8FCB78",sun:"#FFF3D0",house:{wall:"#F2E6CF",roof:"#C4563F",dark:"#D9BFA0"},tree:{trunk:"#7A5638",leaf:"#4E9B4E",leaf2:"#2F6B34"},figure:"#3A3350"},outline:"#241E28",lw:2,shadowSide:true,hardShadow:"rgba(36,30,40,0.22)"}},
+ {id:"manga",name:"مانجا / ويبتون",meta:"أبيض وأسود بس: حبر #111 على ورق #F7F4EC، screentone نقط ٤٥° كل ٦px، خط ١.٥px.",sw:["#F7F4EC","#111111"],
+  o:{p:{sky:["#F7F4EC","#F7F4EC"],hill1:"#EDE9DE",hill2:"#DCD7C9",ground:"#E7E2D5",sun:"#F7F4EC",house:{wall:"#F7F4EC",roof:"#111111",dark:"#111111"},tree:{trunk:"#111111",leaf:"#F7F4EC",leaf2:"#111111"},figure:"#111111"},outline:"#111111",lw:1.5,flatSky:true,texture:"tone"}},
+ {id:"pixel",name:"بكسل آرت",meta:"بلوكات ٨px بتكميم ٤ مستويات، بالِت ٦ ألوان، مفيش خطوط ناعمة ولا تدرّجات.",sw:["#1B1B2F","#3E4A6B","#7FA8C9","#F2E2B3","#C07A4E","#4E7A4E"],
+  o:{p:{sky:["#3E4A6B","#7FA8C9"],hill1:"#4E7A4E",hill2:"#3A5C3E",ground:"#7A6A4E",sun:"#F2E2B3",house:{wall:"#C07A4E",roof:"#1B1B2F",dark:"#8C5636"},tree:{trunk:"#5A422E",leaf:"#4E7A4E",leaf2:"#3A5C3E"},figure:"#1B1B2F"},outline:null,lw:0,texture:"pixel"}},
+ {id:"flat",name:"فيكتور مسطّح",meta:"أشكال فلات بدون أي خط خارجي ولا تكسشر، ٥ ألوان جريئة، دوائر تامة.",sw:["#F5F0E6","#2E5C8A","#E4572E","#17BEBB","#FFC914"],
+  o:{p:{sky:["#F5F0E6","#F5F0E6"],hill1:"#17BEBB",hill2:"#2E5C8A",ground:"#FFC914",sun:"#E4572E",house:{wall:"#F5F0E6",roof:"#E4572E",dark:"#D8D2C4"},tree:{trunk:"#2E5C8A",leaf:"#17BEBB",leaf2:"#0E8C8A"},figure:"#2E5C8A"},outline:null,lw:0,flatSky:true}},
+ {id:"neon",name:"سايبربنك نيون",meta:"خلفية #0A0616، نيون ماجنتا #FF2E88 وسيان #21E6C1 وأصفر #FFE93B، توهّج shadowBlur ١٨، انعكاس مبلل.",sw:["#0A0616","#1B0F33","#FF2E88","#21E6C1","#FFE93B"],
+  o:{p:{sky:["#0A0616","#1B0F33"],hill1:"#1B0F33",hill2:"#2A1450",ground:"#120A24",sun:"#FF2E88",house:{wall:"#1B0F33",roof:"#FF2E88",dark:"#2A1450"},tree:{trunk:"#2A1450",leaf:"#21E6C1",leaf2:"#0E7A6B"},figure:"#FFE93B"},outline:"#21E6C1",lw:1.2,glow:18,vignette:"rgba(4,2,12,0.72)"}},
+ {id:"gouache",name:"جوانش / ألوان مائية",meta:"ورق #F2E8D5، ألوان مطفية #A8B5A2/#6E8B74/#C9A26B/#8C6A4F، حواف بتسيح blur ٦px، حبيبات ورق ١٠٪.",sw:["#F2E8D5","#A8B5A2","#6E8B74","#C9A26B","#8C6A4F"],
+  o:{p:{sky:["#E8EEF0","#F2E8D5"],hill1:"#A8B5A2",hill2:"#6E8B74",ground:"#C9A26B",sun:"#F0DCA8",house:{wall:"#E4D6BC",roof:"#8C6A4F",dark:"#C0AC8C"},tree:{trunk:"#8C6A4F",leaf:"#6E8B74",leaf2:"#54705A"},figure:"#6E5A46"},outline:null,lw:0,texture:"bleed"}},
+ {id:"steampunk",name:"ستيم بنك نحاس",meta:"خلفية #3A2A1E، نحاس #B98A3E/#E0C07A، نحاس مؤكسد #4E8C86، برشام وتروس، فينييت سيبيا.",sw:["#3A2A1E","#8C5A3C","#B98A3E","#E0C07A","#4E8C86"],
+  o:{p:{sky:["#3A2A1E","#7A5530"],hill1:"#6E563B",hill2:"#8C5A3C",ground:"#5A4028",sun:"#E0C07A",house:{wall:"#B98A3E",roof:"#8C5A3C",dark:"#8C6A2E"},tree:{trunk:"#6E563B",leaf:"#4E8C86",leaf2:"#3A6B66"},figure:"#2E2118"},outline:"#2E2118",lw:1.6,vignette:"rgba(30,18,8,0.6)",extra:(g,S)=>{
+    // brass rivets on the house wall + one gear + a brass frame
+    g.fillStyle="#E0C07A";
+    for(let i=0;i<5;i++){g.beginPath();g.arc(S.house.x+8+i*14,S.house.y-8,2.2,0,Math.PI*2);g.fill()}
+    for(let i=0;i<4;i++){g.beginPath();g.arc(S.house.x+8+i*18,S.house.y-S.house.h+6,1.8,0,Math.PI*2);g.fill()}
+    const gx=S.tree.x+58,gy=S.tree.y-26,gr=15;
+    g.save();g.translate(gx,gy);
+    g.fillStyle="#8C5A3C";g.beginPath();g.arc(0,0,gr,0,Math.PI*2);g.fill();
+    g.fillStyle="#B98A3E";for(let i=0;i<8;i++){const a=i/8*Math.PI*2;g.save();g.rotate(a);g.fillRect(-3,-gr-5,6,7);g.restore()}
+    g.beginPath();g.arc(0,0,gr*0.62,0,Math.PI*2);g.fill();
+    g.fillStyle="#3A2A1E";g.beginPath();g.arc(0,0,gr*0.3,0,Math.PI*2);g.fill();
+    g.restore();
+    g.strokeStyle="#B98A3E";g.lineWidth=3;g.strokeRect(3,3,W-6,H-6);
+  }}},
+ {id:"crayon",name:"كرايون أطفال",meta:"ورق #FFFDF5، ألوان كرايون دافية، خطوط بتترعش (سماكة متغيرة)، حبيبات ١٢٪.",sw:["#FFFDF5","#E85D4A","#F2B134","#4FA3D1","#7FBF6A","#8E6BB5"],
+  o:{p:{sky:["#FFFDF5","#FFFDF5"],hill1:"#7FBF6A",hill2:"#5A9E4A",ground:"#F2B134",sun:"#F2B134",house:{wall:"#FFFDF5",roof:"#E85D4A",dark:"#F6C9C0"},tree:{trunk:"#8C6A4F",leaf:"#7FBF6A",leaf2:"#4E8C3E"},figure:"#8E6BB5"},outline:"#4A3A2E",lw:2.4,flatSky:true,texture:"grain",extra:(g,S)=>{
+    // crayon: wobbly restrokes over the outlines, like a kid going over the line twice
+    const wob=(pts)=>{g.beginPath();for(let i=0;i<pts.length;i++){const [x,y]=pts[i];i?g.lineTo(x+Math.sin(i*2.7)*2.2,y+Math.cos(i*1.9)*2.2):g.moveTo(x,y)}g.stroke()};
+    g.lineWidth=2.6;g.lineJoin="round";g.lineCap="round";
+    g.strokeStyle="#E85D4A";wob([[S.house.x-10,S.house.y-S.house.h],[S.house.x+S.house.w/2,S.house.y-S.house.h-S.house.roof],[S.house.x+S.house.w+10,S.house.y-S.house.h]]);
+    g.strokeStyle="#4A3A2E";wob([[S.house.x,S.house.y],[S.house.x,S.house.y-S.house.h],[S.house.x+S.house.w,S.house.y-S.house.h],[S.house.x+S.house.w,S.house.y]]);
+    g.strokeStyle="#7FBF6A";const pts=[];for(let i=0;i<=14;i++){const a=i/14*Math.PI*2;pts.push([S.tree.x+Math.cos(a)*S.tree.r,S.tree.y-S.tree.h-6+Math.sin(a)*S.tree.r*0.86])}wob(pts);
+    g.strokeStyle="#8C6A4F";wob([[S.tree.x-5,S.tree.y],[S.tree.x-5,S.tree.y-S.tree.h]]);
+    g.strokeStyle="#F2B134";wob([[0,S.horizon],[W*0.5,S.horizon+6],[W,S.horizon]]);
+  }}}
+];
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
+EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,sw:x.sw,draw:(cv)=>styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell"+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
