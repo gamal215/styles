@@ -175,6 +175,9 @@
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .s34{padding:0;background:#D9D8D3;border:0;border-radius:3px;box-shadow:inset 0 0 0 1px #B9B6AE}
 .s35{padding:0;background:#071229;border:0;border-radius:16px;box-shadow:inset 0 0 0 1px #16233C}
+.s36{padding:0;background:#08080A;border:0;border-radius:2px;box-shadow:inset 0 0 0 1px #232326}
+.s37{padding:0;background:#F3ECDA;border:0;border-radius:4px;box-shadow:inset 0 0 0 1px #C7D9C8}
+.s38{padding:0;background:#000;border:0;border-radius:2px}
 </style>
 </head>
 <body>
@@ -553,7 +556,10 @@ const EXTRA=[
  {id:"onecolor",name:"قاعدة اللون الواحد (مبدأ ألوان)",src:"سطح غالب ٧٧٪ + لون مشبع واحد شايل المعنى + غوامق متلوّنة مش رمادية — الكرسي الأحمر هو الحاجة الوحيدة المشبعة",meta:"مبدأ: سطح #E7E5E2 بياخد ~٧٧٪ من الكادر، لون واحد مشبع #E2453A بيسحب العين على طول، والغامق #2A2320 بنّي مش رمادي محايد — تلات أدوار، مفيش رابع.",sw:["#E7E5E2","#CFCCC8","#E2453A","#2A2320","#4A4038"],draw:drawOneColor,shell:"s33"}
 ,
  {id:"voxdoc",name:"VOX وثائقي (كولاج ورقي)",src:"من فيديو Beshoy Magdy «ستايل VOX» + الريل بتاعه — ورق كريمي وشبكة طباعية، أحمر واحد، صور أرشيف أبيض وأسود بإطار أبيض، ورقم سيريف كبير",meta:"VOX: ورق #D9D8D3، شبكة #CFCDC6، أحمر #B21621، أسود #141210، رمادي فوتو #8C8A85، إطار أبيض #FFFFFF — خط أحمر 7px فوق وتحت، الرقم السيريف ١٦٪ من ارتفاع الكادر، الكابشن الأحمر ٤٪، وكل صورة بإطار أبيض وظل خفيف.",sw:["#D9D8D3","#B21621","#141210","#8C8A85","#FFFFFF"],draw:drawVoxDoc,shell:"s34"},
- {id:"flatnight",name:"فيكتور ليلي (شرح تطبيق)",src:"من فيديو Amin Khaled لتطبيق «إيد واحدة» — شارع بالليل بفيكتور مسطح، شبابيك دافية على سما كحلي، من غير خطوط",meta:"فيكتور ليلي: سما #071229، ظل #1F1622، شبابيك #C17942 / #9A5B37، جلد #6A4338، شاشة #F1F4F4 — صفر outlines، النور بتدرّج شعاعي دافي، والشخصية سيلويت بنور rim دافي.",sw:["#071229","#1F1622","#C17942","#9A5B37","#F1F4F4"],draw:drawFlatNight,shell:"s35"}
+ {id:"flatnight",name:"فيكتور ليلي (شرح تطبيق)",src:"من فيديو Amin Khaled لتطبيق «إيد واحدة» — شارع بالليل بفيكتور مسطح، شبابيك دافية على سما كحلي، من غير خطوط",meta:"فيكتور ليلي: سما #071229، ظل #1F1622، شبابيك #C17942 / #9A5B37، جلد #6A4338، شاشة #F1F4F4 — صفر outlines، النور بتدرّج شعاعي دافي، والشخصية سيلويت بنور rim دافي.",sw:["#071229","#1F1622","#C17942","#9A5B37","#F1F4F4"],draw:drawFlatNight,shell:"s35"},
+ {id:"luxnoir",name:"كتالوج فاخر (صفحة سودا)",src:"من ريل Gilt Foundry (موقع The Anatomy of a Suit) — صفحة كتالوج سودا: بدلة كشمير بإضاءة حافة، عنوان سيريف، وأرقام فصول صغيرة",meta:"كتالوج فاخر: أرضية #08080A، كشمير #C8C5A5 وظلّه #6E6B58، حافة دافية #E09A5F، أبيض #FCFCFC، خطوط شعرية #2A2A2E — ٤٢٪ من الكادر تحت ٤٥، صفر تشبّع غير اللمسة الدافية، القطعة معزولة على أسود ومفيش أي إطار أو حدود، والتايب سيريف ٣٢px مع أرقام فصول ٨px.",sw:["#08080A","#C8C5A5","#6E6B58","#E09A5F","#FCFCFC"],draw:drawLuxNoir,shell:"s36"},
+ {id:"warqa",name:"صفحة ورقية بحثية (عربي)",src:"من ريل «برمبال القديمة» — صفحة بحث عربي: ورق كريمي، إطار زيتوني رفيع، كروت بيضا فيها رسم بياني وجدول وصفحة كتاب، وأسهم حمرا صغيرة",meta:"ورقة بحثية: ورق #F3ECDA، كروت #FCF8EE، إطار زيتوني #C7D9C8، حبر #222C1D، بنّي #8D7E62، أحمر طوبي #AC5330، ذهبي #EDC539 — ٩٧٪ من الكادر فوق ١٧٠، الأكسنت الأحمر ٠٫٥٪ بس، والتشبّع ٨٫٨٪؛ كل دليل في كارت بإطار شعري، والمصادر شرائح صغيرة تحت.",sw:["#F3ECDA","#FCF8EE","#C7D9C8","#222C1D","#AC5330","#EDC539"],draw:drawWarqa,shell:"s37"},
+ {id:"duel",name:"نزال صحراوي (أنمي مسطّح)",src:"من ريل Mohamed Tarek Elattar (Kling) — مبارزة في الصحرا: سما سماوي، رمل برتقالي، بطل بروب أبيض، وخصم ماجنتا بقرون، وخطوط سرعة من نقطة الاشتباك",meta:"نزال: سما #62B2F7، رمل #F09A4E و#FCB866، روب #EADCC4 وظلّه #C0A691، خصم #C42A4E و#7E1B42، حبر #221B2B — ألوان متضادة (سما/رمل) مع أكسنت ماجنتا واحد للخصم، تظليل مسطّح بنغمتين، خطوط سرعة بيضا من نقطة واحدة، وبارات سودة فوق وتحت (نسبة ٢:١).",sw:["#62B2F7","#F09A4E","#EADCC4","#C42A4E","#221B2B"],draw:drawDuel,shell:"s38"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -2268,6 +2274,209 @@ function drawFlatNight(cv){
   g.fillStyle="#050A15";
   g.beginPath();g.moveTo(0,H);g.lineTo(0,H*0.72);g.lineTo(W*0.16,H*0.86);g.lineTo(W*0.22,H);g.closePath();g.fill();
   g.beginPath();g.moveTo(W,H);g.lineTo(W,H*0.78);g.lineTo(W*0.84,H*0.90);g.lineTo(W*0.78,H);g.closePath();g.fill();
+}
+
+function drawLuxNoir(cv){
+  const g=cv.getContext("2d");
+  const bg="#08080A",camel="#C8C5A5",lit="#E4E1C9",mid="#B0AD90",shade="#6E6B58",warm="#E09A5F",white="#FCFCFC",hair="#2A2A2E",dim="#8A8778";
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const pool=g.createRadialGradient(200,160,8,200,160,230);
+  pool.addColorStop(0,"rgba(224,154,95,0.18)");pool.addColorStop(0.5,"rgba(224,154,95,0.06)");pool.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=pool;g.fillRect(0,0,W,H);
+  g.fillStyle=hair;g.fillRect(40,284,W-80,1);
+  g.fillStyle="rgba(0,0,0,0.6)";g.beginPath();g.ellipse(196,283,92,8,0,0,7);g.fill();
+  const cx=196;
+  const poly=(pts,fill)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=fill;g.fill()};
+  // sleeves
+  poly([[cx-66,98],[cx-92,222],[cx-64,226],[cx-50,112]],camel);
+  poly([[cx+66,98],[cx+92,222],[cx+64,226],[cx+50,112]],camel);
+  // torso
+  poly([[cx-70,96],[cx-40,80],[cx+40,80],[cx+70,96],[cx+58,254],[cx-58,254]],camel);
+  // shading on the right half
+  g.save();
+  g.beginPath();g.moveTo(cx-70,96);g.lineTo(cx-40,80);g.lineTo(cx+40,80);g.lineTo(cx+70,96);g.lineTo(cx+58,254);g.lineTo(cx-58,254);g.closePath();g.clip();
+  const sh=g.createLinearGradient(cx-20,0,cx+70,0);
+  sh.addColorStop(0,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,0.50)");
+  g.fillStyle=sh;g.fillRect(cx-20,60,110,210);
+  const rim=g.createLinearGradient(cx-72,0,cx-24,0);
+  rim.addColorStop(0,"rgba(224,154,95,0.95)");rim.addColorStop(1,"rgba(224,154,95,0)");
+  g.fillStyle=rim;g.fillRect(cx-80,60,60,210);
+  g.strokeStyle="rgba(252,252,252,0.06)";g.lineWidth=1;
+  for(let i=0;i<4;i++){g.beginPath();g.moveTo(cx-44+i*20,116);g.lineTo(cx-48+i*20,250);g.stroke()}
+  g.restore();
+  // open front
+  poly([[cx-26,94],[cx+26,94],[cx,166]],bg);
+  // lapels
+  poly([[cx-26,94],[cx-2,162],[cx-46,104]],lit);
+  poly([[cx+26,94],[cx+2,162],[cx+46,104]],mid);
+  // collar
+  poly([[cx-26,94],[cx-9,78],[cx-1,86],[cx-18,100]],lit);
+  poly([[cx+26,94],[cx+9,78],[cx+1,86],[cx+18,100]],mid);
+  // buttons
+  g.fillStyle=shade;g.beginPath();g.arc(cx,184,3.2,0,7);g.fill();g.beginPath();g.arc(cx,208,3.2,0,7);g.fill();
+  // pocket + hem shadow
+  g.strokeStyle=shade;g.lineWidth=1;g.beginPath();g.moveTo(cx+14,172);g.lineTo(cx+46,172);g.stroke();
+  g.fillStyle="rgba(0,0,0,0.28)";g.fillRect(cx-58,246,116,8);
+  // type block
+  g.textAlign="right";
+  g.fillStyle=dim;g.font="600 9px 'Segoe UI',Tahoma,sans-serif";
+  g.fillText("الفصل الثالث — الصوف",W-34,52);
+  g.fillStyle=white;g.font="700 32px Georgia,'Times New Roman',serif";
+  g.fillText("قصة",W-34,100);
+  g.fillText("الصوف",W-34,136);
+  g.fillStyle=hair;g.fillRect(W-184,152,150,1);
+  g.fillStyle=dim;g.font="400 9px Tahoma,sans-serif";
+  g.fillText("صوف إنجليزي ٢٨٠ غرام",W-34,172);
+  g.fillText("بطانة حرير، أربعة أزرار",W-34,188);
+  g.fillStyle=warm;g.font="600 8px Tahoma,sans-serif";
+  g.fillText("اطلب القياس",W-34,214);
+  g.textAlign="left";g.font="600 8px Tahoma,sans-serif";
+  const ch=[["٠١","الصوف",false],["٠٢","البطانة",false],["٠٣","القصة",true],["٠٤","الغرزة",false]];
+  ch.forEach((c,i)=>{const y=252+i*13;g.fillStyle=c[2]?white:"#4E4C46";g.fillText(c[0]+"  "+c[1],40,y);
+    if(c[2]){g.fillStyle=warm;g.beginPath();g.arc(32,y-3,2.4,0,7);g.fill()}});
+  g.fillStyle=hair;g.fillRect(34,302,W-68,1);
+  g.fillStyle="#4E4C46";g.font="600 8px Tahoma,sans-serif";g.fillText("أرشيف الأناقة",34,316);
+  g.textAlign="right";g.fillText("٠٤ / ١٢",W-34,316);
+}
+
+function drawWarqa(cv){
+  const g=cv.getContext("2d");
+  const paper="#F3ECDA",card="#FCF8EE",olive="#C7D9C8",ink="#222C1D",tan="#D4CAB2",brown="#8D7E62",red="#AC5330",gold="#EDC539";
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  g.strokeStyle=olive;g.lineWidth=2;g.strokeRect(9,9,W-18,H-18);
+  g.textAlign="right";g.fillStyle=ink;g.font="700 11px Tahoma,Arial,sans-serif";
+  g.fillText("برمبال القديمة",W-22,34);
+  g.fillStyle=brown;g.font="600 7px Tahoma,sans-serif";
+  g.fillText("حكاية قرية من المصادر",W-22,46);
+  g.strokeStyle=olive;g.lineWidth=1.2;g.strokeRect(22,20,18,18);
+  g.fillStyle=olive;g.fillRect(26,24,10,10);
+  g.fillStyle=brown;g.textAlign="left";g.font="600 7px Tahoma,sans-serif";
+  g.fillText("٤ / ١٢",24,52);
+  g.fillStyle=olive;g.fillRect(22,60,W-44,1.5);
+  const ax=W-22-206,ay=72,aw=206,ah=130;
+  g.fillStyle=card;g.fillRect(ax,ay,aw,ah);
+  g.strokeStyle=olive;g.lineWidth=1;g.strokeRect(ax+.5,ay+.5,aw-1,ah-1);
+  g.textAlign="right";g.fillStyle=ink;g.font="700 8px Tahoma,sans-serif";
+  g.fillText("عدد السكان سنة ١٩٠٠",ax+aw-12,ay+18);
+  const bars=[0.42,0.56,0.5,0.72,0.6,0.92],bw=18,gap=9,base=ay+ah-16;
+  bars.forEach((v,i)=>{const hgt=v*76,bx=ax+aw-14-bw-i*(bw+gap);
+    g.fillStyle=(i===5)?gold:olive;g.fillRect(bx,base-hgt,bw,hgt)});
+  g.fillStyle=brown;g.fillRect(ax+12,base,aw-24,1.5);
+  g.fillStyle=brown;g.font="600 6px Tahoma,sans-serif";g.textAlign="right";
+  g.fillText("١٨٨٠  ١٨٩٠  ١٩٠٠  ١٩١٠",ax+aw-12,base+9);
+  const bx=22,by=72,bw2=W-44-206-12,bh2=130;
+  g.fillStyle=card;g.fillRect(bx,by,bw2,bh2);
+  g.strokeStyle=olive;g.lineWidth=1;g.strokeRect(bx+.5,by+.5,bw2-1,bh2-1);
+  g.fillStyle="#FFFDF6";g.fillRect(bx+14,by+14,bw2-28,bh2-38);
+  g.fillStyle=tan;g.fillRect(bx+bw2/2-0.5,by+14,1,bh2-38);
+  g.fillStyle=tan;
+  for(let r=0;r<7;r++){g.fillRect(bx+bw2/2+8,by+22+r*10,(bw2/2-30)*(r%3===2?0.6:1),1.8);
+    g.fillRect(bx+16,by+22+r*10,(bw2/2-30)*(r%2?0.75:1),1.8)}
+  g.fillStyle=red;g.fillRect(bx+bw2/2+22,by+42,44,2);
+  g.fillStyle=brown;g.font="600 6.5px Tahoma,sans-serif";g.textAlign="center";
+  g.fillText("الخطط التوفيقية — علي مبارك",bx+bw2/2,by+bh2-9);
+  g.textAlign="right";g.font="600 7px Tahoma,sans-serif";
+  const chips=["ياقوت الحموي","ابن الجيعان","ابن مماتي","محمد رمزي"];
+  let cxp=W-22;
+  chips.forEach(t=>{const wd=t.length*3.4+14;cxp-=wd+6;
+    g.fillStyle="rgba(199,217,200,0.45)";g.fillRect(cxp,216,wd,16);
+    g.strokeStyle=olive;g.lineWidth=1;g.strokeRect(cxp+.5,216.5,wd-1,15);
+    g.fillStyle=ink;g.textAlign="center";g.fillText(t,cxp+wd/2,227)});
+  g.fillStyle=ink;g.textAlign="right";g.font="700 12px Georgia,'Times New Roman',serif";
+  g.fillText("تاريخ ٢١ ربيع الأول ٧٦١ هـ على وقفٍ مكتوب",W-22,258);
+  g.fillStyle=brown;g.font="400 8px Tahoma,sans-serif";
+  g.fillText("من المعجم إلى خريطة المساحة المصرية ١٩١٣",W-22,274);
+  g.fillStyle=olive;g.fillRect(22,290,W-44,1);
+  g.fillStyle=red;g.textAlign="right";g.font="700 9px Tahoma,sans-serif";
+  g.fillText("تابع القراءة ←",W-22,308);
+  g.fillStyle=brown;g.textAlign="left";g.font="600 7px Tahoma,sans-serif";
+  g.fillText("حلقة ٤",24,308);
+}
+
+function drawDuel(cv){
+  const g=cv.getContext("2d");
+  const sky="#62B2F7",sky2="#A6D4FA",sand="#F09A4E",sandL="#FCB866",sandD="#DD8034",robe="#EADCC4",robeS="#C9AF92",demon="#C42A4E",demonD="#7E1B42",ink="#221B2B",bar="#000000";
+  g.fillStyle=bar;g.fillRect(0,0,W,H);
+  const top=14,bot=H-14;
+  g.save();g.beginPath();g.rect(0,top,W,bot-top);g.clip();
+  const sk=g.createLinearGradient(0,top,0,206);
+  sk.addColorStop(0,sky);sk.addColorStop(1,sky2);
+  g.fillStyle=sk;g.fillRect(0,top,W,bot-top);
+  g.fillStyle="rgba(255,255,255,0.92)";g.beginPath();g.arc(W*0.84,50,8,0,7);g.fill();
+  g.fillStyle="rgba(255,255,255,0.14)";g.beginPath();g.arc(W*0.84,50,20,0,7);g.fill();
+  g.fillStyle="#8C6A55";g.fillRect(W*0.05,176,52,28);
+  g.fillRect(W*0.05+7,162,10,16);g.fillRect(W*0.05+32,168,9,12);
+  g.fillStyle=sand;g.beginPath();g.moveTo(0,204);g.lineTo(W,204);g.lineTo(W,bot);g.lineTo(0,bot);g.closePath();g.fill();
+  g.fillStyle=sandL;g.beginPath();g.moveTo(0,204);g.lineTo(W,204);g.lineTo(W,222);g.lineTo(0,216);g.closePath();g.fill();
+  g.fillStyle=sandD;
+  g.beginPath();g.moveTo(0,244);g.quadraticCurveTo(150,226,310,250);g.lineTo(310,268);g.lineTo(0,264);g.closePath();g.fill();
+  g.beginPath();g.moveTo(W,254);g.quadraticCurveTo(W-170,236,W-340,260);g.lineTo(W-340,278);g.lineTo(W,274);g.closePath();g.fill();
+  g.fillStyle="rgba(252,184,102,0.5)";g.fillRect(0,296,W,9);
+  const cx=W*0.5,cy=198;
+  // ground shadows
+  g.fillStyle="rgba(150,80,40,0.35)";
+  g.beginPath();g.ellipse(158,252,34,7,0,0,7);g.fill();
+  g.beginPath();g.ellipse(W*0.76,254,30,7,0,0,7);g.fill();
+  // speed lines
+  g.strokeStyle="rgba(255,255,255,0.7)";g.lineWidth=1.3;
+  for(let i=0;i<16;i++){const a=-0.2+ (i/15)*Math.PI*2, r0=54+((i*29)%34);
+    g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0*0.6);
+    g.lineTo(cx+Math.cos(a)*(r0+58),cy+Math.sin(a)*(r0+58)*0.6);g.stroke()}
+  // HERO (left)
+  const hx=152,hy=252;
+  g.fillStyle=robeS;
+  g.beginPath();g.moveTo(hx-26,hy);g.lineTo(hx+24,hy);g.lineTo(hx+11,hy-74);g.lineTo(hx-13,hy-74);g.closePath();g.fill();
+  g.fillStyle=robe;
+  g.beginPath();g.moveTo(hx-24,hy-2);g.lineTo(hx+16,hy-2);g.lineTo(hx+10,hy-74);g.lineTo(hx-12,hy-74);g.closePath();g.fill();
+  // cape + two flying scarves
+  g.fillStyle="#F6EAD0";
+  g.beginPath();g.moveTo(hx-10,hy-72);g.quadraticCurveTo(hx-74,hy-92,hx-108,hy-58);
+  g.quadraticCurveTo(hx-70,hy-72,hx-6,hy-56);g.closePath();g.fill();
+  g.fillStyle="#EADCC4";
+  g.beginPath();g.moveTo(hx-8,hy-64);g.quadraticCurveTo(hx-58,hy-54,hx-86,hy-30);
+  g.quadraticCurveTo(hx-52,hy-44,hx-4,hy-48);g.closePath();g.fill();
+  // head + turban + face shadow
+  g.fillStyle="#E8D2AE";g.beginPath();g.arc(hx,hy-84,8.5,0,7);g.fill();
+  g.fillStyle="#FFF8EC";g.beginPath();g.arc(hx-1,hy-88,9.5,Math.PI,0);g.fill();g.fillRect(hx-10.5,hy-88,19,3.5);
+  g.fillStyle="rgba(34,27,43,0.75)";g.fillRect(hx+1,hy-84,6,3);
+  // arm + blade
+  g.strokeStyle="#F6EFE2";g.lineWidth=4.5;g.lineCap="round";
+  g.beginPath();g.moveTo(hx+6,hy-62);g.lineTo(hx+26,hy-88);g.stroke();
+  g.strokeStyle="#FFFFFF";g.lineWidth=5;
+  g.beginPath();g.moveTo(hx+26,hy-88);g.lineTo(cx-12,cy+2);g.stroke();
+  g.strokeStyle="#AFC0D2";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(hx+26,hy-86);g.lineTo(cx-12,cy+4);g.stroke();
+  // DEMON (right), leaning in
+  const dx=W*0.76,dy=254;
+  g.save();g.translate(dx,dy);g.rotate(-0.10);
+  g.fillStyle=demonD;
+  g.beginPath();g.moveTo(-18,0);g.lineTo(20,0);g.lineTo(10,-72);g.lineTo(-10,-72);g.closePath();g.fill();
+  g.fillStyle=demon;
+  g.beginPath();g.moveTo(-14,-2);g.lineTo(14,-2);g.lineTo(8,-70);g.lineTo(-8,-70);g.closePath();g.fill();
+  g.beginPath();g.arc(0,-80,10.5,0,7);g.fill();
+  g.beginPath();g.moveTo(-9,-88);g.lineTo(-24,-116);g.lineTo(-3,-95);g.closePath();g.fill();
+  g.beginPath();g.moveTo(9,-88);g.lineTo(24,-116);g.lineTo(3,-95);g.closePath();g.fill();
+  g.strokeStyle=demon;g.lineWidth=5;g.lineCap="round";
+  g.beginPath();g.moveTo(-10,-60);g.lineTo(-64,-46);g.stroke();
+  g.beginPath();g.moveTo(6,-58);g.lineTo(-58,-30);g.stroke();
+  g.strokeStyle=demonD;g.lineWidth=2;
+  g.beginPath();g.moveTo(-64,-46);g.lineTo(-76,-54);g.stroke();
+  g.beginPath();g.moveTo(-58,-30);g.lineTo(-70,-24);g.stroke();
+  g.fillStyle="#FFE14D";g.fillRect(-6,-83,4,2.4);g.fillRect(2,-83,4,2.4);
+  g.restore();
+  // slash arc across the clash
+  g.strokeStyle="rgba(255,255,255,0.88)";g.lineWidth=5;g.lineCap="round";
+  g.beginPath();g.moveTo(cx-92,cy+64);g.quadraticCurveTo(cx+10,cy+6,cx+108,cy-52);g.stroke();
+  g.strokeStyle="rgba(255,255,255,0.35)";g.lineWidth=2;
+  g.beginPath();g.moveTo(cx-90,cy+72);g.quadraticCurveTo(cx+8,cy+6,cx+108,cy-48);g.stroke();
+  // spark
+  g.fillStyle="rgba(196,42,78,0.8)";g.beginPath();g.arc(cx,cy,15,0,7);g.fill();
+  g.fillStyle="#FFFFFF";g.beginPath();g.arc(cx,cy,7,0,7);g.fill();
+  g.restore();
+  g.fillStyle="#F5EFE4";g.textAlign="right";g.font="700 11px Tahoma,Arial,sans-serif";
+  g.fillText("نزال",W-14,H-3);
+  g.fillStyle="#8A8175";g.textAlign="left";g.font="600 7px Tahoma,sans-serif";
+  g.fillText("مشهد ٢ — الغروب",12,H-4);
 }
 
 const grid=document.getElementById("grid");
