@@ -64,6 +64,20 @@
 .cell.s12{padding:8px;background:#FFF6E4;border:4px solid #1E1A22;border-radius:22px}
 .cell.s12 h2{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:16px;color:#1E1A22;padding:6px 8px 0}
 .cell.s12 .meta,.cell.s12 .src{color:#5A4A3A;padding:0 8px 6px}
+
+.cell.s13{padding:0;background:#0E1620;border:0;border-top:3px solid #7FD3E8;border-radius:2px}
+.cell.s13 h2{font-family:ui-monospace,Menlo,monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#CFEFFF;padding:12px 12px 2px}
+.cell.s13 .meta,.cell.s13 .src{color:#8FA8BE;padding:0 12px 6px;font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.cell.s14{padding:0;background:#1B2A4A;border:0;border-radius:0;position:relative;overflow:hidden}
+.cell.s14::before{content:"";position:absolute;inset-inline:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,#1B2A4A 0 8px,#243758 8px 16px)}
+.cell.s14 h2{font-family:Georgia,serif;font-variant:small-caps;font-size:18px;letter-spacing:1px;color:#F5E6B8;padding:20px 14px 2px}
+.cell.s14 .meta,.cell.s14 .src{color:#A8BEDC;padding:0 14px 8px}
+.cell.s15{padding:0;background:#F3EDE1;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #1A1A1A,inset 0 0 0 4px #F3EDE1,inset 0 0 0 5px #1A1A1A}
+.cell.s15 h2{font-family:"Arial Narrow",Impact,sans-serif;font-size:19px;letter-spacing:1.5px;text-transform:uppercase;color:#0F5FB0;padding:14px 16px 0}
+.cell.s15 .meta,.cell.s15 .src{color:#5A5348;padding:0 16px 8px}
+.cell.s16{padding:0;background:#E8C48F;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #C98A3E,inset 0 0 0 7px #E8C48F,inset 0 0 0 8px #241C14}
+.cell.s16 h2{font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:3px;color:#241C14;padding:16px 16px 0}
+.cell.s16 .meta,.cell.s16 .src{color:#5B4526;padding:0 16px 8px}
 </style>
 </head>
 <body>
@@ -387,7 +401,11 @@ const EXTRA=[
 
  {id:"anime3d",name:"أنمي 3D (بورتريه مجسّم)",src:"بورتريه بأنمي ثلاثي الأبعاد: تظليل بثلاث باندات، لمعة على الشعر، rim سماوي، خلفية bokeh بعمق ميدان",meta:"أنمي 3D: بشرة #F6D3B0 وباند وسط #E8B48C وظل #C98A72، شعر #2A2440/#443A66 ولمعة #8E7BD6، عين بتدرّج #6FD0FF→#1B6FA8، rim #9FD8FF ٤px، bokeh خلفي، شعرة أمامية بتبني عمق.",sw:["#2B3A66","#F6D3B0","#E8B48C","#C98A72","#2A2440","#6FD0FF","#9FD8FF"],draw:drawAnime3D,shell:"s10"},
  {id:"anime2d",name:"أنمي 2D (شخصية كاملة)",src:"شخصية كاملة على تلة بهوا ووشاح طاير، خط رفيع ١.٤px، تظليل نغمتين، فضاء سالب على الشمال",meta:"أنمي 2D: خط #2B2233 ١.٤px، سما #BFE8FF→#FFF1D8، تلال #9AD98A/#6FBF74، معطف #2E4A7A وظل #243B63، وشاح #E8574A، لمعة #FFF6C8 — نغمتين بس لكل شكل.",sw:["#BFE8FF","#9AD98A","#2E4A7A","#E8574A","#2B2233"],draw:drawAnime2D,shell:"s11"},
- {id:"cartoon",name:"كرتون (شخصية)",src:"وحش كرتوني: خط ٦px، أشكال مطاطية، عين كبيرة، ظل كرسنت واحد، خلفية شمس مشعّة",meta:"كرتون: خط #1E1A22 ٦px، برتقالي #FF6B35 وظلّه #E24E20، أصفر #FFD23F، تركواز #7FD1C4، أبيض للقفازات والعين، تظليل نغمة واحدة بحافة صلبة.",sw:["#FF6B35","#E24E20","#FFD23F","#7FD1C4","#1E1A22"],draw:drawCartoon,shell:"s12"}
+ {id:"cartoon",name:"كرتون (شخصية)",src:"وحش كرتوني: خط ٦px، أشكال مطاطية، عين كبيرة، ظل كرسنت واحد، خلفية شمس مشعّة",meta:"كرتون: خط #1E1A22 ٦px، برتقالي #FF6B35 وظلّه #E24E20، أصفر #FFD23F، تركواز #7FD1C4، أبيض للقفازات والعين، تظليل نغمة واحدة بحافة صلبة.",sw:["#FF6B35","#E24E20","#FFD23F","#7FD1C4","#1E1A22"],draw:drawCartoon,shell:"s12"},
+ {id:"lowpoly",name:"Low-poly 3D (جزيرة طايرة)",src:"جزيرة صخرية طايرة بشلال و صنوبر، كل حاجة مثلثات مسطحة من غير خطوط",meta:"Low-poly: صخر #6B7C93/#4A586B/#2E3A4A، عشب #7BC96F/#4E9E52، سما #7FD3E8/#4FA8C8/#2E6E96، ميه #CFEFFF/#8FD3F2، شمس #FFD98A — كل وش لون مسطح، صفر أوتلاین، صفر تدرّج جوه الأشكال.",sw:["#7FD3E8","#4FA8C8","#6B7C93","#4E9E52","#CFEFFF","#FFD98A"],draw:drawLowPoly,shell:"s13"},
+ {id:"papercut",name:"Papercut (غابة طبقات)",src:"غابة ورق مقصوص بالليل: ست طبقات، كل طبقة بظل قاسي، قمر مقطوع",meta:"Papercut: سما #1B2A4A، طبقات #2E4A6B/#3D6285/#24405C/#16263C، ظل كل طبقة أغمق بـ٤٥٪ ومزحزح ٦px، قمر #F5E6B8، حواف حادة زي المقص.",sw:["#1B2A4A","#2E4A6B","#3D6285","#24405C","#F5E6B8"],draw:drawPapercut,shell:"s14"},
+ {id:"riso",name:"Risograph (طريق صحراوي)",src:"طريق صحراوي ونخلة وشمس، مطبوع بثلاث أحبار بإزاحة طباعة",meta:"Riso: ورق #F3EDE1، أحبار #FF48B0 + #0F5FB0 + #FFD400، كل حبر مزحزح ٢px عن التاني، نقاط هافتون ٢px في الظلال، أسود #1A1A1A للحروف بس.",sw:["#FF48B0","#0F5FB0","#FFD400","#1A1A1A","#F3EDE1"],draw:drawRiso,shell:"s15"},
+ {id:"egypt",name:"مصري قديم (سجل ونقش)",src:"سجل مصري: قرص شمس مجنّح، شخصية بروفايل بعين كحلية، بوص وحروف هيروغليفية",meta:"مصري: حجر رملي #E8C48F، مغرة #C98A3E، لازورد #2C4A8C، فيروز #3E8E8A، أسود #241C14، دهب #D9A441 — كله مسطح، خط أسود ٢px، والرسم على سجلات أفقية.",sw:["#E8C48F","#C98A3E","#2C4A8C","#3E8E8A","#D9A441","#241C14"],draw:drawEgypt,shell:"s16"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -1080,6 +1098,170 @@ function drawCartoon(cv){                  // cartoon: chunky creature, thick ou
   g.beginPath();g.arc(cx+114,cy-32,15,0,7);g.fill();g.stroke();
   // squash shadow under feet
   g.save();g.globalAlpha=0.25;g.fillStyle="#1E1A22";g.beginPath();g.ellipse(cx,cy+88,64,12,0,0,7);g.fill();g.restore();
+}
+
+
+/* ---------- batch 5: low-poly, papercut, risograph, Egyptian ---------- */
+function drawLowPoly(cv){                  // low-poly: floating island, every face a flat triangle, no outlines
+  const g=cv.getContext("2d");
+  const T=(ax,ay,bx,by,cx,cy,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(cx,cy);g.closePath();g.fill()};
+  // faceted sky
+  g.fillStyle="#7FD3E8";g.fillRect(0,0,W,H);
+  T(0,0,W,0,W*0.55,H,"#9FE0F0");T(0,0,W*0.55,H,0,H,"#6FC6DE");T(W*0.55,H,W,H,W*0.62,H*0.45,"#8FD8EA");
+  T(0,0,W*0.3,H*0.2,0,H,"#AEE8F5");T(W*0.3,H*0.2,W*0.55,H,0,H,"#63BED8");
+  // sun as a facet fan
+  const sx=W*0.78,sy=H*0.22,sr=42;
+  T(sx,sy,sx-sr,sy+8,sx-10,sy+sr,"#FFE3A0");T(sx,sy,sx+sr*0.8,sy-16,sx+10,sy+sr,"#FFD98A");T(sx,sy,sx-sr,sy-14,sx+sr*0.8,sy-16,"#FFF0C4");
+  // island: grass top + rock wedge underneath
+  const cx=W*0.42, gy=H*0.44, gw=150;
+  T(cx-gw,gy,cx-20,gy-30,cx+18,gy+4,"#7BC96F");T(cx-gw,gy,cx-gw+40,gy+16,cx-20,gy-30,"#8ED77C");
+  T(cx-20,gy-26,cx+gw*0.5,gy-14,cx+18,gy+4,"#5FB55C");
+  T(cx+gw*0.5,gy-14,cx+gw,gy+10,cx+18,gy+4,"#4E9E52");
+  T(cx-gw,gy,cx-40,gy+52,cx+10,gy+34,"#6B7C93");
+  T(cx-40,gy+52,cx+70,gy+96,cx+10,gy+34,"#4A586B");
+  T(cx+10,gy+34,cx+70,gy+96,cx+gw*0.62,gy+26,"#2E3A4A");
+  T(cx+gw*0.62,gy+26,cx+gw,gy+10,cx+10,gy+34,"#3B4A5C");
+  T(cx-40,gy+52,cx+18,gy+150,cx+70,gy+96,"#26313F");
+  T(cx+70,gy+96,cx+18,gy+150,cx+52,gy+168,"#1C2530");
+  // waterfall: quads of pale water falling off the edge
+  const wx=cx+gw*0.30;
+  g.fillStyle="#CFEFFF";g.beginPath();g.moveTo(wx,gy+18);g.lineTo(wx+26,gy+24);g.lineTo(wx+18,H);g.lineTo(wx-8,H);g.closePath();g.fill();
+  g.fillStyle="#8FD3F2";g.beginPath();g.moveTo(wx+8,gy+22);g.lineTo(wx+26,gy+24);g.lineTo(wx+18,H);g.lineTo(wx+6,H);g.closePath();g.fill();
+  g.fillStyle="#EAF8FF";g.beginPath();g.moveTo(wx,gy+18);g.lineTo(wx+8,gy+22);g.lineTo(wx+6,H);g.lineTo(wx-8,H);g.closePath();g.fill();
+  g.fillStyle="#CFEFFF";g.beginPath();g.ellipse(wx+9,gy+26,22,6,0,0,7);g.fill();
+  g.fillStyle="#FFFFFF";g.beginPath();g.ellipse(wx+12,gy+24,9,3,0,0,7);g.fill();
+  // pines: two triangles each, darker on the shadow face
+  const pine=(px,py,h)=>{T(px,py-h,px-h*0.5,py,px+h*0.5,py,"#2F6B48");T(px,py-h,px+h*0.5,py,px,py,"#1E4A33");
+    T(px,py-h*0.55,px-h*0.62,py+h*0.18,px+h*0.62,py+h*0.18,"#357A52");T(px,py-h*0.55,px+h*0.62,py+h*0.18,px,py+h*0.18,"#245540")};
+  pine(cx-64,gy+2,44);pine(cx-30,gy-4,58);pine(cx+34,gy+2,38);
+  // small floating rocks
+  T(W*0.14,H*0.66,W*0.19,H*0.60,W*0.21,H*0.72,"#4A586B");T(W*0.19,H*0.60,W*0.24,H*0.66,W*0.21,H*0.72,"#2E3A4A");
+  T(W*0.86,H*0.58,W*0.90,H*0.52,W*0.92,H*0.64,"#3B4A5C");T(W*0.90,H*0.52,W*0.95,H*0.58,W*0.92,H*0.64,"#26313F");
+  // birds as two triangles
+  T(W*0.62,H*0.16,W*0.65,H*0.14,W*0.64,H*0.17,"#2E3A4A");T(W*0.65,H*0.14,W*0.68,H*0.16,W*0.64,H*0.17,"#2E3A4A");
+}
+function drawPapercut(cv){                 // papercut: six layers of paper, each with a hard shadow, cut edges
+  const g=cv.getContext("2d");
+  g.fillStyle="#1B2A4A";g.fillRect(0,0,W,H);
+  // moon: a cut circle with a crisp rim
+  g.fillStyle="#F5E6B8";g.beginPath();g.arc(W*0.72,H*0.24,40,0,7);g.fill();
+  g.fillStyle="#1B2A4A";g.beginPath();g.arc(W*0.755,H*0.215,36,0,7);g.fill();
+  g.fillStyle="rgba(245,230,184,0.16)";g.beginPath();g.arc(W*0.72,H*0.24,58,0,7);g.fill();
+  // stars: tiny cut squares
+  g.fillStyle="#F5E6B8";
+  for(let i=0;i<26;i++){const x=(i*97)%W,y=(i*53)%(H*0.45);g.globalAlpha=0.25+((i*7)%5)/5*0.5;g.fillRect(x,y,2.4,2.4)}
+  g.globalAlpha=1;
+  // layers: back to front, each = shadow copy + solid shape
+  const layer=(draw,col)=>{
+    g.save();g.translate(7,7);g.fillStyle="rgba(8,14,26,0.55)";draw();g.fill();g.restore();
+    g.fillStyle=col;draw();g.fill();
+  };
+  layer(()=>{g.beginPath();g.moveTo(0,H*0.62);g.quadraticCurveTo(W*0.2,H*0.50,W*0.42,H*0.60);g.quadraticCurveTo(W*0.7,H*0.72,W,H*0.56);g.lineTo(W,H);g.lineTo(0,H);g.closePath()},"#2E4A6B");
+  const tree=(x,base,h,w)=>{
+    g.moveTo(x,base);g.lineTo(x-w,base);g.lineTo(x-w*0.62,base-h*0.38);g.lineTo(x-w*0.86,base-h*0.38);
+    g.lineTo(x-w*0.42,base-h*0.66);g.lineTo(x-w*0.66,base-h*0.66);g.lineTo(x,base-h);
+    g.lineTo(x+w*0.66,base-h*0.66);g.lineTo(x+w*0.42,base-h*0.66);g.lineTo(x+w*0.86,base-h*0.38);
+    g.lineTo(x+w*0.62,base-h*0.38);g.lineTo(x+w,base);g.closePath();
+  };
+  layer(()=>{g.beginPath();g.moveTo(0,H*0.72);g.quadraticCurveTo(W*0.3,H*0.60,W*0.6,H*0.72);g.quadraticCurveTo(W*0.85,H*0.82,W,H*0.70);g.lineTo(W,H);g.lineTo(0,H);g.closePath();
+    tree(W*0.16,H*0.74,90,34);tree(W*0.52,H*0.76,72,28)},"#3D6285");
+  layer(()=>{g.beginPath();g.moveTo(0,H*0.84);g.quadraticCurveTo(W*0.22,H*0.74,W*0.5,H*0.84);g.quadraticCurveTo(W*0.78,H*0.94,W,H*0.82);g.lineTo(W,H);g.lineTo(0,H);g.closePath();
+    tree(W*0.72,H*0.86,104,40);tree(W*0.34,H*0.88,66,26)},"#24405C");
+  layer(()=>{g.beginPath();g.moveTo(0,H*0.95);g.quadraticCurveTo(W*0.5,H*0.86,W,H*0.95);g.lineTo(W,H);g.lineTo(0,H);g.closePath()},"#16263C");
+  // a lone cut figure on the near ridge, and a paper fold line
+  g.fillStyle="rgba(8,14,26,0.5)";g.beginPath();g.ellipse(W*0.47,H*0.915,7,3,0,0,7);g.fill();
+  g.fillStyle="#0E1B2E";g.beginPath();g.arc(W*0.47,H*0.875,4,0,7);g.fill();
+  g.fillRect(W*0.465,H*0.88,6,18);
+  g.strokeStyle="rgba(245,230,184,0.10)";g.lineWidth=1;g.beginPath();g.moveTo(W*0.5,0);g.lineTo(W*0.5,H);g.stroke();
+}
+function drawRiso(cv){                     // risograph: three inks, misregistered, halftone dots
+  const g=cv.getContext("2d");
+  g.fillStyle="#F3EDE1";g.fillRect(0,0,W,H);
+  const ink=(col,dx,dy,draw)=>{g.save();g.translate(dx,dy);g.globalCompositeOperation="multiply";g.fillStyle=col;draw();g.restore()};
+  // yellow field + sun
+  ink("#FFD400",0,0,()=>{g.fillRect(0,0,W,H*0.55)});
+  ink("#FF48B0",-2,2,()=>{g.beginPath();g.arc(W*0.30,H*0.30,54,0,7);g.fill()});
+  // halftone dots in the yellow field
+  g.save();g.globalCompositeOperation="multiply";g.globalAlpha=0.5;g.fillStyle="#FF48B0";
+  for(let y=8;y<H*0.55;y+=12)for(let x=6;x<W;x+=12){const r=0.7+((x*7+y*13)%5)/5*0.8;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  g.restore();
+  // blue: desert ridge + road
+  ink("#0F5FB0",2,-2,()=>{
+    g.beginPath();g.moveTo(0,H*0.55);g.lineTo(W*0.18,H*0.44);g.lineTo(W*0.34,H*0.52);g.lineTo(W*0.55,H*0.42);g.lineTo(W*0.78,H*0.52);g.lineTo(W,H*0.46);g.lineTo(W,H*0.62);g.lineTo(0,H*0.62);g.closePath();g.fill();
+    g.beginPath();g.moveTo(W*0.44,H*0.62);g.lineTo(W*0.56,H*0.62);g.lineTo(W*0.86,H);g.lineTo(W*0.30,H);g.closePath();g.fill();
+  });
+  // palm: trunk + fronds in blue, with a pink offset copy
+  const palm=(col,dx,dy)=>{g.save();g.translate(dx,dy);g.fillStyle=col;
+    g.beginPath();g.moveTo(W*0.725,H*0.92);g.quadraticCurveTo(W*0.695,H*0.66,W*0.735,H*0.40);g.lineTo(W*0.775,H*0.40);g.quadraticCurveTo(W*0.745,H*0.66,W*0.785,H*0.92);g.closePath();g.fill();
+    const px=W*0.755,py=H*0.40;
+    [[-1.05,-0.30],[-0.95,-0.75],[-0.45,-1.05],[0.15,-1.05],[0.7,-0.85],[1.0,-0.35],[1.05,0.1]].forEach(([fx,fy])=>{
+      g.beginPath();g.moveTo(px,py);
+      g.quadraticCurveTo(px+fx*40,py+fy*30-10,px+fx*88,py+fy*40+6);
+      g.quadraticCurveTo(px+fx*44,py+fy*16+8,px,py);g.fill();
+    });
+    g.beginPath();g.arc(px,py,7,0,7);g.fill();g.restore()};
+  palm("#FF48B0",-3,3);palm("#0F5FB0",0,0);
+  // black ink: only a hairline frame and one small type block
+  g.fillStyle="#1A1A1A";g.fillRect(10,10,W-20,1.6);g.fillRect(10,H-11.6,W-20,1.6);
+  g.fillStyle="#FFD400";g.fillRect(W*0.44,H*0.78,4,26);g.fillRect(W*0.52,H*0.86,4,22);
+  // paper grain
+  g.globalAlpha=0.05;g.fillStyle="#1A1A1A";
+  for(let i=0;i<600;i++)g.fillRect(Math.random()*W,Math.random()*H,1.4,1.4);
+  g.globalAlpha=1;
+}
+function drawEgypt(cv){                    // Egyptian: registers, winged sun, profile figure, hieroglyph frieze
+  const g=cv.getContext("2d");
+  g.fillStyle="#E8C48F";g.fillRect(0,0,W,H);
+  const ink="#241C14";
+  // register bands
+  g.fillStyle="#D9A441";g.fillRect(0,0,W,26);
+  g.fillStyle="#C98A3E";g.fillRect(0,H-34,W,34);
+  g.fillStyle="#2C4A8C";g.fillRect(0,26,W,3);g.fillRect(0,H-37,W,3);
+  // hieroglyph frieze: a row of small cut glyphs
+  g.fillStyle=ink;
+  for(let i=0;i<16;i++){const x=10+i*34,y=13;
+    if(i%4===0){g.beginPath();g.arc(x,y,5,0,7);g.fill();g.fillRect(x-1,y+5,2,5)}
+    else if(i%4===1){g.fillRect(x-4,y-5,8,2);g.fillRect(x-1,y-3,2,11)}
+    else if(i%4===2){g.beginPath();g.moveTo(x,y-6);g.lineTo(x+6,y+4);g.lineTo(x-6,y+4);g.closePath();g.fill()}
+    else {g.fillRect(x-5,y-1,10,2);g.fillRect(x-1,y-6,2,12)}
+  }
+  // winged sun disc in the middle register
+  const cx=W*0.5, cy=H*0.34;
+  g.fillStyle="#D9A441";
+  g.beginPath();g.moveTo(cx-26,cy);g.quadraticCurveTo(cx-96,cy-30,cx-150,cy-6);g.quadraticCurveTo(cx-92,cy+2,cx-26,cy+10);g.closePath();g.fill();
+  g.beginPath();g.moveTo(cx+26,cy);g.quadraticCurveTo(cx+96,cy-30,cx+150,cy-6);g.quadraticCurveTo(cx+92,cy+2,cx+26,cy+10);g.closePath();g.fill();
+  g.fillStyle="#C98A3E";
+  for(let i=1;i<=4;i++){g.fillRect(cx-30-i*26,cy-6-i*2,22,2.4);g.fillRect(cx+8+i*26,cy-6-i*2,22,2.4)}
+  g.fillStyle="#C9502E";g.beginPath();g.arc(cx,cy,24,0,7);g.fill();
+  g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.arc(cx,cy,24,0,7);g.stroke();
+  // ground line
+  g.strokeStyle=ink;g.lineWidth=2.4;g.beginPath();g.moveTo(0,H*0.70);g.lineTo(W,H*0.70);g.stroke();
+  // profile figure facing left, flat, on the ground line
+  const fx=W*0.34, fy=H*0.70;
+  g.fillStyle="#2C4A8C";
+  g.beginPath();g.moveTo(fx-6,fy);g.lineTo(fx-6,fy-70);g.lineTo(fx+16,fy-70);g.lineTo(fx+22,fy-14);g.lineTo(fx+34,fy-12);g.lineTo(fx+36,fy);g.closePath();g.fill();  // torso + kilt
+  g.fillStyle="#3E8E8A";g.fillRect(fx-6,fy-74,26,8);                                            // belt
+  g.fillStyle="#C98A3E";g.beginPath();g.moveTo(fx-6,fy-96);g.lineTo(fx+18,fy-96);g.lineTo(fx+12,fy-74);g.lineTo(fx-6,fy-74);g.closePath();g.fill(); // shoulder
+  // head in profile: cranium, brow, nose, chin, wig
+  g.fillStyle="#E8C48F";g.beginPath();
+  g.moveTo(fx-2,fy-118);g.quadraticCurveTo(fx+18,fy-124,fx+20,fy-104);
+  g.lineTo(fx+24,fy-98);g.lineTo(fx+18,fy-96);g.lineTo(fx+19,fy-88);
+  g.quadraticCurveTo(fx+10,fy-80,fx-2,fy-86);g.closePath();g.fill();
+  g.strokeStyle=ink;g.lineWidth=2;g.stroke();
+  g.fillStyle="#241C14";g.beginPath();g.moveTo(fx-4,fy-118);g.quadraticCurveTo(fx-22,fy-112,fx-18,fy-84);g.lineTo(fx-4,fy-86);g.closePath();g.fill(); // wig
+  g.fillStyle="#2C4A8C";g.beginPath();g.arc(fx+11,fy-102,2.6,0,7);g.fill();                       // kohl eye
+  g.strokeStyle=ink;g.lineWidth=1.6;g.beginPath();g.moveTo(fx+6,fy-103);g.lineTo(fx+17,fy-103);g.stroke();
+  // arm + staff
+  g.strokeStyle="#C98A3E";g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(fx+12,fy-92);g.lineTo(fx+30,fy-62);g.stroke();
+  g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.moveTo(fx+30,fy-64);g.lineTo(fx+34,fy-6);g.stroke();
+  g.fillStyle="#D9A441";g.beginPath();g.arc(fx+30,fy-64,5,0,7);g.fill();
+  // reeds at the right
+  g.strokeStyle="#3E8E8A";g.lineWidth=2.4;
+  for(let i=0;i<5;i++){const x=W*0.72+i*22;g.beginPath();g.moveTo(x,fy);g.quadraticCurveTo(x+4,fy-40,x-2,fy-70);g.stroke();
+    g.fillStyle="#C98A3E";g.beginPath();g.ellipse(x-2,fy-74,4,9,0.2,0,7);g.fill()}
+  // bottom register: three flat glyph cartouches
+  g.fillStyle=ink;
+  for(let i=0;i<3;i++){const x=40+i*44,y=H-17;g.strokeRect(x,y-9,28,18);g.fillRect(x+6,y-4,16,2)}
 }
 
 /* ---------- build ---------- */
