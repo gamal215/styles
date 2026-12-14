@@ -21,6 +21,17 @@
   .foot{color:var(--dim);font-size:11.5px;margin-top:16px}
   .sw{display:flex;gap:5px;padding:0 14px 12px;flex-wrap:wrap;direction:ltr;justify-content:flex-end}
   .sw i{width:22px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.14);display:block}
+
+/* card presentation variants: framed / borderless overlay / floating chip / underline */
+.cell.v0{border:1px solid #2A2A34;padding:10px;border-radius:10px}
+.cell.v1{border:0;padding:0;border-radius:0;background:transparent}
+.cell.v1{position:relative}
+.cell.v1 h2{position:absolute;top:8px;right:10px;z-index:2;background:rgba(0,0,0,0.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:15px;margin:0}
+.cell.v1 .meta{margin-top:2px}
+.cell.v2{padding:0;background:transparent}
+.cell.v2 h2{display:inline-block;background:#1E1E26;color:#F2E9DA;padding:4px 10px;border-radius:999px;font-size:14px;margin:0 0 8px}
+.cell.v3{border-bottom:3px solid #F2E9DA;padding:0 0 8px;background:transparent;border-radius:0}
+.cell.v3 h2{letter-spacing:1px;font-size:13px;text-transform:uppercase;color:#9A9AA6;font-weight:600}
 </style>
 </head>
 <body>
@@ -528,7 +539,7 @@ function draw2(cv,c){
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
-  const d=document.createElement("div");d.className="cell"+(s.todo?" todo":"");
+  const d=document.createElement("div");d.className="cell v"+(STYLES.indexOf(s)%4)+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
   const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
