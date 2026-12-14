@@ -44,9 +44,9 @@ const W=560,H=330;
 const STYLES=[
  {id:"brushland",name:"Brushland (دراسة)",src:"من ريل Brushland نفسه (Transhuman Design) — دراسة، مش فن اللعبة الأصلية",meta:"أيزومترك مرسوم بالفرشاة: ميّة تركواز #78B5BD، عشب فاتح #CCDCB8، صنوبر #2F5655، أسقف سليت #5C8E8C، جدران كريمي، ورد بلدي #E8A9B8 — مفيش خطوط، ظل تلامس ناعم، مفيش أسود ولا أبيض صريح.",sw:["#78B5BD","#317E89","#CCDCB8","#9AB397","#2F5655","#5C8E8C","#E8A9B8"],draw:drawBrushlandPastel},
  {id:"soundoffury",name:"The Sound of Fury (دراسة)",src:"من ريل Indie Game Joe — اللعبة The Sound of Fury لـ games by wojtek — دراسة، مش فن اللعبة الأصلية",meta:"سيلويت أسود صلب على أرض ترابية، بالِت مقفول ٦ ألوان، فرشاة جافة على الأرض، rim دافي من الشمس، مفيش تدرّج جوه السيلويت.",sw:["#14100F","#2A2118","#4A4239","#96755E","#D4B79D","#E8A33C"],draw:drawSoundOfFury},
- {id:"ink",name:"ميدان الحبر",meta:"حبر مسطّح: تعبئة فلات + حد #2b2118 + hatching شمال-فوق + هالة حوالين الشمس.",sw:["#bfe0ee","#f2ecc9","#e0b83b","#9fb84a","#d8588a","#c0563b","#2b2118"],draw:drawInk},
+ {id:"ink",name:"ميدان الحبر (فنار)",src:"فنار على جرف بحبر أسود، فراغ سالب على اليمين — مش نفس البيت",meta:"حبر: ورق #EDE7DA، حبر #2A2A33، غسيل ١٦٪، hatch على الجرف، شعاع ضوء #F2C46B ٢٠٪، خط ١.٢px.",sw:["#EDE7DA","#2A2A33","#C9CFC4","#F2C46B"],draw:drawLighthouse},
  {id:"noir",name:"strutf-noir",meta:"واجهة شبه سودة: #121114 خلفية، #1F2220 أسطح، #2E2D2C حدود، ولمعة ليموني واحدة بس.",sw:["#121114","#151619","#1F2220","#2E2D2C","#686C5A","#FFFFFF","#D3FD37"],draw:drawNoir},
- {id:"fishing",name:"لعبة الصيد (coast)",meta:"كاميرا ٥٨° تحت الأفق وعدسة ضيقة، مفيش سما — المية والجزيرة بس. ظل بني دافي ١٧٪ مبلور ٣-٥px، ومفيش أسود ولا أبيض صريح (أغمق #324934، أفتح #EAF6EF).",sw:["#4CCDB0","#55C6A7","#71C5A1","#EAF6EF","#EDE0BC","#E3D3A8","#C9B98C","#B08A57","#9A7548","#6E563B","#9CBC74","#567E47","#4D6547","#324934"],draw:drawFishing}
+ {id:"fishing",name:"لعبة الصيد (مرفأ)",src:"مرفأ: بحر متحرك، رصيف خشب، مركبين بشراع، خط رغوة — مش نفس البيت",meta:"مرفأ: ميّة #4CCDB0 شفافة فوق قاع رملي، رغوة #EAF6EF، خشب #9A7548/#6E563B، انعكاس شبكة متحركة ١٣٪، شمس واحدة عالية وظلال قصيرة دافية.",sw:["#4CCDB0","#EAF6EF","#9A7548","#6E563B","#B08A57","#EDE7DA"],draw:drawHarbour},
 ];
 
 /* ---------- shared geometry: the exact same scene for every style ---------- */
@@ -347,9 +347,7 @@ const EXTRA=[
     pal:{sky0:"#7EC8F0",sky1:"#BFE8FF",ground:"#8FCB78",hill:"#6FB86F",sun:"#FFF3D0",wall:"#F2E6CF",wallDark:"#D9BFA0",roof:"#C4563F",trunk:"#7A5638",leaf:"#4E9B4E",leafDark:"#2F6B34",fig:"#3A3350",shadowHard:"rgba(36,30,40,0.30)"}}}},
  {id:"manga",name:"مانجا / ويبتون (بانل)",src:"بانل أبيض وأسود: وش بتعبير، بالونة كلام، screentone وسرعة خطوط",meta:"بانل مانجا: حبر #111 على ورق #F7F4EC، screentone ٤٥°، خطوط سرعة، بالونة كلام، إطار ٨px.",sw:["#F7F4EC","#111111"],draw:drawMangaPanel},
  {id:"pixel",name:"بكسل آرت (مرحلة منصّات)",src:"مشهد منصّات كامل: أرضية بلاطات، منصّات، عملات، وHUD — مش نفس البيت",meta:"مرحلة منصّات: سماء #5C94FC، بلاطات طوب #C84C0C/#E07020، عشب #00A800، عملات #FCD800، لاعب #F83800، HUD فيه ٣ قلوب وسكور.",sw:["#5C94FC","#C84C0C","#E07020","#00A800","#FCD800","#F83800"],draw:drawPixelPlatformer},
- {id:"flat",name:"فيكتور مسطّح",src:"كاميرا من فوق + أشكال مدوّرة + شخصية عصوية + ظل AO بس",meta:"أشكال فلات بدون أي خط خارجي، ٥ ألوان جريئة، كاميرا من فوق، شخصية عصوية، ظل تلامس ناعم (AO) بدل ظل اتجاهي.",sw:["#F5F0E6","#2E5C8A","#E4572E","#17BEBB","#FFC914"],
-  o:{d2:{cam:"topdown",shape:"rounded",prop:"stick",shadow:"ao",line:"none",tex:"flat",
-    pal:{sky0:"#F5F0E6",sky1:"#F5F0E6",ground:"#FFC914",hill:"#17BEBB",sun:"#E4572E",wall:"#F5F0E6",wallDark:"#D8D2C4",roof:"#E4572E",trunk:"#2E5C8A",leaf:"#17BEBB",leafDark:"#0E8C8A",fig:"#2E5C8A"}}}},
+ {id:"flat",name:"فيكتور مسطّح (بسطة)",src:"بسطة سوق: مظلّة مخطّطة، صناديق فاكهة، بائع — مش نفس البيت",meta:"فلات: مظلّة مخطّطة #E4572E/#F5F0E6، أزرق #2E5C8A، تركواز #17BEBB، أصفر #FFC914، من غير أي خط خارجي ولا تدرّج.",sw:["#F5F0E6","#2E5C8A","#E4572E","#17BEBB","#FFC914"],draw:drawMarket},
  {id:"neon",name:"سايبربنك نيون (شارع ليلي)",src:"شارع ليلي بمنظور: لافتات نيون، كابلات، أرض مبلولة بتعكس",meta:"شارع ليلي بمنظور: ماجنتا #FF2E88، سيان #21E6C1، أصفر #FFE93B، توهّج ٢٢، انعكاس مبلول، كابلات.",sw:["#0A0616","#241033","#FF2E88","#21E6C1","#FFE93B"],draw:drawNeonStreet},
  {id:"gouache",name:"جوانش / ألوان مائية",src:"كاميرا ٣/٤ + أشكال مترعشة + ضربات فرشاة + AO",meta:"ورق #F2E8D5، ألوان مطفية، أشكال بحواف مترعشة، ضربات فرشاة على الأرض، ظل AO، من غير خط خارجي.",sw:["#F2E8D5","#A8B5A2","#6E8B74","#C9A26B","#8C6A4F"],
   o:{d2:{cam:"3quarter",shape:"wobbly",prop:"chibi",shadow:"ao",line:"none",tex:"brush",
@@ -357,9 +355,7 @@ const EXTRA=[
  {id:"steampunk",name:"ستيم بنك نحاس",src:"كاميرا أيزومترية + خط ٤px + تظليل hatch + برشام وتروس",meta:"أيزومترك بنحاس #B98A3E/#E0C07A، خط ٤px، hatch على الأرض، برشام وترس وإطار نحاسي.",sw:["#3A2A1E","#8C5A3C","#B98A3E","#E0C07A","#4E8C86"],
   o:{d2:{cam:"iso",shape:"boxy",prop:"realistic",shadow:"hard",line:"thick",tex:"hatch",lineCol:"#2E2118",
     pal:{sky0:"#6B5240",sky1:"#3A2A1E",ground:"#8C5A3C",hill:"#6E4630",sun:"#E0C07A",wall:"#B98A3E",wallDark:"#8C5A3C",roof:"#3A2A1E",trunk:"#3A2A1E",leaf:"#4E8C86",leafDark:"#3A6B66",fig:"#2E2118",shadowHard:"rgba(30,18,8,0.55)"}}}},
- {id:"crayon",name:"كرايون أطفال",src:"كاميرا من فوق + خط مزدوج مترعش + حبيبات ورق",meta:"ورق #FFFDF5، كرايون دافي، كاميرا من فوق، خط مرسوم مرتين بيترعش، حبيبات ورق ١٠٪.",sw:["#FFFDF5","#E85D4A","#F2B134","#7FBF6A","#4A3A2E"],
-  o:{d2:{cam:"topdown",shape:"wobbly",prop:"chibi",shadow:"contact",line:"sketch",tex:"grain",lineCol:"#4A3A2E",
-    pal:{sky0:"#FFFDF5",sky1:"#FFFDF5",ground:"#F2B134",hill:"#7FBF6A",sun:"#F2B134",wall:"#FFFDF5",wallDark:"#F6C9C0",roof:"#E85D4A",trunk:"#8C6A4F",leaf:"#5A9E4A",leafDark:"#3F7A33",fig:"#6B4FA0"}}}},
+ {id:"crayon",name:"كرايون أطفال (رسمة طفل)",src:"رسمة طفل: بيت مايل، عيلة أربعة، شمس في الكورنر، سما متعرّجة — مش نفس البيت",meta:"كرايون: ورق #FFFDF5، شخبطة سما #8ECBEA ٥٠٪، أرض #7FBF6A، شمس #F2B134 بشعاعها، خط ٤px بترعش.",sw:["#FFFDF5","#E85D4A","#F2B134","#7FBF6A","#4A3A2E"],draw:drawChildDrawing},
  {id:"witchbrook",name:"Witchbrook شتاء (دراسة)",src:"من ريل Witchbrook الشتوي (Chucklefish) — دراسة، مش فن اللعبة الأصلية",meta:"بكسل ٨px، تلج #F0EBE3 وظلّه البارد #A9AFBF، طوب #A27D5F، أغمق لون #342B31 مش أسود، لمبات دافية #E8B04A، سماء #8E9AA8، شجرة شتوية عريانة #4A4239.",sw:["#342B31","#A9AFBF","#F0EBE3","#A27D5F","#8E9AA8","#E8B04A"],
   o:{p:{sky:["#8E9AA8","#C6CFD6"],hill1:"#F0EBE3",hill2:"#A9AFBF",ground:"#F0EBE3",sun:"#E8B04A",house:{wall:"#A27D5F",roof:"#342B31",dark:"#8C5B44"},tree:{trunk:"#4A4239",leaf:"#4A4239",leaf2:"#342B31"},figure:"#342B31"},outline:null,lw:0,texture:"pixel",pixelPal:[[52,43,49],[169,175,191],[240,235,227],[162,125,95],[142,154,168],[232,176,74]]}},
  {id:"gameboy",name:"Game Boy DMG",src:"بالت من Game Boy DMG منشورة في comficker/pixel-art-palettes تحت CC BY 4.0، مع dither باير ٤×٤ — القواعد مكتوبة تحت",meta:"أربع درجات هاردوير بس: #0F380F #306230 #8BAC0F #9BBC0F، بلوكات ٢px، dither باير ٤×٤ بمدى ٧٦، مفيش أي لون تاني ولا خطوط.",sw:["#0F380F","#306230","#8BAC0F","#9BBC0F"],
@@ -618,6 +614,114 @@ function drawNeonStreet(cv){
   // figure silhouette with rim
   g.fillStyle="#05030C";g.beginPath();g.arc(vx+18,vy+52,9,0,7);g.fill();g.fillRect(vx+10,vy+60,17,46);
   g.strokeStyle="#21E6C1";g.lineWidth=2;g.beginPath();g.arc(vx+18,vy+52,9,-1.2,1.2);g.stroke();
+}
+
+
+/* ---------- batch 2: four more cards with their own subject, composition and scene ---------- */
+function drawHarbour(cv){                       // coast / fishing: harbour, off-centre subject
+  const g=cv.getContext("2d");
+  const sky=g.createLinearGradient(0,0,0,H*0.55);sky.addColorStop(0,"#BFE8DC");sky.addColorStop(1,"#EAF6EF");
+  g.fillStyle=sky;g.fillRect(0,0,W,H*0.55);
+  const sea=g.createLinearGradient(0,H*0.55,0,H);sea.addColorStop(0,"#4CCDB0");sea.addColorStop(1,"#2E8E86");
+  g.fillStyle=sea;g.fillRect(0,H*0.55,W,H*0.45);
+  // moving reflection grid
+  g.save();g.globalAlpha=0.13;g.strokeStyle="#EAF6EF";g.lineWidth=2;
+  for(let y=H*0.58;y<H;y+=13){g.beginPath();g.moveTo(0,y);for(let x=0;x<=W;x+=20)g.lineTo(x,y+Math.sin(x*0.03+y*0.2)*2);g.stroke()}
+  g.restore();
+  // foam line
+  g.strokeStyle="#EAF6EF";g.lineWidth=3;g.beginPath();g.moveTo(0,H*0.55);for(let x=0;x<=W;x+=14)g.lineTo(x,H*0.55+Math.sin(x*0.05)*2);g.stroke();
+  // dock from the left
+  g.fillStyle="#9A7548";g.fillRect(0,H*0.62,W*0.52,H*0.06);
+  g.fillStyle="#6E563B";for(let x=8;x<W*0.52;x+=34)g.fillRect(x,H*0.62,6,H*0.06);
+  g.fillStyle="#6E563B";[[W*0.46,H*0.68],[W*0.30,H*0.68],[W*0.14,H*0.68]].forEach(([x,y])=>g.fillRect(x,y,9,H*0.16));
+  // two boats, rule of thirds
+  const boat=(x,y,sc)=>{g.save();g.translate(x,y);g.scale(sc,sc);
+    g.fillStyle="#B08A57";g.beginPath();g.moveTo(-34,0);g.lineTo(34,0);g.lineTo(22,16);g.lineTo(-22,16);g.closePath();g.fill();
+    g.fillStyle="#EAF6EF";g.beginPath();g.moveTo(0,-4);g.lineTo(0,-58);g.lineTo(30,-8);g.closePath();g.fill();
+    g.fillStyle="#9A7548";g.fillRect(-1,-58,3,58);g.restore()};
+  boat(W*0.70,H*0.66,1.05);boat(W*0.86,H*0.74,0.72);
+  // gulls
+  g.strokeStyle="#6E563B";g.lineWidth=2;
+  [[W*0.20,H*0.18],[W*0.30,H*0.13],[W*0.42,H*0.21]].forEach(([x,y])=>{g.beginPath();g.moveTo(x-7,y);g.quadraticCurveTo(x-3,y-5,x,y);g.quadraticCurveTo(x+3,y-5,x+7,y);g.stroke()});
+  // crates on the dock
+  g.fillStyle="#B08A57";g.fillRect(W*0.06,H*0.55,30,24);g.fillStyle="#8C6A4F";g.fillRect(W*0.06,H*0.55,30,5);
+}
+function drawLighthouse(cv){                    // ink: lighthouse on a cliff, subject left, negative space right
+  const g=cv.getContext("2d");
+  g.fillStyle="#EDE7DA";g.fillRect(0,0,W,H);
+  // ink wash sky
+  g.save();g.globalAlpha=0.16;g.fillStyle="#2A2A33";
+  for(let i=0;i<7;i++){g.beginPath();g.ellipse(W*0.55+i*18,40+i*10,120,34,0.1,0,7);g.fill()}g.restore();
+  // sea
+  g.fillStyle="#C9CFC4";g.fillRect(0,H*0.62,W,H*0.38);
+  g.strokeStyle="#2A2A33";g.lineWidth=1.2;
+  for(let y=H*0.64;y<H;y+=9){g.beginPath();g.moveTo(0,y);for(let x=0;x<W;x+=26)g.lineTo(x,y+Math.sin(x*0.06+y)*1.6);g.stroke()}
+  // cliff
+  g.fillStyle="#2A2A33";g.beginPath();g.moveTo(0,H*0.62);g.lineTo(W*0.34,H*0.58);g.lineTo(W*0.42,H*0.70);g.lineTo(W*0.40,H);g.lineTo(0,H);g.closePath();g.fill();
+  // lighthouse
+  const lx=W*0.20;
+  g.fillStyle="#EDE7DA";g.beginPath();g.moveTo(lx-22,H*0.58);g.lineTo(lx-14,H*0.24);g.lineTo(lx+14,H*0.24);g.lineTo(lx+22,H*0.58);g.closePath();g.fill();
+  g.strokeStyle="#2A2A33";g.lineWidth=2;g.stroke();
+  g.fillStyle="#2A2A33";[0.32,0.42,0.52].forEach(f=>{g.fillRect(lx-20+ (f-0.3)*30,H*f,42-(f-0.3)*26,9)});
+  g.fillStyle="#2A2A33";g.fillRect(lx-16,H*0.20,32,14);
+  g.fillStyle="#EDE7DA";g.fillRect(lx-10,H*0.215,20,9);
+  // light beam
+  g.save();g.globalAlpha=0.20;g.fillStyle="#F2C46B";g.beginPath();g.moveTo(lx,H*0.22);g.lineTo(W,H*0.10);g.lineTo(W,H*0.34);g.closePath();g.fill();g.restore();
+  // hatching on the cliff
+  g.strokeStyle="#EDE7DA";g.lineWidth=1;g.save();g.globalAlpha=0.5;
+  for(let i=0;i<16;i++){g.beginPath();g.moveTo(10+i*12,H*0.66+i*6);g.lineTo(10+i*12+16,H*0.66+i*6+14);g.stroke()}g.restore();
+}
+function drawMarket(cv){                        // flat: market stall, centred subject, bold flat shapes
+  const g=cv.getContext("2d");
+  g.fillStyle="#F5F0E6";g.fillRect(0,0,W,H);
+  g.fillStyle="#FFC914";g.fillRect(0,H*0.72,W,H*0.28);
+  // awning: stripes, centred
+  const ax=W*0.18,aw=W*0.64,ay=H*0.20,ah=H*0.18;
+  for(let i=0;i<8;i++){g.fillStyle=i%2?"#E4572E":"#F5F0E6";g.fillRect(ax+i*aw/8,ay,aw/8,ah)}
+  g.fillStyle="#E4572E";for(let i=0;i<8;i+=2){g.beginPath();g.arc(ax+i*aw/8+aw/16,ay+ah,aw/16,0,Math.PI);g.fill()}
+  g.fillStyle="#2E5C8A";g.fillRect(ax,ay+ah,6,ah*0.5);g.fillRect(ax+aw-6,ay+ah,6,ah*0.5);
+  // counter
+  g.fillStyle="#2E5C8A";g.fillRect(ax+20,H*0.56,aw-40,H*0.16);
+  g.fillStyle="#17BEBB";g.fillRect(ax+20,H*0.56,aw-40,10);
+  // produce
+  const fruit=[[ax+70,H*0.53,"#E4572E"],[ax+120,H*0.52,"#FFC914"],[ax+170,H*0.53,"#17BEBB"],[ax+220,H*0.52,"#E4572E"],[ax+270,H*0.53,"#FFC914"],[ax+320,H*0.52,"#17BEBB"]];
+  fruit.forEach(([x,y,c])=>{g.fillStyle=c;g.beginPath();g.arc(x,y,13,0,7);g.fill()});
+  g.fillStyle="#8C6A4F";g.fillRect(ax+40,H*0.53,aw-80,6);
+  // vendor figure, right of centre
+  const vx=ax+aw-46;
+  g.fillStyle="#2E5C8A";g.beginPath();g.arc(vx,H*0.40,13,0,7);g.fill();
+  g.fillStyle="#17BEBB";g.fillRect(vx-14,H*0.44,28,H*0.13);
+  // crates
+  g.fillStyle="#E4572E";g.fillRect(ax-40,H*0.60,40,34);g.fillStyle="#2E5C8A";g.fillRect(ax+aw+8,H*0.60,40,34);
+}
+function drawChildDrawing(cv){                  // crayon: a child's drawing, sun in the corner, family
+  const g=cv.getContext("2d");
+  g.fillStyle="#FFFDF5";g.fillRect(0,0,W,H);
+  // uneven sky scribble
+  g.strokeStyle="#8ECBEA";g.lineWidth=3;g.globalAlpha=0.5;
+  for(let i=0;i<40;i++){const y=10+Math.random()*H*0.5,x=Math.random()*W;g.beginPath();g.moveTo(x,y);g.lineTo(x+18+Math.random()*20,y+Math.random()*6-3);g.stroke()}
+  g.globalAlpha=1;
+  // green ground scribble
+  g.strokeStyle="#7FBF6A";g.lineWidth=4;g.globalAlpha=0.55;
+  for(let i=0;i<26;i++){const y=H*0.72+Math.random()*H*0.24,x=Math.random()*W;g.beginPath();g.moveTo(x,y);g.lineTo(x+26,y+Math.random()*4-2);g.stroke()}
+  g.globalAlpha=1;
+  // sun in the corner with rays
+  const sx=W*0.86,sy=H*0.14;
+  g.strokeStyle="#F2B134";g.lineWidth=4;
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;g.beginPath();g.moveTo(sx+Math.cos(a)*30,sy+Math.sin(a)*30);g.lineTo(sx+Math.cos(a)*48,sy+Math.sin(a)*48);g.stroke()}
+  g.fillStyle="#F2B134";g.beginPath();g.arc(sx,sy,24,0,7);g.fill();
+  // house left of centre, wonky
+  g.strokeStyle="#4A3A2E";g.lineWidth=4;
+  g.strokeRect(W*0.14,H*0.46,W*0.26,H*0.26);
+  g.strokeStyle="#E85D4A";g.beginPath();g.moveTo(W*0.11,H*0.46);g.lineTo(W*0.27,H*0.32);g.lineTo(W*0.43,H*0.46);g.closePath();g.stroke();
+  g.strokeStyle="#4A3A2E";g.strokeRect(W*0.24,H*0.58,W*0.07,H*0.14);
+  // family: four figures of different heights holding hands
+  const fam=[[W*0.52,0.86,18],[W*0.60,0.90,13],[W*0.67,0.88,15],[W*0.74,0.92,11]];
+  const cols=["#6B4FA0","#E85D4A","#2E5C8A","#7FBF6A"];
+  fam.forEach(([x,fy,sc],i)=>{const y=H*fy;g.strokeStyle=cols[i];g.lineWidth=4;
+    g.beginPath();g.arc(x,y-sc*1.9,sc*0.5,0,7);g.stroke();
+    g.beginPath();g.moveTo(x,y-sc*1.4);g.lineTo(x,y);g.moveTo(x-sc*0.6,y-sc*0.5);g.lineTo(x+sc*0.6,y-sc*0.5);g.stroke();
+    if(i<3){g.beginPath();g.moveTo(x+sc*0.6,y-sc*0.5);g.lineTo(fam[i+1][0]-fam[i+1][2]*0.6,H*fam[i+1][1]-fam[i+1][2]*0.5);g.stroke()}});
 }
 
 /* ---------- build ---------- */
