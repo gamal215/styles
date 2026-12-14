@@ -32,6 +32,22 @@
 .cell.v2 h2{display:inline-block;background:#1E1E26;color:#F2E9DA;padding:4px 10px;border-radius:999px;font-size:14px;margin:0 0 8px}
 .cell.v3{border-bottom:3px solid #F2E9DA;padding:0 0 8px;background:transparent;border-radius:0}
 .cell.v3 h2{letter-spacing:1px;font-size:13px;text-transform:uppercase;color:#9A9AA6;font-weight:600}
+
+/* shells s4-s8: full-bleed overlay caption / caption strip / brass double frame / floating shadow / mono plate */
+.cell.s4{padding:0;border:0;background:transparent;position:relative}
+.cell.s4 h2{position:absolute;bottom:10px;left:12px;z-index:2;color:#fff;font-size:19px;margin:0;text-shadow:0 2px 8px rgba(0,0,0,0.8)}
+.cell.s4 .src{color:#D8D8E0}
+.cell.s5{padding:0;background:#F2E8D5;border-radius:2px}
+.cell.s5 h2{font-family:Georgia,serif;font-style:italic;color:#3A3A33;margin:10px 14px 4px}
+.cell.s5 .meta,.cell.s5 .src{color:#5A5A50;padding:0 14px 8px}
+.cell.s6{padding:6px;border:6px double #B98A3E;background:#241A12;border-radius:2px}
+.cell.s6 h2{letter-spacing:2px;text-transform:uppercase;font-size:13px;color:#E0C07A}
+.cell.s7{padding:0;background:transparent;border:0;box-shadow:0 18px 40px rgba(0,0,0,0.55);border-radius:14px;overflow:hidden}
+.cell.s7 h2{padding:10px 12px 0;background:#15151C}
+.cell.s7 .meta,.cell.s7 .src{padding:0 12px 8px;background:#15151C}
+.cell.s8{padding:0;background:#0F380F;border:10px solid #306230;border-radius:4px}
+.cell.s8 h2{font-family:ui-monospace,monospace;color:#9BBC0F;letter-spacing:3px;text-transform:uppercase;font-size:12px;padding:8px 10px 0}
+.cell.s8 .meta,.cell.s8 .src{color:#8BAC0F;padding:0 10px 8px}
 </style>
 </head>
 <body>
@@ -342,24 +358,16 @@ function styleDraw(cv,o){
   if(o.vignette){const vg=g.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,H*0.95);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,o.vignette);g.fillStyle=vg;g.fillRect(0,0,W,H);}
 }
 const EXTRA=[
- {id:"anime-cel",name:"أنمي cel",src:"كاميرا ٣/٤ + نسب chibi + خط رفيع + ظل صلب + تدرّج ممنوع",meta:"تظليل حافّتين بحافة صلبة، خط خارجي #241E28 ١.٢px، بالِت محدود ٧ ألوان، نسبة chibi: بيت قصير وشجرة كبيرة والشخصية براس كبيرة.",sw:["#7EC8F0","#BFE8FF","#4E9B4E","#2F6B34","#F2C49B","#E0A87E","#241E28"],
-  o:{d2:{cam:"3quarter",shape:"rounded",prop:"chibi",shadow:"hard",line:"thin",tex:"flat",lineCol:"#241E28",
-    pal:{sky0:"#7EC8F0",sky1:"#BFE8FF",ground:"#8FCB78",hill:"#6FB86F",sun:"#FFF3D0",wall:"#F2E6CF",wallDark:"#D9BFA0",roof:"#C4563F",trunk:"#7A5638",leaf:"#4E9B4E",leafDark:"#2F6B34",fig:"#3A3350",shadowHard:"rgba(36,30,40,0.30)"}}}},
+ {id:"anime-cel",name:"أنمي cel (بورتريه)",src:"بورتريه شخصية في قرية وقت الغروب: خطوط سرعة، rim light، ظل بحافة واحدة",meta:"أنمي cel: سما #FFD9A0→#E88E5A، بشرة #F2C49B وظلّها #E0A87E، شعر #3A3350، عين #7EC8F0، rim #FFE9B0 ٥px، خطوط سرعة ٣٥٪، تدرّج ممنوع جوه أي شكل.",sw:["#FFD9A0","#FFB877","#F2C49B","#E0A87E","#3A3350","#7EC8F0","#FFE9B0"],draw:drawAnimePortrait,shell:"s4"},
  {id:"manga",name:"مانجا / ويبتون (بانل)",src:"بانل أبيض وأسود: وش بتعبير، بالونة كلام، screentone وسرعة خطوط",meta:"بانل مانجا: حبر #111 على ورق #F7F4EC، screentone ٤٥°، خطوط سرعة، بالونة كلام، إطار ٨px.",sw:["#F7F4EC","#111111"],draw:drawMangaPanel},
  {id:"pixel",name:"بكسل آرت (مرحلة منصّات)",src:"مشهد منصّات كامل: أرضية بلاطات، منصّات، عملات، وHUD — مش نفس البيت",meta:"مرحلة منصّات: سماء #5C94FC، بلاطات طوب #C84C0C/#E07020، عشب #00A800، عملات #FCD800، لاعب #F83800، HUD فيه ٣ قلوب وسكور.",sw:["#5C94FC","#C84C0C","#E07020","#00A800","#FCD800","#F83800"],draw:drawPixelPlatformer},
  {id:"flat",name:"فيكتور مسطّح (بسطة)",src:"بسطة سوق: مظلّة مخطّطة، صناديق فاكهة، بائع — مش نفس البيت",meta:"فلات: مظلّة مخطّطة #E4572E/#F5F0E6، أزرق #2E5C8A، تركواز #17BEBB، أصفر #FFC914، من غير أي خط خارجي ولا تدرّج.",sw:["#F5F0E6","#2E5C8A","#E4572E","#17BEBB","#FFC914"],draw:drawMarket},
  {id:"neon",name:"سايبربنك نيون (شارع ليلي)",src:"شارع ليلي بمنظور: لافتات نيون، كابلات، أرض مبلولة بتعكس",meta:"شارع ليلي بمنظور: ماجنتا #FF2E88، سيان #21E6C1، أصفر #FFE93B، توهّج ٢٢، انعكاس مبلول، كابلات.",sw:["#0A0616","#241033","#FF2E88","#21E6C1","#FFE93B"],draw:drawNeonStreet},
- {id:"gouache",name:"جوانش / ألوان مائية",src:"كاميرا ٣/٤ + أشكال مترعشة + ضربات فرشاة + AO",meta:"ورق #F2E8D5، ألوان مطفية، أشكال بحواف مترعشة، ضربات فرشاة على الأرض، ظل AO، من غير خط خارجي.",sw:["#F2E8D5","#A8B5A2","#6E8B74","#C9A26B","#8C6A4F"],
-  o:{d2:{cam:"3quarter",shape:"wobbly",prop:"chibi",shadow:"ao",line:"none",tex:"brush",
-    pal:{sky0:"#E8EEF0",sky1:"#F2E8D5",ground:"#C9A26B",hill:"#A8B5A2",sun:"#F0DCA8",wall:"#E4D6BC",wallDark:"#C0AC8C",roof:"#8C6A4F",trunk:"#8C6A4F",leaf:"#6E8B74",leafDark:"#54705A",fig:"#6E5A46"}}}},
- {id:"steampunk",name:"ستيم بنك نحاس",src:"كاميرا أيزومترية + خط ٤px + تظليل hatch + برشام وتروس",meta:"أيزومترك بنحاس #B98A3E/#E0C07A، خط ٤px، hatch على الأرض، برشام وترس وإطار نحاسي.",sw:["#3A2A1E","#8C5A3C","#B98A3E","#E0C07A","#4E8C86"],
-  o:{d2:{cam:"iso",shape:"boxy",prop:"realistic",shadow:"hard",line:"thick",tex:"hatch",lineCol:"#2E2118",
-    pal:{sky0:"#6B5240",sky1:"#3A2A1E",ground:"#8C5A3C",hill:"#6E4630",sun:"#E0C07A",wall:"#B98A3E",wallDark:"#8C5A3C",roof:"#3A2A1E",trunk:"#3A2A1E",leaf:"#4E8C86",leafDark:"#3A6B66",fig:"#2E2118",shadowHard:"rgba(30,18,8,0.55)"}}}},
+ {id:"gouache",name:"جوانش / ألوان مائية (وادي)",src:"وادي وبحيرة بثلاث طبقات عمق، حواف بتسيح، ورق ظاهر",meta:"جوانش: ورق #F2E8D5، تلال #A8B5A2 و#6E8B74، بحيرة #8FB0AE، مرج #C9A26B، تسييح blur ٧px بـ١٤٪، حبيبات ٧٪، مفيش خط خارجي.",sw:["#F2E8D5","#A8B5A2","#6E8B74","#8FB0AE","#C9A26B"],draw:drawGouacheValley,shell:"s5"},
+ {id:"steampunk",name:"ستيم بنك (ورشة)",src:"ورشة نحاس: تروس، عدّاد ضغط، أنابيب، منضدة، برشام",meta:"ستيم بنك: خلفية #3A2A1E، نحاس #B98A3E و#E0C07A، نحاس مؤكسد #4E8C86، عدّاد بمؤشر أحمر، إطار نحاسي، فينييت سيبيا ٦٠٪.",sw:["#3A2A1E","#8C5A3C","#B98A3E","#E0C07A","#4E8C86"],draw:drawSteampunkWorkshop,shell:"s6"},
  {id:"crayon",name:"كرايون أطفال (رسمة طفل)",src:"رسمة طفل: بيت مايل، عيلة أربعة، شمس في الكورنر، سما متعرّجة — مش نفس البيت",meta:"كرايون: ورق #FFFDF5، شخبطة سما #8ECBEA ٥٠٪، أرض #7FBF6A، شمس #F2B134 بشعاعها، خط ٤px بترعش.",sw:["#FFFDF5","#E85D4A","#F2B134","#7FBF6A","#4A3A2E"],draw:drawChildDrawing},
- {id:"witchbrook",name:"Witchbrook شتاء (دراسة)",src:"من ريل Witchbrook الشتوي (Chucklefish) — دراسة، مش فن اللعبة الأصلية",meta:"بكسل ٨px، تلج #F0EBE3 وظلّه البارد #A9AFBF، طوب #A27D5F، أغمق لون #342B31 مش أسود، لمبات دافية #E8B04A، سماء #8E9AA8، شجرة شتوية عريانة #4A4239.",sw:["#342B31","#A9AFBF","#F0EBE3","#A27D5F","#8E9AA8","#E8B04A"],
-  o:{p:{sky:["#8E9AA8","#C6CFD6"],hill1:"#F0EBE3",hill2:"#A9AFBF",ground:"#F0EBE3",sun:"#E8B04A",house:{wall:"#A27D5F",roof:"#342B31",dark:"#8C5B44"},tree:{trunk:"#4A4239",leaf:"#4A4239",leaf2:"#342B31"},figure:"#342B31"},outline:null,lw:0,texture:"pixel",pixelPal:[[52,43,49],[169,175,191],[240,235,227],[162,125,95],[142,154,168],[232,176,74]]}},
- {id:"gameboy",name:"Game Boy DMG",src:"بالت من Game Boy DMG منشورة في comficker/pixel-art-palettes تحت CC BY 4.0، مع dither باير ٤×٤ — القواعد مكتوبة تحت",meta:"أربع درجات هاردوير بس: #0F380F #306230 #8BAC0F #9BBC0F، بلوكات ٢px، dither باير ٤×٤ بمدى ٧٦، مفيش أي لون تاني ولا خطوط.",sw:["#0F380F","#306230","#8BAC0F","#9BBC0F"],
-  o:{p:{sky:["#C8D0C8","#E8EEE8"],hill1:"#B0BAB0",hill2:"#8E9A8E",ground:"#6E7A6E",sun:"#F4F8F4",house:{wall:"#E2E8E2",roof:"#5A665A",dark:"#9AA49A"},tree:{trunk:"#5A665A",leaf:"#8E9A8E",leaf2:"#6E7A6E"},figure:"#3A423A"},outline:null,lw:0,texture:"dmg"}}
+ {id:"witchbrook",name:"Witchbrook شتاء (زقاق)",src:"زقاق تلج: بيوت على الجانبين، فوانيس دافية، آثار أقدام، بكسل",meta:"بكسل ٨px: تلج #F0EBE3، ظل بارد #A9AFBF، طوب #A27D5F، أغمق #342B31، فانوس #E8B04A، صنوبر #4A6B62 — ستة ألوان بس.",sw:["#342B31","#A9AFBF","#F0EBE3","#A27D5F","#4A6B62","#E8B04A"],draw:drawWitchbrookLane,shell:"s7"},
+ {id:"gameboy",name:"Game Boy (زنزانة)",src:"زنزانة من فوق: جدران، أرضية بلاطات، صندوق، عدو، لاعب، قلوب HUD",meta:"Game Boy DMG: أربع درجات #0F380F #306230 #8BAC0F #9BBC0F، بلوكات ٢px، dither باير ٤×٤، مفيش لون تاني.",sw:["#0F380F","#306230","#8BAC0F","#9BBC0F"],draw:drawGameboyRoom,shell:"s8"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -724,11 +732,187 @@ function drawChildDrawing(cv){                  // crayon: a child's drawing, su
     if(i<3){g.beginPath();g.moveTo(x+sc*0.6,y-sc*0.5);g.lineTo(fam[i+1][0]-fam[i+1][2]*0.6,H*fam[i+1][1]-fam[i+1][2]*0.5);g.stroke()}});
 }
 
+
+/* ---------- batch 3: five more cards, own subject + own composition ---------- */
+function quantise(g,pal,px){
+  const img=g.getImageData(0,0,W,H),d=img.data;
+  for(let y=0;y<H;y+=px)for(let x=0;x<W;x+=px){
+    let r=0,gg=0,b=0,n=0;
+    for(let yy=y;yy<Math.min(H,y+px);yy++)for(let xx=x;xx<Math.min(W,x+px);xx++){const i=(yy*W+xx)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++}
+    r/=n;gg/=n;b/=n;
+    let best=pal[0],bd=1e9;
+    for(const c of pal){const dd=(c[0]-r)**2+(c[1]-gg)**2+(c[2]-b)**2;if(dd<bd){bd=dd;best=c}}
+    g.fillStyle="rgb("+best[0]+","+best[1]+","+best[2]+")";g.fillRect(x,y,px,px);
+  }
+}
+function drawAnimePortrait(cv){            // anime cel: character portrait, village at golden hour, off-centre right
+  const g=cv.getContext("2d");
+  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#FFD9A0");sky.addColorStop(0.55,"#FFB877");sky.addColorStop(1,"#E88E5A");
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  // sun disc low left
+  g.fillStyle="#FFF3D0";g.beginPath();g.arc(W*0.18,H*0.30,40,0,7);g.fill();
+  // village silhouettes (flat cel shapes, two tones only)
+  const vil=(x,w,h,c)=>{g.fillStyle=c;g.fillRect(x,H*0.62-h,w,h);g.beginPath();g.moveTo(x-8,H*0.62-h);g.lineTo(x+w/2,H*0.62-h-26);g.lineTo(x+w+8,H*0.62-h);g.closePath();g.fill()};
+  vil(W*0.02,66,58,"#B45F45");vil(W*0.16,50,44,"#A9553E");vil(W*0.30,74,66,"#B45F45");vil(W*0.52,58,50,"#A9553E");
+  g.fillStyle="#8E4433";g.fillRect(0,H*0.62,W,H*0.38);
+  // speed lines radiating from behind the character
+  g.save();g.globalAlpha=0.35;g.strokeStyle="#FFF3D0";g.lineWidth=3;
+  for(let i=0;i<26;i++){const a=i/26*Math.PI*2;g.beginPath();g.moveTo(W*0.68+Math.cos(a)*120,H*0.42+Math.sin(a)*120);g.lineTo(W*0.68+Math.cos(a)*420,H*0.42+Math.sin(a)*420);g.stroke()}
+  g.restore();
+  // character: shoulders + head, right of centre
+  const cx=W*0.68, cy=H*0.40;
+  g.fillStyle="#3A3350";g.beginPath();g.moveTo(cx-96,H);g.quadraticCurveTo(cx-70,cy+120,cx,H*0.62);g.quadraticCurveTo(cx+70,cy+120,cx+96,H);g.closePath();g.fill();
+  g.fillStyle="#F2C49B";g.beginPath();g.ellipse(cx,cy,62,74,0,0,7);g.fill();
+  // hair: hard-edged cel masses
+  g.fillStyle="#3A3350";
+  g.beginPath();g.moveTo(cx-66,cy-6);g.quadraticCurveTo(cx-70,cy-96,cx,cy-78);g.quadraticCurveTo(cx+72,cy-92,cx+64,cy-4);g.quadraticCurveTo(cx+40,cy-46,cx,cy-40);g.quadraticCurveTo(cx-42,cy-48,cx-66,cy-6);g.fill();
+  g.beginPath();g.moveTo(cx-64,cy-10);g.quadraticCurveTo(cx-92,cy+40,cx-72,cy+96);g.quadraticCurveTo(cx-58,cy+40,cx-50,cy-2);g.fill();
+  // shadow side (single hard edge, no gradient)
+  g.fillStyle="#E0A87E";g.beginPath();g.ellipse(cx+26,cy+8,34,66,0,0,7);g.fill();
+  // eyes
+  g.fillStyle="#241E28";g.beginPath();g.ellipse(cx-24,cy+4,13,17,0,0,7);g.fill();g.beginPath();g.ellipse(cx+30,cy+4,13,17,0,0,7);g.fill();
+  g.fillStyle="#7EC8F0";g.beginPath();g.ellipse(cx-24,cy+8,7,9,0,0,7);g.fill();g.beginPath();g.ellipse(cx+30,cy+8,7,9,0,0,7);g.fill();
+  g.fillStyle="#FFF3D0";g.beginPath();g.arc(cx-27,cy+2,3.4,0,7);g.fill();g.beginPath();g.arc(cx+27,cy+2,3.4,0,7);g.fill();
+  g.strokeStyle="#241E28";g.lineWidth=2;g.beginPath();g.moveTo(cx-38,cy-16);g.quadraticCurveTo(cx-24,cy-22,cx-10,cy-16);g.stroke();g.beginPath();g.moveTo(cx+16,cy-16);g.quadraticCurveTo(cx+30,cy-22,cx+44,cy-16);g.stroke();
+  g.lineWidth=2.4;g.beginPath();g.moveTo(cx-6,cy+42);g.quadraticCurveTo(cx+4,cy+48,cx+14,cy+42);g.stroke();
+  // rim light along the left contour
+  g.strokeStyle="#FFE9B0";g.lineWidth=5;g.beginPath();g.arc(cx,cy,68,Math.PI*0.62,Math.PI*1.36);g.stroke();
+  // dust motes
+  g.fillStyle="#FFF3D0";g.globalAlpha=0.6;
+  for(let i=0;i<60;i++){g.beginPath();g.arc(Math.random()*W,Math.random()*H*0.8,1.4,0,7);g.fill()}
+  g.globalAlpha=1;
+}
+function drawGouacheValley(cv){            // gouache: layered depth, centred horizon, bleeding washes
+  const g=cv.getContext("2d");
+  g.fillStyle="#F2E8D5";g.fillRect(0,0,W,H);
+  // sky wash
+  const sky=g.createLinearGradient(0,0,0,H*0.46);sky.addColorStop(0,"#DCE6E4");sky.addColorStop(1,"#F0E4CE");
+  g.fillStyle=sky;g.fillRect(0,0,W,H*0.46);
+  g.fillStyle="#F0DCA8";g.beginPath();g.arc(W*0.24,H*0.16,26,0,7);g.fill();
+  // far ridge
+  g.fillStyle="#A8B5A2";g.beginPath();g.moveTo(0,H*0.46);g.lineTo(W*0.22,H*0.30);g.lineTo(W*0.44,H*0.44);g.lineTo(W*0.66,H*0.28);g.lineTo(W,H*0.42);g.lineTo(W,H*0.46);g.closePath();g.fill();
+  // mid ridge
+  g.fillStyle="#6E8B74";g.beginPath();g.moveTo(0,H*0.48);g.lineTo(W*0.30,H*0.38);g.lineTo(W*0.58,H*0.50);g.lineTo(W*0.82,H*0.40);g.lineTo(W,H*0.50);g.lineTo(W,H*0.58);g.lineTo(0,H*0.58);g.closePath();g.fill();
+  // lake with soft reflection
+  g.fillStyle="#8FB0AE";g.fillRect(0,H*0.58,W,H*0.14);
+  g.save();g.globalAlpha=0.35;g.fillStyle="#DCE6E4";g.fillRect(0,H*0.60,W,H*0.02);g.fillRect(W*0.1,H*0.64,W*0.5,H*0.012);g.restore();
+  // foreground meadow
+  g.fillStyle="#C9A26B";g.fillRect(0,H*0.72,W,H*0.28);
+  g.fillStyle="#B08B57";for(let i=0;i<40;i++){const x=Math.random()*W,y=H*0.74+Math.random()*H*0.24;g.fillRect(x,y,14+Math.random()*20,3)}
+  // trees mid-ground, right third
+  const tree=(x,y,r)=>{g.fillStyle="#54705A";g.beginPath();g.ellipse(x,y,r,r*0.86,0,0,7);g.fill();g.fillStyle="#8C6A4F";g.fillRect(x-3,y,r*0.16,r*0.9)};
+  tree(W*0.72,H*0.60,26);tree(W*0.84,H*0.63,18);tree(W*0.16,H*0.66,22);
+  // bleeding: soft re-stamp of every shape
+  g.save();g.globalAlpha=0.14;g.filter="blur(7px)";
+  g.fillStyle="#A8B5A2";g.fillRect(0,H*0.40,W,H*0.10);
+  g.fillStyle="#6E8B74";g.fillRect(0,H*0.48,W,H*0.08);
+  g.fillStyle="#8FB0AE";g.fillRect(0,H*0.58,W,H*0.12);
+  g.restore();
+  // paper grain
+  g.save();g.globalAlpha=0.07;for(let i=0;i<3000;i++){g.fillStyle=Math.random()<0.5?"#000":"#fff";g.fillRect(Math.random()*W,Math.random()*H,1.6,1.6)}g.restore();
+}
+function drawSteampunkWorkshop(cv){        // steampunk: workshop interior, rule of thirds, subject left
+  const g=cv.getContext("2d");
+  g.fillStyle="#3A2A1E";g.fillRect(0,0,W,H);
+  // back wall panels
+  g.strokeStyle="#4E3826";g.lineWidth=2;
+  for(let x=0;x<W;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+  // pipe run along the top
+  g.fillStyle="#8C5A3C";g.fillRect(0,26,W,20);
+  g.fillStyle="#B98A3E";for(let x=14;x<W;x+=52){g.beginPath();g.arc(x,36,9,0,7);g.fill()}
+  g.fillStyle="#4E8C86";g.fillRect(0,24,W,5);
+  // big gear, left third
+  const gx=W*0.20,gy=H*0.44,gr=64;
+  g.fillStyle="#B98A3E";for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.save();g.translate(gx+Math.cos(a)*gr,gy+Math.sin(a)*gr);g.rotate(a);g.fillRect(-9,-9,18,18);g.restore()}
+  g.beginPath();g.arc(gx,gy,gr,0,7);g.fill();
+  g.fillStyle="#8C5A3C";g.beginPath();g.arc(gx,gy,gr*0.66,0,7);g.fill();
+  g.fillStyle="#E0C07A";g.beginPath();g.arc(gx,gy,gr*0.30,0,7);g.fill();
+  // gauge, right third
+  const ax=W*0.68,ay=H*0.40;
+  g.fillStyle="#E0C07A";g.beginPath();g.arc(ax,ay,44,0,7);g.fill();
+  g.fillStyle="#3A2A1E";g.beginPath();g.arc(ax,ay,36,0,7);g.fill();
+  g.strokeStyle="#E0C07A";g.lineWidth=3;g.beginPath();g.arc(ax,ay,26,Math.PI*0.8,Math.PI*2.2);g.stroke();
+  g.strokeStyle="#E85D4A";g.lineWidth=4;g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+20,ay-16);g.stroke();
+  // workbench along the bottom
+  g.fillStyle="#6E4630";g.fillRect(0,H*0.72,W,H*0.10);
+  g.fillStyle="#B98A3E";g.fillRect(0,H*0.72,W,6);
+  // tools on the bench
+  g.fillStyle="#4E8C86";g.fillRect(W*0.12,H*0.66,10,H*0.08);g.fillRect(W*0.16,H*0.68,44,6);
+  g.fillStyle="#E0C07A";g.fillRect(W*0.42,H*0.665,26,10);
+  g.fillStyle="#8C5A3C";g.fillRect(W*0.60,H*0.66,14,H*0.08);
+  // rivets + frame
+  g.fillStyle="#E0C07A";for(let x=10;x<W;x+=42){g.beginPath();g.arc(x,H*0.93,3,0,7);g.fill()}
+  g.strokeStyle="#B98A3E";g.lineWidth=4;g.strokeRect(4,4,W-8,H-8);
+  // vignette
+  const vg=g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.9);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(20,10,4,0.6)");
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+function drawWitchbrookLane(cv){           // witchbrook winter: snow lane, layered depth, pixel
+  const g=cv.getContext("2d");
+  const sky=g.createLinearGradient(0,0,0,H*0.6);sky.addColorStop(0,"#8E9AA8");sky.addColorStop(1,"#C6CFD6");
+  g.fillStyle=sky;g.fillRect(0,0,W,H*0.6);
+  g.fillStyle="#F0EBE3";g.fillRect(0,H*0.6,W,H*0.4);
+  // far pines
+  g.fillStyle="#4A6B62";for(let i=0;i<9;i++){const x=i*70-20,y=H*0.58;g.beginPath();g.moveTo(x,y);g.lineTo(x+18,y-70);g.lineTo(x+36,y);g.closePath();g.fill()}
+  // cottages both sides
+  const cot=(x,y,w,h,roof)=>{g.fillStyle="#A27D5F";g.fillRect(x,y-h,w,h);g.fillStyle=roof;g.beginPath();g.moveTo(x-8,y-h);g.lineTo(x+w/2,y-h-34);g.lineTo(x+w+8,y-h);g.closePath();g.fill();
+    g.fillStyle="#E8B04A";g.fillRect(x+w*0.2,y-h*0.7,12,12);g.fillRect(x+w*0.62,y-h*0.7,12,12);
+    g.fillStyle="#F0EBE3";g.fillRect(x-8,y-h-34,w+16,6)};
+  cot(W*0.02,H*0.66,86,70,"#342B31");cot(W*0.70,H*0.68,96,78,"#3E6B5A");
+  // lane receding to the middle
+  g.fillStyle="#DCE3E8";g.beginPath();g.moveTo(W*0.18,H);g.lineTo(W*0.44,H*0.62);g.lineTo(W*0.56,H*0.62);g.lineTo(W*0.82,H);g.closePath();g.fill();
+  // footprints
+  g.fillStyle="#A9AFBF";for(let i=0;i<7;i++){const t=i/7;const x=W*0.50+Math.sin(i)*8,y=H*0.66+t*H*0.32;g.fillRect(x-4,y,5,3);g.fillRect(x+4,y+9,5,3)}
+  // lamps
+  const lamp=(x,y)=>{g.fillStyle="#342B31";g.fillRect(x-2,y-46,4,46);g.fillStyle="#E8B04A";g.beginPath();g.arc(x,y-52,8,0,7);g.fill();
+    g.save();g.globalAlpha=0.25;g.fillStyle="#E8B04A";g.beginPath();g.arc(x,y-52,26,0,7);g.fill();g.restore()};
+  lamp(W*0.30,H*0.78);lamp(W*0.68,H*0.80);
+  quantise(g,[[52,43,49],[169,175,191],[240,235,227],[162,125,95],[62,107,90],[232,176,74],[74,107,98]],8);
+}
+function drawGameboyRoom(cv){              // game boy: top-down dungeon room, centred, 4 greens
+  const g=cv.getContext("2d");
+  g.fillStyle="#9BBC0F";g.fillRect(0,0,W,H);
+  const T=32;
+  // walls
+  g.fillStyle="#0F380F";
+  g.fillRect(0,0,W,T*1.4);g.fillRect(0,H-T*1.2,W,T*1.2);g.fillRect(0,0,T*1.2,H);g.fillRect(W-T*1.2,0,T*1.2,H);
+  // floor tiles
+  for(let y=T*1.4;y<H-T*1.2;y+=T)for(let x=T*1.2;x<W-T*1.2;x+=T){
+    g.fillStyle=((x/T+y/T)%2)?"#8BAC0F":"#306230";g.fillRect(x+2,y+2,T-4,T-4);
+  }
+  // door at the top
+  g.fillStyle="#0F380F";g.fillRect(W/2-30,0,60,T*1.4);
+  // chest, left of centre
+  g.fillStyle="#306230";g.fillRect(W*0.26,H*0.42,46,34);
+  g.fillStyle="#0F380F";g.fillRect(W*0.26,H*0.42,46,8);g.fillRect(W*0.26+20,H*0.42+8,6,12);
+  // slime enemy, right
+  g.fillStyle="#0F380F";g.beginPath();g.ellipse(W*0.74,H*0.56,26,20,0,0,7);g.fill();
+  g.fillStyle="#9BBC0F";g.fillRect(W*0.74-12,H*0.56-4,6,6);g.fillRect(W*0.74+6,H*0.56-4,6,6);
+  // player, centre bottom
+  const px=W*0.48,py=H*0.74;
+  g.fillStyle="#0F380F";g.fillRect(px-11,py-11,22,16);g.fillRect(px-7,py-24,14,13);
+  // hearts HUD
+  g.fillStyle="#0F380F";for(let i=0;i<3;i++){const hx=18+i*22,hy=14;g.beginPath();g.arc(hx-4,hy,5,0,7);g.arc(hx+4,hy,5,0,7);g.moveTo(hx-9,hy+1);g.lineTo(hx,hy+12);g.lineTo(hx+9,hy+1);g.closePath();g.fill()}
+  // dither the whole frame into the four hardware greens
+  const pal=[[15,56,15],[48,98,48],[139,172,15],[155,188,15]];
+  const img=g.getImageData(0,0,W,H),d=img.data;
+  const B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){
+    let r=0,gg=0,b=0,n=0;
+    for(let yy=y;yy<Math.min(H,y+2);yy++)for(let xx=x;xx<Math.min(W,x+2);xx++){const i=(yy*W+xx)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++}
+    r/=n;gg/=n;b/=n;
+    let lum=0.299*r+0.587*gg+0.114*b;
+    lum+=(B[(y/2)%4][(x/2)%4]/16-0.5)*72;
+    let k=Math.round(Math.max(0,Math.min(255,lum))/85);k=Math.max(0,Math.min(3,k));
+    const c=pal[k];g.fillStyle="rgb("+c[0]+","+c[1]+","+c[2]+")";g.fillRect(x,y,2,2);
+  }
+}
+
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
-  const d=document.createElement("div");d.className="cell v"+(STYLES.indexOf(s)%4)+(s.todo?" todo":"");
+  const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
   const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
