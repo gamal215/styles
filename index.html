@@ -54,6 +54,16 @@
 .cell.s9 .meta{color:#8A8A96}
 .cell.s9 .src{color:#5C5C68}
 .cell.s9 canvas{border-top:2px solid #D7FF3B;border-bottom:0}
+
+.cell.s10{padding:0;background:linear-gradient(160deg,#141826,#0B0D14);border:0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(159,216,255,0.25) inset}
+.cell.s10 h2{font-weight:700;letter-spacing:0.5px;font-size:18px;color:#EAF2FF;padding:14px 14px 2px}
+.cell.s10 .meta{color:#A9B6D0}.cell.s10 .src{color:#7D8AA6}
+.cell.s11{padding:0;background:#FBFDFF;border:0;border-left:5px solid #2E4A7A}
+.cell.s11 h2{font-family:Georgia,serif;font-size:17px;color:#22314F;padding:12px 14px 0}
+.cell.s11 .meta,.cell.s11 .src{color:#5C6A80;padding:0 14px 8px}
+.cell.s12{padding:8px;background:#FFF6E4;border:4px solid #1E1A22;border-radius:22px}
+.cell.s12 h2{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:16px;color:#1E1A22;padding:6px 8px 0}
+.cell.s12 .meta,.cell.s12 .src{color:#5A4A3A;padding:0 8px 6px}
 </style>
 </head>
 <body>
@@ -374,6 +384,10 @@ const EXTRA=[
  {id:"crayon",name:"كرايون أطفال (رسمة طفل)",src:"رسمة طفل: بيت مايل، عيلة أربعة، شمس في الكورنر، سما متعرّجة — مش نفس البيت",meta:"كرايون: ورق #FFFDF5، شخبطة سما #8ECBEA ٥٠٪، أرض #7FBF6A، شمس #F2B134 بشعاعها، خط ٤px بترعش.",sw:["#FFFDF5","#E85D4A","#F2B134","#7FBF6A","#4A3A2E"],draw:drawChildDrawing},
  {id:"witchbrook",name:"Witchbrook شتاء (زقاق)",src:"زقاق تلج: بيوت على الجانبين، فوانيس دافية، آثار أقدام، بكسل",meta:"بكسل ٨px: تلج #F0EBE3، ظل بارد #A9AFBF، طوب #A27D5F، أغمق #342B31، فانوس #E8B04A، صنوبر #4A6B62 — ستة ألوان بس.",sw:["#342B31","#A9AFBF","#F0EBE3","#A27D5F","#4A6B62","#E8B04A"],draw:drawWitchbrookLane,shell:"s7"},
  {id:"gameboy",name:"Game Boy (زنزانة)",src:"زنزانة من فوق: جدران، أرضية بلاطات، صندوق، عدو، لاعب، قلوب HUD",meta:"Game Boy DMG: أربع درجات #0F380F #306230 #8BAC0F #9BBC0F، بلوكات ٢px، dither باير ٤×٤، مفيش لون تاني.",sw:["#0F380F","#306230","#8BAC0F","#9BBC0F"],draw:drawGameboyRoom,shell:"s8"},
+
+ {id:"anime3d",name:"أنمي 3D (بورتريه مجسّم)",src:"بورتريه بأنمي ثلاثي الأبعاد: تظليل بثلاث باندات، لمعة على الشعر، rim سماوي، خلفية bokeh بعمق ميدان",meta:"أنمي 3D: بشرة #F6D3B0 وباند وسط #E8B48C وظل #C98A72، شعر #2A2440/#443A66 ولمعة #8E7BD6، عين بتدرّج #6FD0FF→#1B6FA8، rim #9FD8FF ٤px، bokeh خلفي، شعرة أمامية بتبني عمق.",sw:["#2B3A66","#F6D3B0","#E8B48C","#C98A72","#2A2440","#6FD0FF","#9FD8FF"],draw:drawAnime3D,shell:"s10"},
+ {id:"anime2d",name:"أنمي 2D (شخصية كاملة)",src:"شخصية كاملة على تلة بهوا ووشاح طاير، خط رفيع ١.٤px، تظليل نغمتين، فضاء سالب على الشمال",meta:"أنمي 2D: خط #2B2233 ١.٤px، سما #BFE8FF→#FFF1D8، تلال #9AD98A/#6FBF74، معطف #2E4A7A وظل #243B63، وشاح #E8574A، لمعة #FFF6C8 — نغمتين بس لكل شكل.",sw:["#BFE8FF","#9AD98A","#2E4A7A","#E8574A","#2B2233"],draw:drawAnime2D,shell:"s11"},
+ {id:"cartoon",name:"كرتون (شخصية)",src:"وحش كرتوني: خط ٦px، أشكال مطاطية، عين كبيرة، ظل كرسنت واحد، خلفية شمس مشعّة",meta:"كرتون: خط #1E1A22 ٦px، برتقالي #FF6B35 وظلّه #E24E20، أصفر #FFD23F، تركواز #7FD1C4، أبيض للقفازات والعين، تظليل نغمة واحدة بحافة صلبة.",sw:["#FF6B35","#E24E20","#FFD23F","#7FD1C4","#1E1A22"],draw:drawCartoon,shell:"s12"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -946,6 +960,128 @@ function drawNoirWindow(cv){               // strutf-noir: one lit window in a d
   g.fillStyle=vg;g.fillRect(0,0,W,H);
 }
 
+
+/* ---------- batch 4: 3D anime, 2D anime, cartoon ---------- */
+function drawAnime3D(cv){                  // 3D toon-shaded portrait: banded shading, specular, rim, depth of field
+  const g=cv.getContext("2d");
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#2B3A66");bg.addColorStop(0.6,"#5B6FA8");bg.addColorStop(1,"#C9A0B8");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // soft bokeh behind (depth of field)
+  for(let i=0;i<26;i++){const x=Math.random()*W,y=Math.random()*H*0.8,r=8+Math.random()*26;
+    g.save();g.globalAlpha=0.10+Math.random()*0.16;g.fillStyle=i%2?"#FFD9A0":"#9FD8FF";g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()}
+  // shoulders / torso with three shading bands
+  const cx=W*0.58;
+  g.fillStyle="#3B2E4E";g.beginPath();g.moveTo(cx-120,H);g.quadraticCurveTo(cx-92,H*0.72,cx,H*0.66);g.quadraticCurveTo(cx+92,H*0.72,cx+120,H);g.closePath();g.fill();
+  g.fillStyle="#4E3E66";g.beginPath();g.moveTo(cx-120,H);g.quadraticCurveTo(cx-92,H*0.72,cx-40,H*0.68);g.lineTo(cx-52,H);g.closePath();g.fill();
+  // neck + head
+  g.fillStyle="#C98A72";g.fillRect(cx-16,H*0.62,32,H*0.10);
+  g.fillStyle="#F6D3B0";g.beginPath();g.ellipse(cx,H*0.44,64,76,0,0,7);g.fill();
+  // mid tone band (right side) and shadow band under hair
+  g.fillStyle="#E8B48C";g.beginPath();g.ellipse(cx+26,H*0.45,38,72,0,0,7);g.fill();
+  g.fillStyle="#C98A72";g.beginPath();g.ellipse(cx+6,H*0.30,58,22,0,0,7);g.fill();
+  // hair: base, mid band, highlight streak (3D banding)
+  g.fillStyle="#2A2440";g.beginPath();g.moveTo(cx-70,H*0.42);g.quadraticCurveTo(cx-78,H*0.16,cx,H*0.16);g.quadraticCurveTo(cx+80,H*0.14,cx+70,H*0.44);g.quadraticCurveTo(cx+44,H*0.30,cx,H*0.30);g.quadraticCurveTo(cx-44,H*0.30,cx-70,H*0.42);g.fill();
+  g.fillStyle="#443A66";g.beginPath();g.moveTo(cx+8,H*0.17);g.quadraticCurveTo(cx+72,H*0.17,cx+68,H*0.42);g.quadraticCurveTo(cx+44,H*0.28,cx+8,H*0.28);g.fill();
+  g.save();g.globalAlpha=0.55;g.fillStyle="#8E7BD6";g.beginPath();g.ellipse(cx-18,H*0.235,26,7,-0.25,0,7);g.fill();g.restore();
+  g.save();g.globalAlpha=0.35;g.fillStyle="#FFFFFF";g.beginPath();g.ellipse(cx-26,H*0.225,12,4,-0.25,0,7);g.fill();g.restore();
+  // side lock with rim light
+  g.fillStyle="#2A2440";g.beginPath();g.moveTo(cx-66,H*0.40);g.quadraticCurveTo(cx-96,H*0.56,cx-74,H*0.80);g.quadraticCurveTo(cx-56,H*0.56,cx-50,H*0.42);g.fill();
+  g.strokeStyle="#9FD8FF";g.lineWidth=4;g.beginPath();g.moveTo(cx-66,H*0.42);g.quadraticCurveTo(cx-92,H*0.58,cx-74,H*0.78);g.stroke();
+  // eyes: anime 3D (iris gradient, specular dot, lower lash)
+  const eye=(ex)=>{g.fillStyle="#FFFFFF";g.beginPath();g.ellipse(ex,H*0.47,17,20,0,0,7);g.fill();
+    const ig=g.createLinearGradient(ex,H*0.44,ex,H*0.53);ig.addColorStop(0,"#6FD0FF");ig.addColorStop(1,"#1B6FA8");
+    g.fillStyle=ig;g.beginPath();g.ellipse(ex,H*0.485,11,14,0,0,7);g.fill();
+    g.fillStyle="#0B1B2B";g.beginPath();g.ellipse(ex,H*0.487,5,8,0,0,7);g.fill();
+    g.fillStyle="#FFFFFF";g.beginPath();g.arc(ex-4,H*0.462,4,0,7);g.fill();
+    g.strokeStyle="#2A2440";g.lineWidth=3;g.beginPath();g.moveTo(ex-17,H*0.445);g.quadraticCurveTo(ex,H*0.415,ex+17,H*0.445);g.stroke()};
+  eye(cx-28);eye(cx+30);
+  // mouth + blush
+  g.strokeStyle="#B4645A";g.lineWidth=2.5;g.beginPath();g.moveTo(cx-6,H*0.565);g.quadraticCurveTo(cx+6,H*0.585,cx+16,H*0.562);g.stroke();
+  g.save();g.globalAlpha=0.30;g.fillStyle="#E8898C";g.beginPath();g.ellipse(cx-44,H*0.525,15,7,0,0,7);g.fill();g.beginPath();g.ellipse(cx+46,H*0.525,15,7,0,0,7);g.fill();g.restore();
+  // foreground hair strand (in front of the face, depth cue)
+  g.fillStyle="#1E1930";g.beginPath();g.moveTo(W*0.995,H*0.0);g.quadraticCurveTo(W*0.92,H*0.30,W*0.99,H*0.52);g.quadraticCurveTo(W*0.95,H*0.28,W*1.02,H*0.02);g.fill();
+}
+function drawAnime2D(cv){                  // 2D anime: full figure in a landscape, thin line art, two-tone cel
+  const g=cv.getContext("2d");
+  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#BFE8FF");sky.addColorStop(0.7,"#E8F6FF");sky.addColorStop(1,"#FFF1D8");
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  const cloud=(x,y,sc)=>{g.fillStyle="#FFFFFF";g.beginPath();g.arc(x,y,20*sc,0,7);g.arc(x+22*sc,y+4*sc,16*sc,0,7);g.arc(x-20*sc,y+5*sc,14*sc,0,7);g.fill();
+    g.fillStyle="#DCEBF6";g.beginPath();g.ellipse(x,y+12*sc,30*sc,6*sc,0,0,7);g.fill()};
+  cloud(W*0.18,H*0.16,1.1);cloud(W*0.46,H*0.09,0.8);cloud(W*0.80,H*0.20,0.9);
+  g.fillStyle="#9AD98A";g.beginPath();g.moveTo(0,H*0.72);g.quadraticCurveTo(W*0.3,H*0.60,W*0.62,H*0.72);g.quadraticCurveTo(W*0.85,H*0.80,W,H*0.72);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  g.fillStyle="#6FBF74";g.beginPath();g.moveTo(0,H*0.80);g.quadraticCurveTo(W*0.4,H*0.72,W,H*0.84);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  // figure, right third, drawn large
+  const fx=W*0.66, fy=H*0.92, K=1.75;
+  g.lineJoin="round";g.lineCap="round";
+  // legs
+  g.strokeStyle="#2B2233";g.lineWidth=4;
+  g.beginPath();g.moveTo(fx-14,fy-70);g.lineTo(fx-18,fy-4);g.moveTo(fx+14,fy-70);g.lineTo(fx+18,fy-4);g.stroke();
+  g.lineWidth=7;g.beginPath();g.moveTo(fx-18,fy-4);g.lineTo(fx-26,fy-2);g.moveTo(fx+18,fy-4);g.lineTo(fx+26,fy-2);g.stroke();
+  // coat
+  g.fillStyle="#2E4A7A";g.beginPath();g.moveTo(fx-34,fy-150);g.quadraticCurveTo(fx-70,fy-110,fx-52,fy-64);g.lineTo(fx+52,fy-64);g.quadraticCurveTo(fx+70,fy-110,fx+34,fy-150);g.closePath();g.fill();
+  g.strokeStyle="#2B2233";g.lineWidth=1.6;g.stroke();
+  g.fillStyle="#243B63";g.beginPath();g.moveTo(fx-34,fy-150);g.quadraticCurveTo(fx-66,fy-112,fx-50,fy-64);g.lineTo(fx-22,fy-64);g.quadraticCurveTo(fx-32,fy-110,fx-12,fy-150);g.closePath();g.fill();
+  // arms
+  g.strokeStyle="#2B2233";g.lineWidth=13;g.beginPath();g.moveTo(fx-34,fy-138);g.lineTo(fx-62,fy-96);g.stroke();
+  g.beginPath();g.moveTo(fx+34,fy-138);g.lineTo(fx+58,fy-92);g.stroke();
+  g.fillStyle="#F7DCC0";g.beginPath();g.arc(fx-64,fy-92,8,0,7);g.fill();g.beginPath();g.arc(fx+60,fy-88,8,0,7);g.fill();
+  // collar + scarf streaming left
+  g.fillStyle="#E8574A";g.beginPath();g.moveTo(fx-26,fy-152);g.quadraticCurveTo(fx-96,fy-150,fx-142,fy-120);g.quadraticCurveTo(fx-92,fy-136,fx-20,fy-138);g.closePath();g.fill();
+  // head
+  g.fillStyle="#F7DCC0";g.beginPath();g.ellipse(fx,fy-178,26,29,0,0,7);g.fill();g.strokeStyle="#2B2233";g.lineWidth=1.6;g.stroke();
+  // hair: cap + long tail blowing
+  g.fillStyle="#4A3A6A";g.beginPath();g.moveTo(fx-28,fy-180);g.quadraticCurveTo(fx-22,fy-214,fx+14,fy-206);g.quadraticCurveTo(fx+34,fy-200,fx+26,fy-172);g.quadraticCurveTo(fx+6,fy-196,fx-28,fy-180);g.fill();
+  g.beginPath();g.moveTo(fx-24,fy-192);g.quadraticCurveTo(fx-84,fy-196,fx-126,fy-168);g.quadraticCurveTo(fx-74,fy-176,fx-20,fy-176);g.fill();
+  g.fillStyle="#5F4C88";g.beginPath();g.moveTo(fx-6,fy-206);g.quadraticCurveTo(fx+22,fy-210,fx+26,fy-190);g.quadraticCurveTo(fx+8,fy-198,fx-6,fy-206);g.fill();
+  // face: two eyes, small mouth, blush
+  g.fillStyle="#2B2233";g.beginPath();g.ellipse(fx-9,fy-180,4,5.5,0,0,7);g.fill();g.beginPath();g.ellipse(fx+9,fy-180,4,5.5,0,0,7);g.fill();
+  g.fillStyle="#FFFFFF";g.beginPath();g.arc(fx-10,fy-182,1.6,0,7);g.fill();g.beginPath();g.arc(fx+8,fy-182,1.6,0,7);g.fill();
+  g.strokeStyle="#B4645A";g.lineWidth=1.6;g.beginPath();g.moveTo(fx-3,fy-168);g.quadraticCurveTo(fx+2,fy-164,fx+6,fy-168);g.stroke();
+  g.fillStyle="rgba(232,137,140,0.35)";g.beginPath();g.ellipse(fx-16,fy-172,6,3,0,0,7);g.fill();g.beginPath();g.ellipse(fx+16,fy-172,6,3,0,0,7);g.fill();
+  // sparkles + birds
+  g.fillStyle="#FFF6C8";[[W*0.20,H*0.34],[W*0.36,H*0.24],[W*0.12,H*0.48]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y-9);g.lineTo(x+3.4,y);g.lineTo(x,y+9);g.lineTo(x-3.4,y);g.closePath();g.fill()});
+  g.strokeStyle="#7A6E86";g.lineWidth=1.6;[[W*0.28,H*0.13],[W*0.34,H*0.17]].forEach(([x,y])=>{g.beginPath();g.moveTo(x-6,y);g.quadraticCurveTo(x-2,y-4,x,y);g.quadraticCurveTo(x+2,y-4,x+6,y);g.stroke()});
+}
+function drawCartoon(cv){                  // cartoon: chunky creature, thick outline, one shade, squash and stretch
+  const g=cv.getContext("2d");
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#FFE8A3");bg.addColorStop(1,"#FFB86B");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // big sunburst rays
+  g.save();g.globalAlpha=0.22;g.fillStyle="#FFF6D0";
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;g.beginPath();g.moveTo(W/2,H*0.5);g.lineTo(W/2+Math.cos(a)*700,H*0.5+Math.sin(a)*700);g.lineTo(W/2+Math.cos(a+0.14)*700,H*0.5+Math.sin(a+0.14)*700);g.closePath();g.fill()}
+  g.restore();
+  g.fillStyle="#7FD1C4";g.beginPath();g.ellipse(W*0.5,H*0.86,W*0.46,H*0.14,0,0,7);g.fill();
+  g.strokeStyle="#1E1A22";g.lineWidth=6;g.stroke();
+  const cx=W*0.46, cy=H*0.52;
+  // body (squashed oval)
+  g.fillStyle="#FF6B35";g.beginPath();g.ellipse(cx,cy+34,74,52,0,0,7);g.fill();g.stroke();
+  // one shade: hard shadow crescent
+  g.save();g.beginPath();g.ellipse(cx,cy+34,74,52,0,0,7);g.clip();g.fillStyle="#E24E20";g.beginPath();g.ellipse(cx+30,cy+40,60,50,0,0,7);g.fill();g.restore();
+  // head (big, stretched up)
+  g.fillStyle="#FF6B35";g.beginPath();g.ellipse(cx,cy-44,66,58,0,0,7);g.fill();g.stroke();
+  g.save();g.beginPath();g.ellipse(cx,cy-44,66,58,0,0,7);g.clip();g.fillStyle="#E24E20";g.beginPath();g.ellipse(cx+28,cy-38,56,54,0,0,7);g.fill();g.restore();
+  // ears
+  g.fillStyle="#FFD23F";g.beginPath();g.ellipse(cx-46,cy-96,20,24,-0.4,0,7);g.fill();g.stroke();g.beginPath();g.ellipse(cx+46,cy-96,20,24,0.4,0,7);g.fill();g.stroke();
+  // eyes: huge, with specular
+  const eye=(ex)=>{g.fillStyle="#FFFFFF";g.beginPath();g.ellipse(ex,cy-52,20,24,0,0,7);g.fill();g.strokeStyle="#1E1A22";g.lineWidth=5;g.stroke();
+    g.fillStyle="#1E1A22";g.beginPath();g.arc(ex+3,cy-48,10,0,7);g.fill();
+    g.fillStyle="#FFFFFF";g.beginPath();g.arc(ex-1,cy-54,4.4,0,7);g.fill()};
+  eye(cx-26);eye(cx+26);
+  // snout + smile + tongue
+  g.fillStyle="#FFF1D8";g.beginPath();g.ellipse(cx,cy-16,34,24,0,0,7);g.fill();g.strokeStyle="#1E1A22";g.lineWidth=5;g.stroke();
+  g.fillStyle="#1E1A22";g.beginPath();g.ellipse(cx,cy-24,11,8,0,0,7);g.fill();
+  g.strokeStyle="#1E1A22";g.lineWidth=5;g.beginPath();g.moveTo(cx-18,cy-6);g.quadraticCurveTo(cx,cy+8,cx+18,cy-6);g.stroke();
+  g.fillStyle="#E8574A";g.beginPath();g.ellipse(cx,cy+2,10,7,0,0,7);g.fill();
+  // arms + gloves (rubber hose)
+  g.strokeStyle="#1E1A22";g.lineWidth=12;g.lineCap="round";
+  g.beginPath();g.moveTo(cx-64,cy+22);g.quadraticCurveTo(cx-104,cy+10,cx-110,cy-24);g.stroke();
+  g.beginPath();g.moveTo(cx+64,cy+22);g.quadraticCurveTo(cx+104,cy+10,cx+112,cy-26);g.stroke();
+  g.fillStyle="#FFFFFF";g.beginPath();g.arc(cx-112,cy-30,15,0,7);g.fill();g.lineWidth=5;g.strokeStyle="#1E1A22";g.stroke();
+  g.beginPath();g.arc(cx+114,cy-32,15,0,7);g.fill();g.stroke();
+  // squash shadow under feet
+  g.save();g.globalAlpha=0.25;g.fillStyle="#1E1A22";g.beginPath();g.ellipse(cx,cy+88,64,12,0,0,7);g.fill();g.restore();
+}
+
 /* ---------- build ---------- */
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
@@ -954,11 +1090,11 @@ STYLES.forEach(s=>{
   const h=document.createElement("h2");h.textContent=s.name;
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
   const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
-  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;cv.style.imageRendering="auto";
   d.appendChild(h);d.appendChild(m);d.appendChild(sd);
   if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
   d.appendChild(cv);grid.appendChild(d);
-  try{s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
+  try{const ctx0=cv.getContext("2d");ctx0.setTransform(2,0,0,2,0,0);s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
 });
 </script>
 
