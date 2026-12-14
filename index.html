@@ -178,6 +178,10 @@
 .s36{padding:0;background:#08080A;border:0;border-radius:2px;box-shadow:inset 0 0 0 1px #232326}
 .s37{padding:0;background:#F3ECDA;border:0;border-radius:4px;box-shadow:inset 0 0 0 1px #C7D9C8}
 .s38{padding:0;background:#000;border:0;border-radius:2px}
+.s39{padding:0;background:#E8E1D2;border:0;border-radius:0}
+.s40{padding:0;background:#F4F1EA;border:0;border-radius:0;box-shadow:inset 0 0 0 3px #0E0E0E}
+.s41{padding:0;background:#1A0E2E;border:0;border-radius:0;box-shadow:inset 0 0 0 1px #D9A441}
+.s42{padding:0;background:#F0E9DC;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -559,7 +563,11 @@ const EXTRA=[
  {id:"flatnight",name:"فيكتور ليلي (شرح تطبيق)",src:"من فيديو Amin Khaled لتطبيق «إيد واحدة» — شارع بالليل بفيكتور مسطح، شبابيك دافية على سما كحلي، من غير خطوط",meta:"فيكتور ليلي: سما #071229، ظل #1F1622، شبابيك #C17942 / #9A5B37، جلد #6A4338، شاشة #F1F4F4 — صفر outlines، النور بتدرّج شعاعي دافي، والشخصية سيلويت بنور rim دافي.",sw:["#071229","#1F1622","#C17942","#9A5B37","#F1F4F4"],draw:drawFlatNight,shell:"s35"},
  {id:"luxnoir",name:"كتالوج فاخر (صفحة سودا)",src:"من ريل Gilt Foundry (موقع The Anatomy of a Suit) — صفحة كتالوج سودا: بدلة كشمير بإضاءة حافة، عنوان سيريف، وأرقام فصول صغيرة",meta:"كتالوج فاخر: أرضية #08080A، كشمير #C8C5A5 وظلّه #6E6B58، حافة دافية #E09A5F، أبيض #FCFCFC، خطوط شعرية #2A2A2E — ٤٢٪ من الكادر تحت ٤٥، صفر تشبّع غير اللمسة الدافية، القطعة معزولة على أسود ومفيش أي إطار أو حدود، والتايب سيريف ٣٢px مع أرقام فصول ٨px.",sw:["#08080A","#C8C5A5","#6E6B58","#E09A5F","#FCFCFC"],draw:drawLuxNoir,shell:"s36"},
  {id:"warqa",name:"صفحة ورقية بحثية (عربي)",src:"من ريل «برمبال القديمة» — صفحة بحث عربي: ورق كريمي، إطار زيتوني رفيع، كروت بيضا فيها رسم بياني وجدول وصفحة كتاب، وأسهم حمرا صغيرة",meta:"ورقة بحثية: ورق #F3ECDA، كروت #FCF8EE، إطار زيتوني #C7D9C8، حبر #222C1D، بنّي #8D7E62، أحمر طوبي #AC5330، ذهبي #EDC539 — ٩٧٪ من الكادر فوق ١٧٠، الأكسنت الأحمر ٠٫٥٪ بس، والتشبّع ٨٫٨٪؛ كل دليل في كارت بإطار شعري، والمصادر شرائح صغيرة تحت.",sw:["#F3ECDA","#FCF8EE","#C7D9C8","#222C1D","#AC5330","#EDC539"],draw:drawWarqa,shell:"s37"},
- {id:"duel",name:"نزال صحراوي (أنمي مسطّح)",src:"من ريل Mohamed Tarek Elattar (Kling) — مبارزة في الصحرا: سما سماوي، رمل برتقالي، بطل بروب أبيض، وخصم ماجنتا بقرون، وخطوط سرعة من نقطة الاشتباك",meta:"نزال: سما #62B2F7، رمل #F09A4E و#FCB866، روب #EADCC4 وظلّه #C0A691، خصم #C42A4E و#7E1B42، حبر #221B2B — ألوان متضادة (سما/رمل) مع أكسنت ماجنتا واحد للخصم، تظليل مسطّح بنغمتين، خطوط سرعة بيضا من نقطة واحدة، وبارات سودة فوق وتحت (نسبة ٢:١).",sw:["#62B2F7","#F09A4E","#EADCC4","#C42A4E","#221B2B"],draw:drawDuel,shell:"s38"}
+ {id:"duel",name:"نزال صحراوي (أنمي مسطّح)",src:"من ريل Mohamed Tarek Elattar (Kling) — مبارزة في الصحرا: سما سماوي، رمل برتقالي، بطل بروب أبيض، وخصم ماجنتا بقرون، وخطوط سرعة من نقطة الاشتباك",meta:"نزال: سما #62B2F7، رمل #F09A4E و#FCB866، روب #EADCC4 وظلّه #C0A691، خصم #C42A4E و#7E1B42، حبر #221B2B — ألوان متضادة (سما/رمل) مع أكسنت ماجنتا واحد للخصم، تظليل مسطّح بنغمتين، خطوط سرعة بيضا من نقطة واحدة، وبارات سودة فوق وتحت (نسبة ٢:١).",sw:["#62B2F7","#F09A4E","#EADCC4","#C42A4E","#221B2B"],draw:drawDuel,shell:"s38"},
+ {id:"baladi",name:"بوستر شارع بلدي",src:"ملصق بلدي متلزّق: ورق جرايد ممزوق، شريط تيل بعنوان عربي عريض، ختم أحمر دايري، بلوك هافتون، وستيكر سعر أصفر — مش من فيديو، تركيب من عناصر الشارع المصري",meta:"بلدي: ورق #E8E1D2، حبر #171412، أحمر #C8342A، تيل #1F6B6B، أصفر #E8B23C — ورق ممزوق بحواف متعرّجة (٢–٣px)، بلوك هافتون نقط ١.٥px كل ٦px، ختم دايري بحدود متقطّعة، وشرايط لزق شفافة؛ مفيش تدرّجات ولا ظلال ناعمة.",sw:["#E8E1D2","#171412","#C8342A","#1F6B6B","#E8B23C"],draw:drawBaladi,shell:"s39"},
+ {id:"neobrut",name:"نيو-بروتاليست (صفحة ويب)",src:"صفحة ويب نيو-بروتاليست: بلوكات بإطار أسود ٣px وظل قاسي ٧px من غير blur، أصفر واحد صارخ، عنوان أسود عريض، وشريط ماركي",meta:"نيو-بروتاليست: ورق #F4F1EA، حبر #0E0E0E، أصفر #FFE14D، أزرق #4D5BFF، برتقالي #FF5C36 — كل بلوك بإطار ٣px وظل قاسي ٧px بزاوية واحدة، صفر تدرّج وصفر زوايا مدوّرة، والزينة الوحيدة هي الماركي الأسود.",sw:["#F4F1EA","#0E0E0E","#FFE14D","#4D5BFF","#FF5C36"],draw:drawNeobrut,shell:"s40"},
+ {id:"afrofut",name:"أفروفوتشرست (شمس وقناع)",src:"قرص دهبي كبير بحلقات نحاسية على بنفسجي غامق، وقناع هندسي في النص بعين تيل، وشريط أرضي بخطوط — مش من فيديو",meta:"أفروفوتشرست: بنفسجي #1A0E2E→#3B1E52، دهب #D9A441، نحاس #E2733C، تيل #7BE0C8، كريمي #F2E6C8 — تماثل مركزي، القرص ٨٦px هو البطل، حلقات بشفافية متناقصة، والقناع مضلّعات مسطّحة بصفر خطوط.",sw:["#1A0E2E","#3B1E52","#D9A441","#E2733C","#7BE0C8"],draw:drawAfrofut,shell:"s41"},
+ {id:"gigposter",name:"ملصق حفلة (سلك سكرين)",src:"ملصق حفلة بحبرين: أسود + ماجنتا فلورسنت على ورق كريمي، تايب عريض متكدّس، قرص هافتون، ورسمة خط للمايك، وعلامات تسجيل في الأركان",meta:"سلك سكرين: ورق #F0E9DC، حبر #14100E، ماجنتا #FF3D6E، أصفر #FFC93C — حبرين بس، تايب أسود متكدّس ٥٨px بمسافة سطر ضيقة، قرص هافتون بنقط ٢.٢px كل ٧px، وعلامات تسجيل (صليب + دايرة ٤px) في الأركان الأربعة.",sw:["#F0E9DC","#14100E","#FF3D6E","#FFC93C"],draw:drawGigPoster,shell:"s42"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -2477,6 +2485,192 @@ function drawDuel(cv){
   g.fillText("نزال",W-14,H-3);
   g.fillStyle="#8A8175";g.textAlign="left";g.font="600 7px Tahoma,sans-serif";
   g.fillText("مشهد ٢ — الغروب",12,H-4);
+}
+
+function drawBaladi(cv){
+  const g=cv.getContext("2d");
+  const paper="#E8E1D2",ink="#171412",red="#C8342A",teal="#1F6B6B",yellow="#E8B23C",blue="#24487A";
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(23,20,18,0.055)";
+  for(let i=0;i<1100;i++){const x=(i*97)%W,y=(i*53)%H;g.fillRect(x,y,1.4,1.4)}
+  const torn=(cx,cy,w,h,rot,fill)=>{
+    g.save();g.translate(cx,cy);g.rotate(rot);g.beginPath();
+    const n=24;g.moveTo(-w/2,-h/2);
+    for(let i=1;i<=n;i++){const x=-w/2+w*i/n;g.lineTo(x,-h/2+((i%3===0)?3:((i%2)?-2:1)))}
+    for(let i=1;i<=n;i++){const y=-h/2+h*i/n;g.lineTo(w/2+((i%3===0)?3:((i%2)?-2:1)),y)}
+    for(let i=1;i<=n;i++){const x=w/2-w*i/n;g.lineTo(x,h/2+((i%3===0)?-3:((i%2)?2:-1)))}
+    for(let i=1;i<=n;i++){const y=h/2-h*i/n;g.lineTo(-w/2+((i%3===0)?-3:((i%2)?2:-1)),y)}
+    g.closePath();g.fillStyle=fill;g.fill();g.restore();
+  };
+  torn(150,118,236,180,-0.05,"#F7F3EA");
+  torn(316,214,286,142,0.045,"#EFE9DB");
+  // halftone block
+  g.save();g.translate(178,146);g.rotate(-0.05);
+  g.fillStyle="#2A2724";g.fillRect(-84,-54,168,108);
+  g.fillStyle="#CFC8B8";
+  for(let y=-52;y<52;y+=6)for(let x=-82;x<82;x+=6){g.beginPath();g.arc(x,y,1.5,0,7);g.fill()}
+  g.fillStyle="#171412";g.beginPath();g.arc(0,14,40,Math.PI,0);g.fill();
+  g.fillRect(-40,14,80,40);
+  g.restore();
+  // teal band with title
+  g.save();g.translate(300,74);g.rotate(-0.03);
+  g.fillStyle=teal;g.fillRect(-150,-30,300,58);
+  g.fillStyle="#F7F3EA";g.textAlign="center";g.font="700 30px 'Arial Black',Tahoma,sans-serif";
+  g.fillText("شارع البلد",0,10);
+  g.restore();
+  // red stamp
+  g.save();g.translate(470,196);g.rotate(0.12);
+  g.fillStyle=red;g.beginPath();g.arc(0,0,36,0,7);g.fill();
+  g.strokeStyle="#F7F3EA";g.lineWidth=2;g.setLineDash([5,4]);g.beginPath();g.arc(0,0,27,0,7);g.stroke();g.setLineDash([]);
+  g.fillStyle="#F7F3EA";g.textAlign="center";g.font="700 17px Tahoma,sans-serif";
+  g.fillText("مصر",0,2);g.font="600 7px Tahoma,sans-serif";g.fillText("٢٠٢٦",0,15);
+  g.restore();
+  // yellow sticker
+  g.save();g.translate(330,268);g.rotate(-0.09);
+  g.fillStyle=yellow;g.fillRect(-46,-16,92,32);
+  g.fillStyle=ink;g.textAlign="center";g.font="700 14px Tahoma,sans-serif";g.fillText("٥ جنيه",0,5);
+  g.restore();
+  g.save();g.translate(150,258);g.rotate(0.02);
+  g.fillStyle=ink;g.fillRect(-108,-15,216,30);
+  g.fillStyle=paper;g.textAlign="center";g.font="600 10px Tahoma,sans-serif";
+  g.fillText("قهوة البلد • كل يوم",0,4);
+  g.restore();
+  // tape strips
+  g.fillStyle="rgba(232,178,60,0.55)";
+  g.save();g.translate(58,42);g.rotate(-0.5);g.fillRect(-30,-9,60,18);g.restore();
+  g.save();g.translate(232,300);g.rotate(0.4);g.fillRect(-28,-8,56,16);g.restore();
+  // bottom black bar
+  g.fillStyle=ink;g.fillRect(0,H-24,W,24);
+  g.fillStyle=paper;g.textAlign="right";g.font="600 9px Tahoma,sans-serif";
+  g.fillText("ملصق ٣ — قهوة البلد",W-14,H-8);
+  g.textAlign="left";g.fillStyle=yellow;g.fillText("ورق مطبوع",14,H-8);
+}
+
+function drawNeobrut(cv){
+  const g=cv.getContext("2d");
+  const paper="#F4F1EA",ink="#0E0E0E",yellow="#FFE14D",blue="#4D5BFF",orange="#FF5C36";
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(14,14,14,0.06)";
+  for(let x=0;x<W;x+=8)for(let y=0;y<H;y+=8)g.fillRect(x,y,1,1);
+  const box=(x,y,w,h,fill,shadow)=>{
+    if(shadow){g.fillStyle=ink;g.fillRect(x+7,y+7,w,h)}
+    g.fillStyle=fill;g.fillRect(x,y,w,h);
+    g.strokeStyle=ink;g.lineWidth=3;g.strokeRect(x+1.5,y+1.5,w-3,h-3);
+  };
+  // headline block
+  box(26,28,300,132,paper,true);
+  g.fillStyle=ink;g.textAlign="right";g.font="700 42px 'Arial Black',Tahoma,sans-serif";
+  g.fillText("نور",306,96);
+  g.fillStyle=blue;g.font="600 11px Tahoma,sans-serif";
+  g.fillText("نسخة ٢.٠ — مساعدك",306,120);
+  g.fillStyle=ink;g.fillRect(46,140,240,2);
+  // yellow button
+  box(352,28,182,66,yellow,true);
+  g.fillStyle=ink;g.textAlign="center";g.font="700 20px Tahoma,sans-serif";
+  g.fillText("ابدأ الآن",443,70);
+  // blue stat block
+  box(352,116,182,96,blue,true);
+  g.fillStyle="#FFFFFF";g.textAlign="center";g.font="700 30px Tahoma,sans-serif";
+  g.fillText("٩٦٪",443,166);
+  g.font="600 9px Tahoma,sans-serif";g.fillText("دقة الرد",443,186);
+  // marquee strip
+  g.fillStyle=ink;g.fillRect(26,232,W-52,34);
+  g.fillStyle=yellow;g.textAlign="right";g.font="700 12px Tahoma,sans-serif";
+  g.fillText("جديد • مجاني • عربي",W-42,254);
+  g.fillStyle=orange;g.textAlign="left";g.fillText("٢٠٢٦",42,254);
+  // bottom row of small chips
+  const chips=["محادثة","ملفات","مهام"];
+  let x=26;
+  chips.forEach((t,i)=>{const w=104;box(x,282,w,32,i===1?orange:paper,false);
+    g.fillStyle=i===1?"#FFFFFF":ink;g.textAlign="center";g.font="600 10px Tahoma,sans-serif";
+    g.fillText(t,x+w/2,303);x+=w+10});
+}
+
+function drawAfrofut(cv){
+  const g=cv.getContext("2d");
+  const deep="#1A0E2E",mid="#3B1E52",gold="#D9A441",copper="#E2733C",teal="#7BE0C8",cream="#F2E6C8";
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,deep);bg.addColorStop(1,mid);
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(242,230,200,0.55)";
+  for(let i=0;i<70;i++){const x=(i*83)%W,y=(i*37)%(H*0.8);g.fillRect(x,y,1.4,1.4)}
+  const cx=W*0.5,cy=H*0.44;
+  // sun disc + rings
+  g.fillStyle=gold;g.beginPath();g.arc(cx,cy,86,0,7);g.fill();
+  g.strokeStyle=copper;g.lineWidth=2;
+  [104,124,146].forEach((r,i)=>{g.globalAlpha=0.8-i*0.2;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()});
+  g.globalAlpha=1;
+  // mask profile (facing left), gold plate with teal eye
+  const prof=(ox,oy,fill)=>{
+    g.fillStyle=fill;g.beginPath();
+    g.moveTo(cx-4+ox,cy-72+oy);g.lineTo(cx+26+ox,cy-66+oy);g.lineTo(cx+38+ox,cy-30+oy);
+    g.lineTo(cx+34+ox,cy+22+oy);g.lineTo(cx+14+ox,cy+58+oy);g.lineTo(cx-14+ox,cy+60+oy);
+    g.lineTo(cx-24+ox,cy+34+oy);g.lineTo(cx-20+ox,cy+18+oy);g.lineTo(cx-30+ox,cy+8+oy);
+    g.lineTo(cx-22+ox,cy+2+oy);g.lineTo(cx-40+ox,cy-8+oy);g.lineTo(cx-24+ox,cy-16+oy);
+    g.lineTo(cx-28+ox,cy-40+oy);g.lineTo(cx-14+ox,cy-56+oy);g.closePath();g.fill();
+  };
+  prof(6,4,copper);
+  prof(0,0,gold);
+  // eye slit + crest
+  g.fillStyle=deep;g.beginPath();g.moveTo(cx-20,cy-34);g.lineTo(cx+18,cy-40);g.lineTo(cx+16,cy-24);g.lineTo(cx-18,cy-20);g.closePath();g.fill();
+  g.fillStyle=teal;g.beginPath();g.arc(cx-2,cy-30,5,0,7);g.fill();
+  g.fillStyle=deep;g.fillRect(cx+2,cy+8,22,3);g.fillRect(cx,cy+20,18,3);
+  g.fillStyle=copper;g.beginPath();g.arc(cx+22,cy-56,4,0,7);g.fill();
+  // ground stripes
+  const cols=[gold,copper,deep,teal];
+  for(let i=0;i<12;i++){g.fillStyle=cols[i%4];g.globalAlpha=(i%4===2)?1:0.9;
+    g.fillRect(0,H-52+i*4,W,4)}
+  g.globalAlpha=1;
+  // caption
+  g.fillStyle=cream;g.textAlign="right";g.font="700 16px Georgia,'Times New Roman',serif";
+  g.fillText("شمسٌ في المنفى",W-24,H-72);
+  g.fillStyle=teal;g.font="600 8px Tahoma,sans-serif";
+  g.fillText("أفروفوتشرست — قناع وقرص",W-24,H-58);
+}
+
+function drawGigPoster(cv){
+  const g=cv.getContext("2d");
+  const paper="#F0E9DC",ink="#14100E",mag="#FF3D6E",yel="#FFC93C";
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(20,16,14,0.05)";
+  for(let i=0;i<800;i++){g.fillRect((i*71)%W,(i*41)%H,1.5,1.5)}
+  // registration marks
+  g.strokeStyle=ink;g.lineWidth=1;
+  [[18,18],[W-18,18],[18,H-18],[W-18,H-18]].forEach(p=>{
+    g.beginPath();g.moveTo(p[0]-6,p[1]);g.lineTo(p[0]+6,p[1]);g.moveTo(p[0],p[1]-6);g.lineTo(p[0],p[1]+6);g.stroke();
+    g.beginPath();g.arc(p[0],p[1],4,0,7);g.stroke();
+  });
+  // big magenta halftone disc
+  g.save();g.beginPath();g.arc(W*0.66,H*0.40,92,0,7);g.clip();
+  g.fillStyle=mag;g.fillRect(W*0.66-92,H*0.40-92,184,184);
+  g.fillStyle=paper;
+  for(let y=-92;y<92;y+=7)for(let x=-92;x<92;x+=7){g.beginPath();g.arc(W*0.66+x,H*0.40+y,2.2,0,7);g.fill()}
+  g.restore();
+  // stacked display type
+  g.fillStyle=ink;g.textAlign="center";g.direction="rtl";
+  g.font="700 34px 'Arial Black',Impact,Tahoma,sans-serif";
+  g.fillText("ليل",W*0.66,74);
+  g.fillText("القاهرة",W*0.66,112);
+  g.fillStyle=ink;g.fillRect(W*0.66-110,124,220,24);
+  g.fillStyle=yel;g.font="700 14px Tahoma,sans-serif";
+  g.fillText("حفلة سلك سكرين",W*0.66,141);
+  g.direction="ltr";
+  // hand-drawn moon/microphone line art
+  g.strokeStyle=ink;g.lineWidth=2.6;
+  g.beginPath();g.arc(122,146,42,1.1,5.6);g.stroke();
+  g.beginPath();g.arc(146,132,34,2.4,5.2);g.stroke();
+  g.fillStyle=yel;
+  [[70,96,2.2],[92,74,1.6],[64,126,1.4]].forEach(q=>{g.beginPath();g.arc(q[0],q[1],q[2],0,7);g.fill()});
+  g.strokeStyle=mag;g.lineWidth=2;
+  for(let i=0;i<7;i++){g.beginPath();g.moveTo(76+i*8,206);g.lineTo(76+i*8,222+i%3*4);g.stroke()}
+  // bottom info bar
+  g.fillStyle=ink;g.fillRect(0,H-46,W,46);
+  g.fillStyle=paper;g.textAlign="right";g.font="600 10px Tahoma,sans-serif";
+  g.fillText("الجمعة ٨ مساءً — وسط البلد",W-22,H-26);
+  g.fillStyle=yel;g.textAlign="left";g.font="700 10px Tahoma,sans-serif";
+  g.fillText("٥٠ جنيه",22,H-26);
+  g.fillStyle="rgba(240,233,220,0.7)";g.textAlign="right";g.font="600 7px Tahoma,sans-serif";
+  g.fillText("حبرين بس على ورق — سلك سكرين",W-22,H-12);
 }
 
 const grid=document.getElementById("grid");
