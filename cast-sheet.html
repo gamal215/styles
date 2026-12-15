@@ -34,7 +34,7 @@
     <a class="btn" id="dl" href="#" download="cast-sheet.png">نزّل الشيت PNG</a>
   </div>
 </main>
-<footer>© جمال أيمن 2026 — شيت مرجعي مرسوم من الصفر</footer>
+<footer><span dir="ltr" style="unicode-bidi:isolate">© جمال أيمن 2026</span> — شيت مرجعي مرسوم من الصفر</footer>
 <script>
 const W=960,H=540;
 const P={line:"#251114",sand:"#CEAD88",sandSh:"#B27D5A",dune:"#BB7854",duneSh:"#844731",
@@ -254,13 +254,13 @@ function locGate(g,x,y,w,h){
 function drawPlate(g){
   g.fillStyle=P.paper;g.fillRect(0,0,W,H);
   // header
-  g.fillStyle=P.navy;g.fillRect(0,0,W,54);
-  g.fillStyle=P.gold;g.fillRect(0,54,W,2);
+  g.fillStyle=P.navy;g.fillRect(0,0,W,60);
+  g.fillStyle=P.gold;g.fillRect(0,60,W,2);
   g.direction="rtl";g.textAlign="right";
-  g.fillStyle="#F3ECDC";g.font="700 20px Georgia,serif";
+  g.fillStyle="#F3ECDC";g.font="700 19px Georgia,serif";
   g.fillText("شيت شخصيات — ميثولوجيا مصرية",W-28,26);
-  g.fillStyle=P.sand;g.font="400 9px Tahoma,sans-serif";
-  g.fillText("خمس شخصيات + تلات لوكيشنز على صفحة واحدة · استخدمها كـ start frame",W-28,44);
+  g.fillStyle=P.sand;g.font="400 9.5px Tahoma,sans-serif";
+  g.fillText("5 شخصيات + 3 لوكيشنز على صفحة واحدة",W-28,47);
   g.direction="ltr";g.textAlign="left";
   g.fillStyle=P.cream;g.font="400 8px 'Courier New',monospace";
   g.fillText("CAST SHEET 01 / 960x540 / 2026",26,24);
@@ -321,7 +321,11 @@ function drawPlate(g){
   g.fillText("كل شخصية ولوكيشن مرسومين من الصفر على نفس البليت — مفيش أي أصل منسوخ",W-28,H-16);
   g.direction="ltr";g.textAlign="left";
   g.fillStyle=P.cream;g.font="400 9px Tahoma,sans-serif";
-  g.fillText("© جمال أيمن 2026",26,H-16);
+  {const nm="جمال أيمن";let fx=26;
+  g.textAlign="left";g.direction="ltr";
+  g.fillText("©",fx,H-16);fx+=g.measureText("© ").width;
+  g.fillText(nm,fx,H-16);fx+=g.measureText(nm).width;
+  g.fillText("2026",fx+4,H-16);}
 }
 
 (function(){
