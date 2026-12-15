@@ -186,6 +186,10 @@
 .s44{padding:0;background:#E8D8B8;border:0;border-radius:0}
 .s45{padding:0;background:#1E1710;border:0;border-radius:0}
 .s46{padding:0;background:#E3D2AE;border:0;border-radius:0}
+.s47{padding:0;background:#F1F0EC;border:0;border-radius:14px}
+.s48{padding:0;background:#7FB6C4;border:0;border-radius:0}
+.s49{padding:0;background:#101820;border:0;border-radius:10px}
+.s50{padding:0;background:#FFE9D6;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -575,7 +579,11 @@ const EXTRA=[
  {id:"gamelogo",name:"لوجو لعبة (درع ووورد مارك)",src:"كارت لوجو عنوان: درع دهبي فوق ووورد مارك عربي سيريف متدرّج على كحلي غامق — من ريل Hearth & Harbor (نفس فكرة اللوجو، مرسوم من الصفر)",meta:"لوجو لعبة: كحلي #0E1B24، دهب #D9B24C، دهب فاتح #F2E0A8، دهب غامق #8A6E22، كريمي #F2E6C8 — تماثل تام، الدرع ٦٠px فوق والوورد مارك ٤٤px سيريف بتدرّج دهبي، خطين دهبيين رفيعين بقمزة في النص، وإطار ١px شفاف ٣٥٪.",sw:["#0E1B24","#12232E","#D9B24C","#F2E0A8","#8A6E22"],draw:drawGameLogo,shell:"s43"},
  {id:"cine50",name:"بوستر سينما مصري (١٩٥٥)",src:"بوستر فيلم مصري قديم: بورتريه مرسوم بأشكال مسطّحة، سما مطفية بشرائط، عنوان عربي عريض أحمر/أسود، شارة سنة دهبية، وشريط كريدت أسود",meta:"سينما ١٩٥٥: سما #E8D8B8، أحمر #C8442F، تيل #1E4B57، دهب #E8B23C، حبر #2A2018، بشرة #D9A57E — إطار أحمر ٣px، البورتريه بأشكال مسطّحة (صفر تدرّج على الوش)، والعنوان أسود+أحمر على سطرين بمسافة ضيقة.",sw:["#E8D8B8","#C8442F","#1E4B57","#E8B23C","#2A2018"],draw:drawCine50,shell:"s44"},
  {id:"rpgui",name:"واجهة RPG (رق وذهب)",src:"شاشة لعبة RPG: بلاطة اسم، بارين (دم وأزرق)، أربع خانات أدوات بأيقونات مرسومة، وصندوق حوار — إطار ذهبي على بنّي غامق",meta:"واجهة RPG: بنّي #1E1710/#2C2216، ذهب #C9A227، أحمر #A83A2E، أزرق #2E6B8A، كريمي #EFE3C8 — إطار ذهبي ٢px + خط تاني ١px جوّاه، كل خانة ٦٤px بإطار ذهبي، البارات بتدرّج بسيط جوه إطار، والأيقونات خطوط ٢.٥px مش رسومات.",sw:["#1E1710","#C9A227","#A83A2E","#2E6B8A","#EFE3C8"],draw:drawRpgUi,shell:"s45"},
- {id:"oldmap",name:"خريطة قديمة (بوصلة ورق)",src:"خريطة ورقية: بحر في الركن، هاتشينج على الساحل، نهر، جبال، بوصلة وردية، خرطوشة عنوان، ومقياس رسم — مش من فيديو",meta:"خريطة: ورق #E3D2AE، ورقي غامق #D6C094، ساحل #8A6A3E، حبر #6B4A2A، أحمر #A33A2E، ميّة #4A7B7A — بقع شيخوخة ٤٠ دايرة شفافة ٤–١٠٪، هاتشينج ٢٦ خط على الساحل، بوصلة ٣٤px بأربع ريشات، وخرطوشة بإطارين متداخلين.",sw:["#E3D2AE","#8A6A3E","#6B4A2A","#A33A2E","#4A7B7A"],draw:drawOldMap,shell:"s46"}
+ {id:"oldmap",name:"خريطة قديمة (بوصلة ورق)",src:"خريطة ورقية: بحر في الركن، هاتشينج على الساحل، نهر، جبال، بوصلة وردية، خرطوشة عنوان، ومقياس رسم — مش من فيديو",meta:"خريطة: ورق #E3D2AE، ورقي غامق #D6C094، ساحل #8A6A3E، حبر #6B4A2A، أحمر #A33A2E، ميّة #4A7B7A — بقع شيخوخة ٤٠ دايرة شفافة ٤–١٠٪، هاتشينج ٢٦ خط على الساحل، بوصلة ٣٤px بأربع ريشات، وخرطوشة بإطارين متداخلين.",sw:["#E3D2AE","#8A6A3E","#6B4A2A","#A33A2E","#4A7B7A"],draw:drawOldMap,shell:"s46"},
+ {id:"bento",name:"بينتو (شبكة بلوكات)",src:"لوحة بينتو لمنتج: بلاطات مدوّرة على رمادي فاتح، بلاطة واحدة بتدرّج دافي، أرقام كبيرة، وليبلات مونو — مش من فيديو",meta:"بينتو: أرضية #F1F0EC، بلاطات #FFFFFF بحد ١px ٧٪، تدرّج #E4572E→#E0457B، حبر #14140F، رمادي #8A8A80 — زوايا ١٤–١٦px، صفر ظل، ليبلات مونو ٧px، ورقم واحد كبير ٤٠px هو البطل.",sw:["#F1F0EC","#FFFFFF","#E4572E","#E0457B","#14140F"],draw:drawBento,shell:"s47"},
+ {id:"tourism50",name:"ملصق سياحي مصري (١٩٥٦)",src:"ملصق سياحة مطبوع: سما تركواز، شمس برتقالية كبيرة، أهرامات مسطّحة، نخيل سيلويت، وشريط عنوان أسود — مش من فيديو",meta:"سياحي ١٩٥٦: سما #7FB6C4→#A9CFD6، رمل #E8C48F، شمس #E8A33C، هرم #C9A26B وظلّه #A8845A، أخضر #2E4A3A — أشكال مسطّحة تمامًا (صفر تدرّج جوه الشكل)، هرمين، نخلة على كل جنب، وشريط أسود ٦٤px بالعنوان، وهامش أبيض ٦px.",sw:["#7FB6C4","#E8C48F","#E8A33C","#C9A26B","#2E4A3A"],draw:drawTourism50,shell:"s48"},
+ {id:"mobilehud",name:"واجهة لعبة موبايل (HUD عمودي)",src:"شاشة موبايل عمودية جوّه فريم تليفون: قلبين وشريط زعيم فوق، عصا تحت الشمال، وتلات أزرار مهارات تحت اليمين",meta:"HUD موبايل: خلفية #101820، فريم #2A3440، سما #2A1B3D→#7A3F5E، قلب #E0453A، زعيم #A83A2E، مهارات #C42A4E/#2E6B8A/#7BE0C8 — كل حاجة على شكل دايرة أو شريط، أزرار ٥٦–٧٢px، والنص كله ٦–٩px؛ الـHUD هو الموضوع مش المشهد.",sw:["#101820","#2A3440","#E0453A","#C42A4E","#7BE0C8"],draw:drawMobileHud,shell:"s49"},
+ {id:"sticker3d",name:"ستيكر 3D منفوخ",src:"ستيكرات منفوخة: نجمة برتقالية بلمعة بيضا وحافة غامقة، بالونة تيل مكتوب فيها «أهلاً»، وبرق أصفر — على خلفية خوخي",meta:"ستيكر 3D: خلفية #FFE9D6، نجمة #FFC4A8→#FF7A50→#C9331C، حافة #A82A16 ٣px، بالونة #7BE0C8، برق #FFC93C — تدرّج شعاعي بمركز مزحزح للفوق-شمال، لمعة بيضا ٥٥٪، وظل ناعم تحت؛ صفر خطوط خارجية غير حافة اللون.",sw:["#FFE9D6","#FF7A50","#C9331C","#7BE0C8","#FFC93C"],draw:drawSticker3d,shell:"s50"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -2881,6 +2889,234 @@ function drawOldMap(cv){
   g.fillStyle=ink;g.fillRect(40,H-40,120,4);
   for(let i=0;i<4;i++){g.fillRect(40+i*30,H-40,15,4)}
   g.fillStyle="rgba(107,74,42,0.9)";g.font="600 7px Tahoma,sans-serif";g.fillText("٠        ٥ كم",40,H-24);
+}
+
+function drawBento(cv){
+  const g=cv.getContext("2d");
+  const bg="#F1F0EC",tile="#FFFFFF",ink="#14140F",dim="#8A8A80",dark="#14140F",cream="#F5F1E8";
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const rr=(x,y,w,h,r,fill)=>{
+    g.beginPath();
+    g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+    g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);
+    g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+    g.fillStyle=fill;g.fill();
+    if(fill===tile){g.strokeStyle="rgba(20,20,15,0.07)";g.lineWidth=1;g.stroke()}
+  };
+  // big tile: stat + sparkline
+  rr(22,22,232,148,16,tile);
+  g.fillStyle=dim;g.font="600 7px 'Courier New',monospace";g.textAlign="left";
+  g.fillText("RESPONSE / AVG",38,44);
+  g.fillStyle=ink;g.font="700 40px Tahoma,sans-serif";g.direction="ltr";
+  g.fillText("1.2s",38,86);
+  g.fillStyle=dim;g.font="600 8px Tahoma,sans-serif";g.fillText("أسرع ٣× من النسخة القديمة",38,106);
+  g.strokeStyle="#E4572E";g.lineWidth=2;g.beginPath();
+  g.moveTo(38,150);g.lineTo(70,140);g.lineTo(96,144);g.lineTo(124,126);g.lineTo(152,130);g.lineTo(186,112);g.lineTo(224,118);g.stroke();
+  g.fillStyle="#E4572E";g.beginPath();g.arc(224,118,3,0,7);g.fill();
+  // gradient tile
+  const gt=g.createLinearGradient(266,22,494,92);
+  gt.addColorStop(0,"#E4572E");gt.addColorStop(1,"#E0457B");
+  rr(266,22,272,70,16,gt);
+  g.fillStyle="#FFFFFF";g.font="700 18px Tahoma,sans-serif";g.textAlign="right";g.direction="rtl";
+  g.fillText("نور ٢.٠",484,50);
+  g.font="600 8px Tahoma,sans-serif";g.fillStyle="rgba(255,255,255,0.85)";
+  g.fillText("كل حاجة في شاشة واحدة",484,70);
+  g.direction="ltr";
+  // two small tiles
+  rr(266,104,130,66,16,tile);
+  g.fillStyle=ink;g.textAlign="right";g.direction="rtl";g.font="700 11px Tahoma,sans-serif";
+  g.fillText("ملفات",382,132);g.font="600 7px Tahoma,sans-serif";g.fillStyle=dim;g.fillText("٤٢ ملف",382,148);
+  g.direction="ltr";
+  rr(408,104,130,66,16,dark);
+  g.fillStyle=cream;g.textAlign="right";g.direction="rtl";g.font="700 11px Tahoma,sans-serif";
+  g.fillText("مهام",524,132);g.font="600 7px Tahoma,sans-serif";g.fillStyle="rgba(245,241,232,0.6)";g.fillText("٣ مفتوحة",524,148);
+  g.direction="ltr";
+  // bottom row
+  rr(22,182,160,58,14,tile);
+  g.fillStyle=ink;g.textAlign="center";g.direction="rtl";g.font="600 9px Tahoma,sans-serif";g.fillText("المحادثة",102,208);
+  g.fillStyle=dim;g.font="600 6.5px 'Courier New',monospace";g.direction="ltr";g.fillText("CHAT",102,224);
+  rr(192,182,160,58,14,tile);
+  g.fillStyle=ink;g.textAlign="center";g.direction="rtl";g.font="600 9px Tahoma,sans-serif";g.fillText("الملفات",272,208);
+  g.fillStyle=dim;g.font="600 6.5px 'Courier New',monospace";g.direction="ltr";g.fillText("FILES",272,224);
+  // avatar tile
+  rr(362,182,176,58,14,tile);
+  const av=["#E4572E","#2E6B8A","#7E9C7B","#C9A227"];
+  av.forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(390+i*26,211,11,0,7);g.fill();
+    g.fillStyle="#FFFFFF";g.font="700 9px Tahoma,sans-serif";g.textAlign="center";g.fillText("ج",390+i*26,214)});
+  // footer bar
+  rr(22,250,516,54,14,dark);
+  g.fillStyle=cream;g.textAlign="right";g.direction="rtl";g.font="600 9px Tahoma,sans-serif";
+  g.fillText("ابدأ محادثة جديدة",524,282);
+  g.direction="ltr";g.fillStyle="rgba(245,241,232,0.55)";g.font="600 7px 'Courier New',monospace";g.textAlign="left";
+  g.fillText("NEW CHAT →",38,282);
+}
+
+function drawTourism50(cv){
+  const g=cv.getContext("2d");
+  const sky="#7FB6C4",sky2="#A9CFD6",sand="#E8C48F",sun="#E8A33C",pyr="#C9A26B",pyrS="#A8845A",green="#2E4A3A",ink="#241C14";
+  const sk=g.createLinearGradient(0,0,0,H*0.66);
+  sk.addColorStop(0,sky);sk.addColorStop(1,sky2);
+  g.fillStyle=sk;g.fillRect(0,0,W,H);
+  // sun
+  g.fillStyle=sun;g.beginPath();g.arc(W*0.78,H*0.34,58,0,7);g.fill();
+  // sand
+  g.fillStyle=sand;g.beginPath();
+  g.moveTo(0,H*0.66);g.lineTo(W,H*0.60);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  g.fillStyle="#DDB57E";g.beginPath();
+  g.moveTo(0,H*0.78);g.quadraticCurveTo(W*0.4,H*0.72,W,H*0.80);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  // pyramids
+  g.fillStyle=pyr;
+  g.beginPath();g.moveTo(40,H*0.66);g.lineTo(150,H*0.30);g.lineTo(262,H*0.66);g.closePath();g.fill();
+  g.fillStyle=pyrS;
+  g.beginPath();g.moveTo(150,H*0.30);g.lineTo(262,H*0.66);g.lineTo(196,H*0.66);g.closePath();g.fill();
+  g.fillStyle=pyr;
+  g.beginPath();g.moveTo(210,H*0.66);g.lineTo(292,H*0.42);g.lineTo(372,H*0.66);g.closePath();g.fill();
+  g.fillStyle=pyrS;
+  g.beginPath();g.moveTo(292,H*0.42);g.lineTo(372,H*0.66);g.lineTo(322,H*0.66);g.closePath();g.fill();
+  // palms
+  const palm=(x,y,s)=>{
+    g.fillStyle=green;g.fillRect(x-2,y-30*s,4*s,30*s);
+    for(let i=0;i<6;i++){const a=-Math.PI+ (i/5)*Math.PI;
+      g.beginPath();g.moveTo(x,y-30*s);
+      g.quadraticCurveTo(x+Math.cos(a)*22*s,y-30*s+Math.sin(a)*18*s-6*s,x+Math.cos(a)*34*s,y-30*s+Math.sin(a)*26*s);
+      g.lineTo(x+Math.cos(a)*30*s,y-30*s+Math.sin(a)*26*s+5*s);
+      g.quadraticCurveTo(x+Math.cos(a)*18*s,y-30*s+Math.sin(a)*16*s,x,y-26*s);g.closePath();g.fill();}
+  };
+  palm(52,H*0.88,1.7);palm(W-66,H*0.94,1.3);
+  // title band
+  g.fillStyle=ink;g.fillRect(0,H-64,W,64);
+  g.fillStyle="#F5EFE2";g.textAlign="center";g.direction="rtl";
+  g.font="700 30px Tahoma,'Arial Black',sans-serif";
+  g.fillText("مصر",W*0.72,H-28);
+  g.font="600 10px Tahoma,sans-serif";g.fillStyle=sun;
+  g.fillText("الصيف • الشمس • النيل",W*0.72,H-12);
+  g.direction="ltr";
+  g.fillStyle="rgba(245,239,226,0.6)";g.textAlign="left";g.font="600 8px 'Courier New',monospace";
+  g.fillText("VISIT EGYPT 1956",20,H-20);
+  // white margin
+  g.strokeStyle="rgba(245,239,226,0.9)";g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+}
+
+function drawMobileHud(cv){
+  const g=cv.getContext("2d");
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#141E28");bg.addColorStop(1,"#0B1218");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const px=178,py=10,pw=204,ph=310,r=22;
+  const round=(x,y,w,h,rr,fill,stroke)=>{
+    g.beginPath();g.moveTo(x+rr,y);g.lineTo(x+w-rr,y);g.quadraticCurveTo(x+w,y,x+w,y+rr);
+    g.lineTo(x+w,y+h-rr);g.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);
+    g.lineTo(x+rr,y+h);g.quadraticCurveTo(x,y+h,x,y+h-rr);
+    g.lineTo(x,y+rr);g.quadraticCurveTo(x,y,x+rr,y);g.closePath();
+    if(fill){g.fillStyle=fill;g.fill()}
+    if(stroke){g.strokeStyle=stroke;g.lineWidth=3;g.stroke()}
+  };
+  round(px,py,pw,ph,r,"#05080B","#2A3440");
+  g.save();
+  round(px+6,py+6,pw-12,ph-12,16,"#000");
+  g.beginPath();g.rect(px+14,py+8,pw-28,ph-16);g.clip();
+  const sky=g.createLinearGradient(0,py,0,py+ph*0.7);
+  sky.addColorStop(0,"#2A1B3D");sky.addColorStop(1,"#7A3F5E");
+  g.fillStyle=sky;g.fillRect(px,py,pw,ph);
+  g.fillStyle="#F2C46B";g.beginPath();g.arc(px+146,py+92,26,0,7);g.fill();
+  g.fillStyle="#241E36";g.fillRect(px,py+ph*0.60,pw,ph);
+  g.fillStyle="#332C4C";g.beginPath();g.ellipse(px+pw/2,py+ph*0.64,pw*0.46,16,0,0,7);g.fill();
+  // fighters
+  g.fillStyle="#EADCC4";g.fillRect(px+74,py+158,12,36);g.beginPath();g.arc(px+80,py+150,9,0,7);g.fill();
+  g.fillStyle="#FFF8EC";g.beginPath();g.arc(px+80,py+145,10,Math.PI,0);g.fill();
+  g.fillStyle="#C42A4E";g.fillRect(px+112,py+156,13,38);g.beginPath();g.arc(px+118,py+148,10,0,7);g.fill();
+  g.fillStyle="#7E1B42";g.beginPath();g.moveTo(px+110,py+140);g.lineTo(px+101,py+124);g.lineTo(px+114,py+136);g.closePath();g.fill();
+  g.beginPath();g.moveTo(px+126,py+140);g.lineTo(px+135,py+124);g.lineTo(px+122,py+136);g.closePath();g.fill();
+  // hearts
+  for(let i=0;i<3;i++){const hx=px+22+i*19,hy=py+30;
+    g.fillStyle=i===2?"#5A2A2A":"#E0453A";
+    g.beginPath();g.moveTo(hx,hy+5);g.bezierCurveTo(hx-10,hy-5,hx-3,hy-13,hx,hy-5);
+    g.bezierCurveTo(hx+3,hy-13,hx+10,hy-5,hx,hy+5);g.fill();}
+  g.fillStyle="rgba(0,0,0,0.5)";g.fillRect(px+84,py+20,96,18);
+  g.fillStyle="#E8B23C";g.beginPath();g.arc(px+94,py+29,7,0,7);g.fill();
+  g.fillStyle="#F5EFE2";g.font="700 10px Tahoma,sans-serif";g.textAlign="left";g.direction="ltr";
+  g.fillText("٢٤٨",px+104,py+33);
+  // boss bar
+  g.fillStyle="rgba(0,0,0,0.55)";g.fillRect(px+20,py+48,pw-40,15);
+  g.fillStyle="#A83A2E";g.fillRect(px+22,py+50,(pw-44)*0.62,11);
+  g.fillStyle="rgba(245,239,226,0.9)";g.font="700 7px Tahoma,sans-serif";g.textAlign="center";g.direction="rtl";
+  g.fillText("الزعيم",px+pw/2,py+72);
+  g.direction="ltr";
+  // joystick
+  g.fillStyle="rgba(245,239,226,0.14)";g.beginPath();g.arc(px+50,py+ph-54,30,0,7);g.fill();
+  g.strokeStyle="rgba(245,239,226,0.5)";g.lineWidth=2.5;g.beginPath();g.arc(px+50,py+ph-54,30,0,7);g.stroke();
+  g.fillStyle="rgba(245,239,226,0.75)";g.beginPath();g.arc(px+55,py+ph-59,14,0,7);g.fill();
+  // ability buttons
+  const btns=[[px+pw-42,py+ph-46,20,"#C42A4E","٣"],[px+pw-22,py+ph-80,15,"#2E6B8A",""],[px+pw-64,py+ph-80,13,"#7BE0C8",""]];
+  btns.forEach(b=>{g.fillStyle=b[3];g.beginPath();g.arc(b[0],b[1],b[2],0,7);g.fill();
+    g.strokeStyle="rgba(255,255,255,0.55)";g.lineWidth=2;g.beginPath();g.arc(b[0],b[1],b[2],0,7);g.stroke();
+    if(b[4]){g.fillStyle="#FFFFFF";g.font="700 12px Tahoma,sans-serif";g.textAlign="center";g.fillText(b[4],b[0],b[1]+4)}});
+  g.restore();
+  g.fillStyle="#05080B";g.beginPath();g.ellipse(px+pw/2,py+11,22,4,0,0,7);g.fill();
+  g.fillStyle="rgba(245,239,226,0.35)";g.font="600 7px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
+  g.fillText("PORTRAIT",24,58);g.fillText("HUD / 9:16",24,72);
+  g.fillStyle="rgba(245,239,226,0.6)";g.font="600 9px Tahoma,sans-serif";g.textAlign="right";g.direction="rtl";
+  g.fillText("واجهة لعبة على الموبايل",W-24,62);
+  g.fillStyle="rgba(245,239,226,0.32)";g.font="600 7px Tahoma,sans-serif";
+  g.fillText("عصا • مهارات • شريط زعيم",W-24,78);
+  g.direction="ltr";
+}
+
+function drawSticker3d(cv){
+  const g=cv.getContext("2d");
+  const bg="#FFE9D6";
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(226,120,80,0.10)";
+  for(let i=0;i<180;i++){g.beginPath();g.arc((i*67)%W,(i*41)%H,1.6,0,7);g.fill()}
+  // soft shadow
+  const sh=g.createRadialGradient(W*0.46,H*0.72,10,W*0.46,H*0.72,120);
+  sh.addColorStop(0,"rgba(190,90,50,0.28)");sh.addColorStop(1,"rgba(190,90,50,0)");
+  g.fillStyle=sh;g.fillRect(0,0,W,H);
+  // inflated star
+  const cx=W*0.44,cy=H*0.46,R=88;
+  const star=(r)=>{
+    g.beginPath();
+    for(let i=0;i<10;i++){
+      const a=-Math.PI/2+i*Math.PI/5, rr=(i%2===0)?r:r*0.46;
+      const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
+      i?g.lineTo(x,y):g.moveTo(x,y);
+    }
+    g.closePath();
+  };
+  star(R);
+  const grad=g.createRadialGradient(cx-R*0.35,cy-R*0.4,10,cx,cy,R*1.15);
+  grad.addColorStop(0,"#FFC4A8");grad.addColorStop(0.45,"#FF7A50");grad.addColorStop(1,"#C9331C");
+  g.fillStyle=grad;g.fill();
+  g.strokeStyle="#A82A16";g.lineWidth=3;g.stroke();
+  // specular highlight
+  g.save();star(R);g.clip();
+  g.fillStyle="rgba(255,255,255,0.55)";
+  g.beginPath();g.ellipse(cx-R*0.28,cy-R*0.36,R*0.30,R*0.16,-0.6,0,7);g.fill();
+  g.fillStyle="rgba(255,255,255,0.28)";
+  g.beginPath();g.ellipse(cx-R*0.10,cy-R*0.52,R*0.14,R*0.07,-0.6,0,7);g.fill();
+  g.restore();
+  // small bubble sticker
+  const bx=W*0.80,by=H*0.30;
+  g.fillStyle="#7BE0C8";g.beginPath();g.arc(bx,by,38,0,7);g.fill();
+  g.strokeStyle="#2E9E86";g.lineWidth=3;g.stroke();
+  g.fillStyle="#7BE0C8";g.beginPath();g.moveTo(bx-26,by+26);g.lineTo(bx-40,by+44);g.lineTo(bx-8,by+32);g.closePath();g.fill();
+  g.fillStyle="#0F3B33";g.textAlign="center";g.direction="rtl";g.font="700 13px Tahoma,sans-serif";
+  g.fillText("أهلاً",bx,by+5);
+  g.direction="ltr";
+  // lightning sticker
+  const lx=W*0.20,ly=H*0.76;
+  g.fillStyle="#FFC93C";
+  g.beginPath();g.moveTo(lx+6,ly-34);g.lineTo(lx-16,ly+4);g.lineTo(lx-2,ly+4);g.lineTo(lx-8,ly+34);
+  g.lineTo(lx+18,ly-6);g.lineTo(lx+2,ly-6);g.closePath();g.fill();
+  g.strokeStyle="#D89A18";g.lineWidth=2.5;g.stroke();
+  g.fillStyle="rgba(255,255,255,0.5)";g.beginPath();g.ellipse(lx-2,ly-18,5,9,-0.3,0,7);g.fill();
+  // label
+  g.fillStyle="rgba(120,60,30,0.75)";g.font="600 8px 'Courier New',monospace";g.textAlign="left";
+  g.fillText("STICKER / INFLATED 3D",22,H-20);
+  g.textAlign="right";g.direction="rtl";g.font="600 9px Tahoma,sans-serif";
+  g.fillText("ستيكرات ٣D منفوخة",W-22,H-20);
+  g.direction="ltr";
 }
 
 const grid=document.getElementById("grid");
