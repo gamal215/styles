@@ -218,6 +218,10 @@
 .s73{padding:0;background:#0F2A22;border:0;border-radius:0}
 .s74{padding:0;background:#DDD6C9;border:0;border-radius:0}
 .s75{padding:0;background:#B0D1E4;border:0;border-radius:0}
+.s76{padding:0;background:#140E12;border:1px solid #3A2A2E;border-radius:2px}
+.s76 h2{color:#F3ECDC;letter-spacing:.5px}
+.s76 .src,.s76 .meta{color:#9A8A86}
+.s76 .sw{padding-top:0}
 </style>
 </head>
 <body>
@@ -657,7 +661,8 @@ const EXTRA=[
  {id:"brandguide",name:"دليل هوية (سبريد)",src:"صفحتين متقابلين: لوجو مارك + وردمارك سيريف على الشمال، بليت ٤ ألوان بأكوادها وخط بثلاث أحجام ومخطط مسافات على اليمين — مش من فيديو",meta:"دليل هوية: مكتب #E6E0D4، ورق #F4F2EC، حبر #101010، براند تيل #1E4B57، دهب #C9A227، رمادي #8A8578 — سبريد ٢٣٤×٢٧٠ لكل صفحة مع ظل كعب في النص، مارك دايرة ٣٢px + مربعين، وردمارك سيريف ٢٤px، ٤ سواتش ٣٤px بأكواد مونو ٥px، وسكيل خط ٢٠/١٠/٧.",sw:["#E6E0D4","#F4F2EC","#101010","#1E4B57","#C9A227","#8A8578"],draw:drawBrandGuide,shell:"s72"},
  {id:"restprofile",name:"بروفايل مطعم (منيو)",src:"صفحة مطعم: طبق مشاوي مرسوم من فوق (رز، سيخين، سلطة، ليمون)، اسم المطعم سيريف، ٤ سطور منيو بنقاط سعر، وفوتر مواعيد — مش من فيديو",meta:"مطعم: أخضر غامق #0F2A22→#0A1D18، كريمي #F3ECDC، دهب #C9A227، رمادي مخضر #8FA79B، أخضر ورق #3E7A5E — طبق دايرة ٧٤px من فوق بظل، سطور منيو ١٠px بأسعار دهبية على الشمال ونقاط ٣/١px، خطوط دهبية ١px تفصل الأقسام.",sw:["#0F2A22","#F3ECDC","#C9A227","#8FA79B","#3E7A5E"],draw:drawRestProfile,shell:"s73"},
  {id:"bizcard",name:"كارت عمل (وجه وضهر)",src:"كارتين على ترابيزة دافية: ضهر تيل بمارك، ووجه كريمي بالاسم والدور والتواصل، مايلين ومتداخلين بظل ناعم — مش من فيديو",meta:"كارت: ترابيزة #DDD6C9، كريمي #FAF6EC، حبر #1A1714، رمادي #8C8478، تيل #1E4B57، دهب #C9A227 — ٢٨٦×١٦٤ (٩٠×٥٤mm)، ميل ‎-٥° و+٣°، شريط تيل ٥px على الحرف، اسم سيريف ١٩px، وظل واحد ١٤–١٦px.",sw:["#DDD6C9","#FAF6EC","#1A1714","#1E4B57","#C9A227"],draw:drawBizCard,shell:"s74"},
- {id:"egyptian-anime",name:"أنمي مصري ٢دي (خطوط رفيعة)",src:"من ريل قصير لـ Mohamed Tarek Elattar: أنمي ٢دي بخطوط سودا رفيعة وتلوين مسطح، باليت صحراوي دافي مع تضاد كحلي — دراسة ستايل، مش فن الفيلم الأصلي",meta:"أنمي مصري (مقيس من ٤ كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ غامق #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود ١.٣px على كل حد، تلوين خلاية مسطح (لون + ظل واحد بحافة حادة)، تكوين أفقي عريض زي لوحة، وتفاصيل فرعونية: نمس، ميزان دهب، قلب وريشة.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawEgyptianAnime,shell:"s75"}
+ {id:"egyptian-anime",name:"أنمي مصري ٢دي (خطوط رفيعة)",src:"من ريل قصير لـ Mohamed Tarek Elattar: أنمي ٢دي بخطوط سودا رفيعة وتلوين مسطح، باليت صحراوي دافي مع تضاد كحلي — دراسة ستايل، مش فن الفيلم الأصلي",meta:"أنمي مصري (مقيس من ٤ كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ غامق #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود ١.٣px على كل حد، تلوين خلاية مسطح (لون + ظل واحد بحافة حادة)، تكوين أفقي عريض زي لوحة، وتفاصيل فرعونية: نمس، ميزان دهب، قلب وريشة.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawEgyptianAnime,shell:"s75"},
+ {id:"elattar",name:"العطار — أنمي مصري بلا كلام",src:"ستايل الفيلم القصير لـ Mohamed Tarek Elattar (2:13، أنمي 2D، بلا كلام): مستوحى من شغله — مش بتاعنا ومفيش أي أصل منقول منه",meta:"العطار (مقيس من 4 كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود 1.3px، تلوين خلاية مسطح، إيقاع حركة بطيء (كل 6 ثواني بيت واحد)، إضاءة جانبية واحدة دافية من فوق يمين، وممنوع: أي كلام أو تعليق صوتي، تدرّجات ناعمة، 3D، أو تفاصيل تحت 2px.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawElattar,shell:"s76"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4704,6 +4709,99 @@ function drawBizCard(cv){
   g.direction="rtl";g.textAlign="right";
   g.fillStyle="rgba(26,23,20,0.55)";g.font="400 7px Tahoma,sans-serif";
   g.fillText("٩٠×٥٤mm · وجه وضهر · ورق ٣٥٠ جرام",W-24,H-16);
+}
+
+/* ---------- العطار: Egyptian 2D anime, silent film language (measured from his 4 frames) ---------- */
+function drawElattar(cv){
+  const g=cv.getContext("2d");
+  const ink="#251114",sand="#CEAD88",dune="#BB7854",rust="#844731",sky="#B0D1E4",
+        navy="#262C3E",red="#561B17",cream="#C7C9CA",gold="#C08A3E",bone="#F3ECDC";
+  g.lineJoin="round";g.lineCap="round";
+  // shell: dark cinema
+  g.fillStyle="#140E12";g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(192,138,62,0.55)";g.lineWidth=1;g.strokeRect(8.5,8.5,W-17,H-17);
+  // film perforations down both edges
+  g.fillStyle="rgba(243,236,220,0.16)";
+  for(let y=26;y<H-20;y+=18){g.fillRect(14,y,5,8);g.fillRect(W-19,y,5,8);}
+  // title block
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=bone;g.font="700 21px Georgia,serif";
+  g.fillText("العطار",W-30,44);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=gold;g.font="400 7.5px 'Courier New',monospace";
+  g.fillText("ELATTAR / 2D ANIME / EGYPTIAN MYTH",30,32);
+  g.fillStyle="rgba(243,236,220,0.55)";g.fillText("2:13  ·  SILENT  ·  NO VOICEOVER",30,44);
+  // three beats
+  const fw=150,fh=104,fy=64,gap=14,x0=(W-(fw*3+gap*2))/2;
+  const beats=[
+    {bg:sand,acc:rust,tc:"00:03"},
+    {bg:sky,acc:navy,tc:"00:09"},
+    {bg:"#3A2A2E",acc:red,tc:"00:15"}
+  ];
+  beats.forEach((b,i)=>{
+    const x=x0+i*(fw+gap);
+    g.fillStyle=b.bg;g.fillRect(x,fy,fw,fh);
+    // horizon band
+    g.fillStyle=i===1?navy:"rgba(37,17,20,0.18)";g.fillRect(x,fy+fh*0.66,fw,fh*0.34);
+    // figure (same silhouette in every beat = the consistency rule)
+    const cx=x+fw*0.42,base=fy+fh*0.86;
+    g.fillStyle=i===1?ink:navy;
+    g.beginPath();g.moveTo(cx-13,base);g.lineTo(cx-9,base-34);g.lineTo(cx+9,base-34);g.lineTo(cx+13,base);g.closePath();g.fill();
+    g.fillStyle=red;g.beginPath();g.moveTo(cx-11,base);g.lineTo(cx-8,base-16);g.lineTo(cx+8,base-16);g.lineTo(cx+11,base);g.closePath();g.fill();
+    g.fillStyle=cream;g.beginPath();g.arc(cx,base-44,9,0,7);g.fill();
+    g.fillStyle=ink;g.beginPath();g.arc(cx,base-45,5,0,7);g.fill();
+    // the prop that changes per beat: heart low / heart raised / scales
+    if(i<2){
+      const hy=base-30-(i*26);
+      g.fillStyle=red;g.beginPath();g.arc(cx+16,hy,4,0,7);g.arc(cx+22,hy,4,0,7);g.fill();
+      g.beginPath();g.moveTo(cx+13,hy+2);g.lineTo(cx+19,hy+10);g.lineTo(cx+25,hy+2);g.closePath();g.fill();
+      g.strokeStyle=gold;g.lineWidth=1.1;g.beginPath();g.moveTo(cx+13,hy);g.lineTo(cx+19,hy+10);g.stroke();
+    }else{
+      g.strokeStyle=gold;g.lineWidth=1.3;
+      g.beginPath();g.moveTo(cx+18,fy+22);g.lineTo(cx+18,fy+50);g.stroke();
+      g.beginPath();g.moveTo(cx+6,fy+50);g.lineTo(cx+30,fy+50);g.stroke();
+      g.beginPath();g.moveTo(cx+6,fy+50);g.lineTo(cx+3,fy+60);g.stroke();
+      g.beginPath();g.moveTo(cx+30,fy+50);g.lineTo(cx+33,fy+60);g.stroke();
+      g.fillStyle=red;g.beginPath();g.arc(cx+3,fy+63,3.4,0,7);g.fill();
+      g.fillStyle=bone;g.beginPath();g.arc(cx+33,fy+63,3.4,0,7);g.fill();
+    }
+    // frame hairline + timecode
+    g.strokeStyle="rgba(243,236,220,0.9)";g.lineWidth=1.2;g.strokeRect(x+.5,fy+.5,fw-1,fh-1);
+    g.fillStyle="rgba(20,14,18,0.72)";g.fillRect(x+3,fy+fh-13,34,10);
+    g.fillStyle=bone;g.font="400 7px 'Courier New',monospace";g.textAlign="left";
+    g.fillText(b.tc,x+6,fy+fh-5);
+  });
+  // timeline
+  const ty=fy+fh+14;
+  g.strokeStyle="rgba(243,236,220,0.35)";g.lineWidth=1;
+  g.beginPath();g.moveTo(x0,ty);g.lineTo(x0+fw*3+gap*2,ty);g.stroke();
+  [0,0.5,1].forEach(t=>{
+    const tx=x0+t*(fw*3+gap*2);
+    g.fillStyle=gold;g.beginPath();g.arc(tx,ty,2.6,0,7);g.fill();
+  });
+  // rule strip: line / motion / lighting / forbidden
+  const rules=[["الخط","أسود 1.3px على كل حد، أطراف مدوّرة، مفيش خط رمادي"],
+               ["الحركة","بيت واحد كل 6 ثواني، كاميرا ثابتة، قطع مباشر"],
+               ["الإضاءة","مصدر واحد دافي من فوق يمين، ظل واحد بحافة حادة"],
+               ["ممنوع","كلام، تعليق صوتي، تدرّج ناعم، 3D، تفاصيل تحت 2px"]];
+  g.direction="rtl";g.textAlign="right";
+  rules.forEach((r,i)=>{
+    const ry=ty+42+i*17;
+    g.fillStyle=gold;g.font="700 8px Tahoma,sans-serif";
+    g.fillText(r[0]+": "+r[1],W-30,ry);
+    g.strokeStyle="rgba(243,236,220,0.10)";g.lineWidth=.8;
+    g.beginPath();g.moveTo(W-30,ry+6);g.lineTo(30,ry+6);g.stroke();
+  });
+  // palette chips + credit
+  const cols=[sand,dune,rust,sky,navy,red,ink,cream];
+  cols.forEach((c,i)=>{g.fillStyle=c;g.fillRect(30+i*15,H-42,11,11);
+    g.strokeStyle="rgba(243,236,220,0.3)";g.lineWidth=.7;g.strokeRect(30.5+i*15,H-41.5,11,11);});
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle="rgba(192,138,62,0.85)";g.font="400 7.5px 'Courier New',monospace";
+  g.fillText("MOHAMED TAREK ELATTAR  /  STYLE STUDY  /  NOT HIS ART",30,H-16);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle="rgba(243,236,220,0.6)";g.font="400 8px Tahoma,sans-serif";
+  g.fillText("بلا كلام وبلا تعليق صوتي — الصورة والحركة بس هما اللي بيحكوا",W-30,H-16);
 }
 
 function drawEgyptianAnime(cv){
