@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شيت شخصيات — ميثولوجيا مصرية</title>
+<style>
+  :root{--navy:#1B2130;--gold:#C08A3E;--sand:#CEAD88}
+  *{box-sizing:border-box}
+  body{margin:0;background:#141926;color:#E8E2D6;font:15px/1.7 Tahoma,system-ui,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;border-bottom:1px solid rgba(199,201,202,.16);flex-wrap:wrap}
+  .mark{display:flex;align-items:center;gap:9px;font-weight:700}
+  .mark i{width:24px;height:24px;border-radius:50%;background:var(--gold);display:block;position:relative}
+  .mark i:after{content:"";position:absolute;inset:6px;border-radius:2px;background:#561B17}
+  main{max-width:1200px;margin:0 auto;padding:18px 16px 30px}
+  .plate{background:#EFE7D6;border:1px solid #2A2C31;border-radius:6px;overflow:hidden;line-height:0}
+  .plate canvas{width:100%;height:auto;display:block}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;flex-wrap:wrap}
+  .bar p{margin:0;font-size:13px;color:#A9B2AB;max-width:640px}
+  a.btn{background:var(--gold);color:#1B1710;font-weight:700;font-size:14px;padding:10px 22px;border-radius:3px;text-decoration:none}
+  footer{max-width:1200px;margin:0 auto;padding:20px;color:#6E7783;font-size:12px;text-align:center;border-top:1px solid rgba(199,201,202,.12)}
+  @media(max-width:700px){.bar p{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><i></i> شيت الشخصيات</div>
+  <div style="font-size:12px;color:#A9B2AB">ميثولوجيا مصرية · مرجع ستايل واحد</div>
+</header>
+<main>
+  <div class="plate"><canvas id="plate" width="1920" height="1080"></canvas></div>
+  <div class="bar">
+    <p>صفحة واحدة: ٥ شخصيات + ٣ لوكيشنز، كل واحدة ببليت مقيس وسطر وصف. نزّل الـPNG وحطّه start frame في المولّد، واكتب في البرومبت المشهد والحركة والكاميرا بس.</p>
+    <a class="btn" id="dl" href="#" download="cast-sheet.png">نزّل الشيت PNG</a>
+  </div>
+</main>
+<footer>© جمال أيمن ٢٠٢٦ — شيت مرجعي مرسوم من الصفر</footer>
+<script>
+const W=960,H=540;
+const P={line:"#251114",sand:"#CEAD88",sandSh:"#B27D5A",dune:"#BB7854",duneSh:"#844731",
+  sky:"#B0D1E4",skyL:"#CBE0EE",navy:"#262C3E",navySh:"#1B2130",cream:"#C7C9CA",gold:"#C08A3E",
+  red:"#561B17",bronze:"#6C4D46",bronzeD:"#4A3230",paper:"#EFE7D6",ink2:"#3A2A2E"};
+function ink(g,w,c){g.strokeStyle=c||P.line;g.lineWidth=w||1.2;g.lineJoin="round";g.lineCap="round"}
+function fillInk(g,fill,w){g.fillStyle=fill;g.fill();ink(g,w||1.2);g.stroke()}
+function chips(g,x,y,cols,size){
+  cols.forEach((c,i)=>{g.fillStyle=c;g.fillRect(x+i*(size+3),y,size,size);ink(g,0.7);g.strokeRect(x+i*(size+3),y,size,size)});
+}
+function torso(g,cx,topY,botY,halfTop,halfBot,fill,shade){
+  g.beginPath();g.moveTo(cx-halfTop,topY);g.lineTo(cx+halfTop,topY);g.lineTo(cx+halfBot,botY);
+  g.lineTo(cx-halfBot,botY);g.closePath();fillInk(g,fill,1.4);
+  g.beginPath();g.moveTo(cx+halfTop*0.18,topY);g.lineTo(cx+halfTop,topY);g.lineTo(cx+halfBot,botY);
+  g.lineTo(cx+halfBot*0.42,botY);g.closePath();g.fillStyle=shade;g.fill();
+  g.strokeStyle="rgba(199,201,202,0.85)";g.lineWidth=1.2;
+  g.beginPath();g.moveTo(cx-halfTop+1,topY+3);g.lineTo(cx-halfBot+1,botY);g.stroke();
+}
+function headOval(g,cx,cy,rx,ry,fill,shade){
+  g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);fillInk(g,fill,1.3);
+  g.save();g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.clip();
+  g.fillStyle=shade;g.fillRect(cx+rx*0.25,cy-ry,rx,ry*2);g.restore();
+  g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);ink(g,1.3);g.stroke();
+}
+function eye(g,x,y,r){g.fillStyle=P.cream;g.beginPath();g.ellipse(x,y,r+1.4,r,0,0,7);g.fill();
+  g.fillStyle=P.line;g.beginPath();g.arc(x,y,r*0.55,0,7);g.fill()}
+/* ---------- characters (all drawn in a 178x210 cell, feet at baseY) ---------- */
+function cHero(g,cx,baseY){
+  const top=baseY-118;
+  torso(g,cx,top,baseY-38,20,30,P.navy,P.navySh);
+  // red skirt
+  g.beginPath();g.moveTo(cx-26,baseY-52);g.lineTo(cx+26,baseY-52);g.lineTo(cx+32,baseY);g.lineTo(cx-32,baseY);g.closePath();
+  fillInk(g,P.red,1.3);
+  g.beginPath();g.moveTo(cx+4,baseY-52);g.lineTo(cx+26,baseY-52);g.lineTo(cx+32,baseY);g.lineTo(cx+10,baseY);g.closePath();
+  g.fillStyle="#3E1310";g.fill();
+  // sash
+  g.beginPath();g.moveTo(cx-24,baseY-56);g.lineTo(cx+24,baseY-56);g.lineTo(cx+24,baseY-46);g.lineTo(cx-24,baseY-46);g.closePath();
+  fillInk(g,P.gold,1.1);
+  // arms
+  g.beginPath();g.moveTo(cx-18,top+6);g.lineTo(cx-30,top+34);g.lineTo(cx-24,top+38);g.lineTo(cx-12,top+14);g.closePath();fillInk(g,P.navy,1.2);
+  g.beginPath();g.moveTo(cx+18,top+6);g.lineTo(cx+30,top+34);g.lineTo(cx+24,top+38);g.lineTo(cx+12,top+14);g.closePath();fillInk(g,P.navy,1.2);
+  // heart in hand
+  g.fillStyle=P.red;g.beginPath();g.moveTo(cx-30,top+44);g.bezierCurveTo(cx-40,top+34,cx-34,top+24,cx-30,top+32);
+  g.bezierCurveTo(cx-26,top+24,cx-20,top+34,cx-30,top+44);g.fill();ink(g,1);g.stroke();
+  // neck + head + headscarf
+  g.beginPath();g.moveTo(cx-6,top+2);g.lineTo(cx+6,top+2);g.lineTo(cx+5,top-10);g.lineTo(cx-5,top-10);g.closePath();fillInk(g,P.bronze,1.1);
+  g.beginPath();g.moveTo(cx-19,top-16);g.quadraticCurveTo(cx,top-46,cx+21,top-18);g.lineTo(cx+22,top+2);
+  g.lineTo(cx+8,top+4);g.lineTo(cx-10,top+2);g.lineTo(cx-21,top-2);g.closePath();fillInk(g,P.cream,1.3);
+  headOval(g,cx,top-19,15,17,P.bronze,P.bronzeD);
+  // scarf drape over the shoulder (tapered)
+  g.beginPath();g.moveTo(cx+19,top-14);g.lineTo(cx+31,top+26);g.lineTo(cx+22,top+29);g.lineTo(cx+12,top-4);g.closePath();
+  fillInk(g,P.sand,1.2);
+  eye(g,cx-6,top-20,2.5);eye(g,cx+6,top-20,2.5);
+  // hoop earring
+  g.strokeStyle=P.gold;g.lineWidth=2;g.beginPath();g.arc(cx+13,top-8,5,0,7);g.stroke();
+}
+function cRival(g,cx,baseY){
+  const top=baseY-124;
+  torso(g,cx,top,baseY,20,34,P.navySh,"#0F131C");
+  // gold collar
+  g.save();g.beginPath();g.arc(cx,top+8,34,Math.PI*0.14,Math.PI*0.86);g.arc(cx,top+8,16,Math.PI*0.86,Math.PI*0.14,true);g.closePath();
+  fillInk(g,P.gold,1.2);g.restore();
+  // spear
+  g.strokeStyle=P.sandSh;g.lineWidth=3;g.beginPath();g.moveTo(cx+40,baseY);g.lineTo(cx+40,top-34);g.stroke();
+  ink(g,1);g.beginPath();g.moveTo(cx+40,baseY);g.lineTo(cx+40,top-34);g.stroke();
+  g.beginPath();g.moveTo(cx+40,top-52);g.lineTo(cx+46,top-32);g.lineTo(cx+34,top-32);g.closePath();fillInk(g,P.gold,1.1);
+  // neck + falcon head
+  g.beginPath();g.moveTo(cx-7,top+2);g.lineTo(cx+7,top+2);g.lineTo(cx+6,top-12);g.lineTo(cx-6,top-12);g.closePath();fillInk(g,P.bronze,1.1);
+  headOval(g,cx,top-20,14,16,P.bronze,P.bronzeD);
+  // beak
+  g.beginPath();g.moveTo(cx-11,top-24);g.quadraticCurveTo(cx-34,top-18,cx-30,top-4);
+  g.quadraticCurveTo(cx-22,top-14,cx-8,top-14);g.closePath();fillInk(g,P.ink2,1.1);
+  // nemes stripe
+  g.save();g.beginPath();g.moveTo(cx-16,top-30);g.quadraticCurveTo(cx,top-48,cx+18,top-30);g.lineTo(cx+22,top-6);
+  g.lineTo(cx+8,top-8);g.lineTo(cx-14,top-10);g.closePath();g.clip();
+  g.fillStyle=P.cream;g.fillRect(cx-24,top-52,50,50);
+  g.strokeStyle=P.navy;g.lineWidth=2.4;
+  for(let i=0;i<4;i++){g.beginPath();g.moveTo(cx+6+i*5,top-52);g.lineTo(cx+6+i*5,top-2);g.stroke()}
+  g.restore();
+  g.beginPath();g.moveTo(cx-16,top-30);g.quadraticCurveTo(cx,top-48,cx+18,top-30);g.lineTo(cx+22,top-6);
+  g.lineTo(cx+8,top-8);g.lineTo(cx-14,top-10);g.closePath();ink(g,1.2);g.stroke();
+  g.strokeStyle=P.gold;g.lineWidth=3;g.beginPath();g.moveTo(cx-16,top-30);g.quadraticCurveTo(cx,top-46,cx+18,top-30);g.stroke();
+  eye(g,cx-4,top-22,2.8);
+}
+function cElder(g,cx,baseY){
+  const top=baseY-108;
+  torso(g,cx,top,baseY,18,30,"#B9A88F","#9C8B72");
+  // blue sash
+  g.beginPath();g.moveTo(cx-20,top+16);g.lineTo(cx+20,top+24);g.lineTo(cx+18,top+36);g.lineTo(cx-22,top+28);g.closePath();
+  fillInk(g,P.navy,1.1);
+  // staff
+  g.strokeStyle=P.duneSh;g.lineWidth=3.4;g.beginPath();g.moveTo(cx-34,baseY);g.lineTo(cx-34,top-30);g.stroke();
+  ink(g,1);g.beginPath();g.moveTo(cx-34,baseY);g.lineTo(cx-34,top-30);g.stroke();
+  g.beginPath();g.arc(cx-34,top-36,6,0,7);fillInk(g,P.gold,1.1);
+  // hunched shoulders
+  g.beginPath();g.moveTo(cx-24,top+4);g.quadraticCurveTo(cx,top-8,cx+24,top+4);g.lineTo(cx+20,top+14);
+  g.quadraticCurveTo(cx,top+4,cx-20,top+14);g.closePath();fillInk(g,"#B9A88F",1.2);
+  // neck + head
+  g.beginPath();g.moveTo(cx-6,top+2);g.lineTo(cx+6,top+2);g.lineTo(cx+5,top-8);g.lineTo(cx-5,top-8);g.closePath();fillInk(g,P.bronze,1.1);
+  headOval(g,cx,top-14,12,14,P.bronze,P.bronzeD);
+  // long thin beard
+  g.beginPath();g.moveTo(cx-6,top-4);g.quadraticCurveTo(cx-4,top+26,cx+2,top+40);
+  g.quadraticCurveTo(cx+6,top+24,cx+5,top-4);g.closePath();fillInk(g,P.cream,1);
+  // headband
+  g.strokeStyle=P.gold;g.lineWidth=3;g.beginPath();g.moveTo(cx-13,top-22);g.quadraticCurveTo(cx,top-32,cx+13,top-22);g.stroke();
+  eye(g,cx-4,top-15,2.4);eye(g,cx+4,top-15,2.4);
+}
+function cCreature(g,cx,baseY){
+  // crouching jackal
+  g.beginPath();g.moveTo(cx-42,baseY);g.lineTo(cx-40,baseY-30);g.quadraticCurveTo(cx-20,baseY-52,cx+14,baseY-46);
+  g.lineTo(cx+30,baseY-30);g.lineTo(cx+34,baseY);g.closePath();fillInk(g,P.navySh,"#0F131C");
+  // haunch
+  g.beginPath();g.ellipse(cx+22,baseY-24,18,20,0,0,7);fillInk(g,P.navySh,"#0F131C");
+  // chest + front legs
+  g.beginPath();g.moveTo(cx-40,baseY-28);g.lineTo(cx-44,baseY);g.lineTo(cx-30,baseY);g.lineTo(cx-26,baseY-30);g.closePath();fillInk(g,P.navySh,"#0F131C");
+  g.beginPath();g.moveTo(cx-6,baseY-34);g.lineTo(cx-10,baseY);g.lineTo(cx+2,baseY);g.lineTo(cx+4,baseY-32);g.closePath();fillInk(g,P.navySh,"#0F131C");
+  // tail
+  g.strokeStyle=P.line;g.lineWidth=3;g.beginPath();g.moveTo(cx+36,baseY-30);g.quadraticCurveTo(cx+52,baseY-44,cx+46,baseY-58);g.stroke();
+  g.strokeStyle=P.navySh;g.lineWidth=2;g.beginPath();g.moveTo(cx+36,baseY-30);g.quadraticCurveTo(cx+52,baseY-44,cx+46,baseY-58);g.stroke();
+  // gold collar
+  g.save();g.beginPath();g.arc(cx-24,baseY-34,16,Math.PI*0.1,Math.PI*0.95);g.arc(cx-24,baseY-34,8,Math.PI*0.95,Math.PI*0.1,true);g.closePath();
+  fillInk(g,P.gold,1.1);g.restore();
+  // head: long snout, tall ears
+  g.beginPath();g.moveTo(cx-30,baseY-46);g.quadraticCurveTo(cx-52,baseY-44,cx-58,baseY-36);
+  g.lineTo(cx-40,baseY-34);g.quadraticCurveTo(cx-32,baseY-30,cx-26,baseY-34);g.closePath();fillInk(g,P.navySh,1.2);
+  headOval(g,cx-24,baseY-48,12,11,P.navySh,"#0F131C");
+  // ears
+  g.beginPath();g.moveTo(cx-30,baseY-56);g.lineTo(cx-28,baseY-78);g.lineTo(cx-18,baseY-58);g.closePath();fillInk(g,P.navySh,1.2);
+  g.beginPath();g.moveTo(cx-18,baseY-58);g.lineTo(cx-12,baseY-80);g.lineTo(cx-8,baseY-56);g.closePath();fillInk(g,P.navySh,1.2);
+  g.fillStyle=P.gold;g.beginPath();g.arc(cx-30,baseY-50,1.6,0,7);g.fill();
+  // red cord at the neck
+  g.strokeStyle=P.red;g.lineWidth=2;g.beginPath();g.moveTo(cx-34,baseY-40);g.lineTo(cx-14,baseY-38);g.stroke();
+}
+function cVillain(g,cx,baseY){
+  const top=baseY-140;
+  // hooded robe
+  g.beginPath();g.moveTo(cx,top-16);g.quadraticCurveTo(cx-30,top+2,cx-44,top+30);
+  g.quadraticCurveTo(cx-52,baseY-40,cx-46,baseY);g.lineTo(cx+46,baseY);
+  g.quadraticCurveTo(cx+52,baseY-40,cx+44,top+30);g.quadraticCurveTo(cx+30,top+2,cx,top-16);g.closePath();fillInk(g,P.red,1.5);
+  g.beginPath();g.moveTo(cx+2,top-14);g.quadraticCurveTo(cx+30,top+4,cx+44,top+30);
+  g.quadraticCurveTo(cx+52,baseY-40,cx+46,baseY);g.lineTo(cx+8,baseY);g.closePath();
+  g.fillStyle="#3E1310";g.fill();
+  // hood opening
+  g.beginPath();g.moveTo(cx,top-12);g.quadraticCurveTo(cx-22,top+10,cx-16,top+30);
+  g.lineTo(cx+16,top+30);g.quadraticCurveTo(cx+22,top+10,cx,top-12);g.closePath();
+  fillInk(g,P.line,1.3);
+  // gold eyes in the dark
+  g.fillStyle=P.gold;g.beginPath();g.ellipse(cx-6,top+8,3.4,2.2,0,0,7);g.fill();
+  g.beginPath();g.ellipse(cx+6,top+8,3.4,2.2,0,0,7);g.fill();
+  // gold trim on the hood edge
+  g.strokeStyle=P.gold;g.lineWidth=2;g.beginPath();g.moveTo(cx,top-14);g.quadraticCurveTo(cx-44,top+26,cx-38,baseY-6);g.stroke();
+  // staff with a serpent
+  g.strokeStyle=P.sandSh;g.lineWidth=3.2;g.beginPath();g.moveTo(cx+46,baseY);g.lineTo(cx+46,top-30);g.stroke();
+  ink(g,1);g.beginPath();g.moveTo(cx+46,baseY);g.lineTo(cx+46,top-30);g.stroke();
+  g.strokeStyle=P.gold;g.lineWidth=2.4;g.beginPath();g.moveTo(cx+46,top-26);g.quadraticCurveTo(cx+58,top-40,cx+46,top-52);g.stroke();
+  g.fillStyle=P.gold;g.beginPath();g.arc(cx+46,top-54,4,0,7);g.fill();ink(g,0.9);g.stroke();
+}
+/* ---------- locations (296x110 cells) ---------- */
+function locTemple(g,x,y,w,h){
+  const sky=g.createLinearGradient(0,y,0,y+h*0.7);sky.addColorStop(0,P.skyL);sky.addColorStop(1,P.sky);
+  g.fillStyle=sky;g.fillRect(x,y,w,h);
+  g.fillStyle=P.duneSh;g.fillRect(x,y+h*0.66,w,h*0.34);
+  // columns half in water
+  g.fillStyle=P.sandSh;
+  for(let i=0;i<5;i++){const cxx=x+18+i*52;g.fillRect(cxx,y+18,16,h*0.52);ink(g,1);g.strokeRect(cxx,y+18,16,h*0.52);
+    g.fillStyle=P.sand;g.fillRect(cxx+3,y+18,5,h*0.52);g.fillStyle=P.sandSh}
+  // lintel
+  g.fillStyle=P.sand;g.fillRect(x+8,y+8,w-16,14);ink(g,1.1);g.strokeRect(x+8,y+8,w-16,14);
+  // water
+  g.fillStyle=P.sky;g.fillRect(x,y+h*0.72,w,h*0.28);
+  g.strokeStyle="rgba(199,201,202,0.7)";g.lineWidth=1;
+  for(let i=0;i<5;i++){g.beginPath();g.moveTo(x+10+i*24,y+h*0.8+i*2);g.lineTo(x+40+i*24,y+h*0.8+i*2);g.stroke()}
+  ink(g,1.2);g.strokeRect(x,y,w,h);
+}
+function locMarket(g,x,y,w,h){
+  const sky=g.createLinearGradient(0,y,0,y+h);sky.addColorStop(0,P.sand);sky.addColorStop(1,P.dune);
+  g.fillStyle=sky;g.fillRect(x,y,w,h);
+  // awnings
+  const awn=[[P.red,P.cream],[P.navy,P.cream],[P.gold,P.red]];
+  awn.forEach((pair,i)=>{const ax=x+14+i*92;
+    g.fillStyle=pair[0];g.beginPath();g.moveTo(ax,y+26);g.lineTo(ax+74,y+26);g.lineTo(ax+68,y+42);g.lineTo(ax+6,y+42);g.closePath();fillInk(g,pair[0],1);
+    g.fillStyle=pair[1];
+    for(let s=0;s<4;s++){g.beginPath();g.moveTo(ax+6+s*17,y+26);g.lineTo(ax+14+s*17,y+26);g.lineTo(ax+12+s*17,y+42);g.lineTo(ax+4+s*17,y+42);g.closePath();g.fill()}
+    g.fillStyle=P.sandSh;g.fillRect(ax+6,y+42,4,h*0.42);g.fillRect(ax+64,y+42,4,h*0.42);
+  });
+  // crowd silhouettes
+  g.fillStyle=P.navy;
+  for(let i=0;i<9;i++){const px=x+16+i*30,py=y+h*0.78;
+    g.beginPath();g.moveTo(px-6,py+16);g.lineTo(px-4,py);g.lineTo(px+4,py);g.lineTo(px+6,py+16);g.closePath();g.fill();
+    g.beginPath();g.arc(px,py-4,4.6,0,7);g.fill();}
+  g.fillStyle=P.duneSh;g.fillRect(x,y+h*0.92,w,h*0.08);
+  ink(g,1.2);g.strokeRect(x,y,w,h);
+}
+function locGate(g,x,y,w,h){
+  const sky=g.createLinearGradient(0,y,0,y+h);sky.addColorStop(0,"#EBD7AC");sky.addColorStop(0.6,P.dune);sky.addColorStop(1,P.duneSh);
+  g.fillStyle=sky;g.fillRect(x,y,w,h);
+  // sun disc between the towers
+  g.fillStyle="#F3E3BE";g.beginPath();g.arc(x+w/2,y+h*0.28,15,0,7);g.fill();ink(g,1);g.stroke();
+  // pylon gate
+  g.fillStyle=P.sandSh;
+  g.beginPath();g.moveTo(x+52,y+h);g.lineTo(x+52,y+26);g.lineTo(x+96,y+12);g.lineTo(x+112,y+12);g.lineTo(x+112,y+h);g.closePath();
+  g.fill();
+  g.beginPath();g.moveTo(x+w-52,y+h);g.lineTo(x+w-52,y+26);g.lineTo(x+w-96,y+12);g.lineTo(x+w-112,y+12);g.lineTo(x+w-112,y+h);g.closePath();
+  g.fill();
+  ink(g,1.2);g.stroke();
+  // doorway
+  g.fillStyle=P.line;g.fillRect(x+w/2-16,y+h*0.40,32,h*0.60);ink(g,1.1);g.strokeRect(x+w/2-16,y+h*0.40,32,h*0.60);
+  // flag poles
+  g.strokeStyle=P.line;g.lineWidth=1.6;
+  [x+64,x+w-64].forEach(px=>{g.beginPath();g.moveTo(px,y+8);g.lineTo(px,y-6);g.stroke()});
+  // sand
+  g.fillStyle=P.sand;g.beginPath();g.moveTo(x,y+h*0.88);g.quadraticCurveTo(x+w/2,y+h*0.8,x+w,y+h*0.9);
+  g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.closePath();fillInk(g,P.sand,1.1);
+  ink(g,1.2);g.strokeRect(x,y,w,h);
+}
+/* ---------- the plate ---------- */
+function drawPlate(g){
+  g.fillStyle=P.paper;g.fillRect(0,0,W,H);
+  // header
+  g.fillStyle=P.navy;g.fillRect(0,0,W,54);
+  g.fillStyle=P.gold;g.fillRect(0,54,W,2);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle="#F3ECDC";g.font="700 20px Georgia,serif";
+  g.fillText("شيت شخصيات — ميثولوجيا مصرية",W-28,26);
+  g.fillStyle=P.sand;g.font="400 9px Tahoma,sans-serif";
+  g.fillText("خمس شخصيات + تلات لوكيشنز على صفحة واحدة · استخدمها كـ start frame",W-28,44);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=P.cream;g.font="400 8px 'Courier New',monospace";
+  g.fillText("CAST SHEET 01 / 960x540 / 2026",26,24);
+  g.fillStyle=P.gold;g.font="400 7px 'Courier New',monospace";
+  g.fillText("PALETTE: #CEAD88 #BB7854 #844731 #B0D1E4 #262C3E #561B17 #251114 #C7C9CA",26,40);
+  // character cells
+  const cast=[
+    {n:"حُور — البطل",d:"شاب بيحمل القلب، رداء كحلي وتنّورة حمرا وطرحة رملية",f:cHero,cols:["#262C3E","#561B17","#CEAD88","#C08A3E","#6C4D46"]},
+    {n:"الرقيب — الغريم",d:"حارس بقناع صقر ونمس كريمي ورمح دهب، لابس أسود",f:cRival,cols:["#1B2130","#6C4D46","#C7C9CA","#C08A3E","#262C3E"]},
+    {n:"الشيخ — المرشد",d:"عجوز منحني بلحية رفيعة وعصا، رداء كريمي ووشاح سماوي",f:cElder,cols:["#C7C9CA","#B0D1E4","#6C4D46","#844731","#C08A3E"]},
+    {n:"أنوبيس — المخلوق",d:"ابن آوى قاعد بأوضة عالية وكولار دهب وحبل أحمر",f:cCreature,cols:["#1B2130","#0F131C","#C08A3E","#561B17","#CEAD88"]},
+    {n:"الحاضنة — الشرير",d:"شكل مقنّع بأحمر غامق، عينين دهب وعصا عليها تعبان",f:cVillain,cols:["#561B17","#3E1310","#251114","#C08A3E","#844731"]},
+  ];
+  const cw=178,gap=10,x0=(W-(cw*5+gap*4))/2,y0=66;
+  cast.forEach((c,i)=>{
+    const x=x0+i*(cw+gap);
+    g.fillStyle="#F7F1E3";g.fillRect(x,y0,cw,232);
+    ink(g,1,"#D8CDB8");g.strokeRect(x,y0,cw,232);
+    // figure area
+    g.save();g.beginPath();g.rect(x+2,y0+2,cw-4,192);g.clip();
+    g.translate(x+cw/2,y0+8);
+    c.f(g,0,186);
+    g.restore();
+    g.strokeStyle="#E2D8C3";g.lineWidth=1;g.beginPath();g.moveTo(x+8,y0+194);g.lineTo(x+cw-8,y0+194);g.stroke();
+    g.direction="rtl";g.textAlign="right";
+    g.fillStyle=P.navy;g.font="700 10px Tahoma,sans-serif";
+    g.fillText(c.n,x+cw-9,y0+208);
+    g.fillStyle="#6B6357";g.font="400 6.6px Tahoma,sans-serif";
+    g.fillText(c.d,x+cw-9,y0+220);
+    chips(g,x+9,y0+224,c.cols,7);
+  });
+  // locations
+  const lw=296,lh=150,lx0=(W-(lw*3+gap*2))/2,ly=312;
+  const locs=[
+    {n:"المعبد الغارق",f:locTemple},
+    {n:"سوق المدينة",f:locMarket},
+    {n:"البوابة الأخيرة",f:locGate},
+  ];
+  locs.forEach((l,i)=>{
+    const x=lx0+i*(lw+gap);
+    g.save();g.beginPath();g.rect(x,ly,lw,lh);g.clip();
+    l.f(g,x,ly,lw,lh);
+    g.restore();
+    g.fillStyle="rgba(27,33,48,0.78)";g.fillRect(x,ly+lh-16,lw,16);
+    g.direction="rtl";g.textAlign="right";g.fillStyle="#F3ECDC";g.font="700 8px Tahoma,sans-serif";
+    g.fillText(l.n,x+lw-8,ly+lh-5);
+  });
+  // usage line
+  g.fillStyle="#F7F1E3";g.fillRect(24,472,W-48,26);
+  ink(g,1,"#D8CDB8");g.strokeRect(24,472,W-48,26);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=P.navy;g.font="700 8px Tahoma,sans-serif";
+  g.fillText("طريقة الاستخدام: نزّل الصورة → حطّها start frame → اكتب المشهد والحركة والكاميرا بس → رجّع للشيت لو الوش اتغيّر",W-34,489);
+  // footer
+  g.fillStyle=P.navy;g.fillRect(0,H-40,W,40);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=P.sand;g.font="400 8px Tahoma,sans-serif";
+  g.fillText("كل شخصية ولوكيشن مرسومين من الصفر على نفس البليت — مفيش أي أصل منسوخ",W-28,H-16);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=P.cream;g.font="400 9px Tahoma,sans-serif";
+  g.fillText("© جمال أيمن ٢٠٢٦",26,H-16);
+}
+
+(function(){
+  const cv=document.getElementById("plate");
+  const g=cv.getContext("2d");
+  g.setTransform(2,0,0,2,0,0);
+  drawPlate(g);
+  const a=document.getElementById("dl");
+  a.href=cv.toDataURL("image/png");
+})();
+</script>
+</body>
+</html>
