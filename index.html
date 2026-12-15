@@ -209,6 +209,11 @@
 .s67{padding:0;background:#A6AFB4;border:0;border-radius:0}
 .s68{padding:0;background:#2B3040;border:0;border-radius:0}
 .s69{padding:0;background:#050B16;border:0;border-radius:0}
+.s70{padding:0;background:#0E0C0B;border:0;border-radius:0}
+.s71{padding:0;background:#FFFFFF;border:0;border-radius:0}
+.s72{padding:0;background:#E6E0D4;border:0;border-radius:0}
+.s73{padding:0;background:#0F2A22;border:0;border-radius:0}
+.s74{padding:0;background:#DDD6C9;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -621,7 +626,12 @@ const EXTRA=[
  {id:"product",name:"صفحة هبوط لمنتج",src:"صفحة ويب أفقية: نافبار، هيرو بمنتج مرسوم (سماعة)، عنوان وسعر وزرار، صف مواصفات تحت",meta:"منتج: صفحة #FFFFFF، حبر #14161A، رمادي #6B7280، لاين #E8EAED، أكسنت أزرق #2F6BFF، رمادي فاتح #F7F8FA — نافبار ٣٠px، عنوان ٢٦px على سطرين، زرار ١١٨×٢٨، سماعة من قوس ١١px + كابين ٢٦×٥٢، وشريط مواصفات ٥٠px.",sw:["#FFFFFF","#14161A","#6B7280","#2F6BFF","#F7F8FA"],draw:drawProduct,shell:"s66"},
  {id:"meadow",name:"مرج نهار (3D دافئ) — دراسة",src:"من كادر لعبة 3D: مرج شمس، برج كهربا، قلعة على تلة، نهر، وبطل برداء أحمر — دراسة ستايل، مش فن اللعبة الأصلية",meta:"مرج: سما #D5DBD7→#B3BBC0، تلال #9BA35F و#6E7A50، مية #8FC0C6→#4C8792، أكسنت واحد أحمر #9B2E31 (الرداء)، قش #C8B24A — ٣ باندات عمق (سما/تلة/مية)، ضوء نهار ناعم من فوق يمين + هالة شمس، تفاصيل منخفضة، كاميرا تالت شخص واسعة.",sw:["#D5DBD7","#B3BBC0","#9BA35F","#6E7A50","#8FC0C6","#4C8792","#9B2E31"],draw:drawMeadow,shell:"s67"},
  {id:"sakura",name:"شارع كريز (3D ياباني) — دراسة",src:"من كادر لعبة 3D: شارع ياباني بشجر كريز كثيف، لافتات، شخصية من ضهرها، وعمق مدينة — دراسة ستايل، مش فن اللعبة الأصلية",meta:"كريز: سما #4FA8F5، ورد #F2D6E6/#DFAECB/#C98CAE/#B0708F، مباني #767F9C/#3A4054، أسفلت #8F8D96، أكسنت أحمر #C8342E — پيرسبكتيف نقطة واحدة، الورد بياخد ~٤٠٪ من الكادر، ضوء نهار مباشر من فوق.",sw:["#4FA8F5","#F2D6E6","#DFAECB","#C98CAE","#767F9C","#3A4054","#C8342E"],draw:drawSakura,shell:"s68"},
- {id:"neonracer",name:"سباق نيون ليلي (3D) — دراسة",src:"من كادر لعبة 3D: مدينة نيون، أسفلت مبلول بانعكاسات، عربية رياضية من ورا، وHUD سرعة — دراسة ستايل، مش فن اللعبة الأصلية",meta:"نيون: أسود #0B1626→#040A14، مباني #0F1727/#16203A، أسفلت #161E2C، نيون سماوي #22D3EE، ماجنتا #E879F9، أصفر #FDE047، أحمر #FF5A4A — ضوء من الإعلانات بس، انعكاسات رأسية على الأسفلت المبلول، كاميرا مطاردة منخفضة + HUD.",sw:["#0B1626","#040A14","#161E2C","#22D3EE","#E879F9","#FDE047","#FF5A4A"],draw:drawNeonRacer,shell:"s69"}
+ {id:"neonracer",name:"سباق نيون ليلي (3D) — دراسة",src:"من كادر لعبة 3D: مدينة نيون، أسفلت مبلول بانعكاسات، عربية رياضية من ورا، وHUD سرعة — دراسة ستايل، مش فن اللعبة الأصلية",meta:"نيون: أسود #0B1626→#040A14، مباني #0F1727/#16203A، أسفلت #161E2C، نيون سماوي #22D3EE، ماجنتا #E879F9، أصفر #FDE047، أحمر #FF5A4A — ضوء من الإعلانات بس، انعكاسات رأسية على الأسفلت المبلول، كاميرا مطاردة منخفضة + HUD.",sw:["#0B1626","#040A14","#161E2C","#22D3EE","#E879F9","#FDE047","#FF5A4A"],draw:drawNeonRacer,shell:"s69"},
+ {id:"cineposter",name:"ملصق سينما (فيلم)",src:"ملصق فيلم مصري: قمر مدوّر وراه ضوء، سيلويت راجل بالبرنيتة والقفطان، تايتل عربي تقيل، بلوك كريديت دهبي، وبادج +١٥ — مش من فيديو",meta:"سينما: أسود #0E0C0B→#060505، كريمي #EDE3CE، دهب #C9A227، أحمر #8E1B1F، رمادي #6A6058 — ضوء خلفي واحد حاد من ورا السيلويت + rim كريمي ١.٤px على الحرف اليمين، تايتل ٤٦px على سطرين، خط أحمر ٣px تحت التايتل، كريديت ٦.٥px، وحبيبات ٥٢٠ نقطة.",sw:["#0E0C0B","#EDE3CE","#C9A227","#8E1B1F","#6A6058"],draw:drawCinePoster,shell:"s70"},
+ {id:"iconset",name:"طقم أيقونات (٢٤px)",src:"شيت أيقونات: ٩ أيقونات على شبكة ٢٤، خط ٢px وأطراف مدوّرة، واحدة بس بالأكسنت، وليبل مواصفات مونو — مش من فيديو",meta:"أيقونات: صفحة #FFFFFF، حبر #111827، رمادي #6B7280، شعرية #E5E7EB، أكسنت #0E7C66 — شبكة ٢٤، خط ٢px، أطراف مدوّرة، كل خانة ٦٤px بدايرة شعرية ١px، وأيقونة واحدة بس معبّية بالأكسنت.",sw:["#FFFFFF","#111827","#6B7280","#E5E7EB","#0E7C66"],draw:drawIconSet,shell:"s71"},
+ {id:"brandguide",name:"دليل هوية (سبريد)",src:"صفحتين متقابلين: لوجو مارك + وردمارك سيريف على الشمال، بليت ٤ ألوان بأكوادها وخط بثلاث أحجام ومخطط مسافات على اليمين — مش من فيديو",meta:"دليل هوية: مكتب #E6E0D4، ورق #F4F2EC، حبر #101010، براند تيل #1E4B57، دهب #C9A227، رمادي #8A8578 — سبريد ٢٣٤×٢٧٠ لكل صفحة مع ظل كعب في النص، مارك دايرة ٣٢px + مربعين، وردمارك سيريف ٢٤px، ٤ سواتش ٣٤px بأكواد مونو ٥px، وسكيل خط ٢٠/١٠/٧.",sw:["#E6E0D4","#F4F2EC","#101010","#1E4B57","#C9A227","#8A8578"],draw:drawBrandGuide,shell:"s72"},
+ {id:"restprofile",name:"بروفايل مطعم (منيو)",src:"صفحة مطعم: طبق مشاوي مرسوم من فوق (رز، سيخين، سلطة، ليمون)، اسم المطعم سيريف، ٤ سطور منيو بنقاط سعر، وفوتر مواعيد — مش من فيديو",meta:"مطعم: أخضر غامق #0F2A22→#0A1D18، كريمي #F3ECDC، دهب #C9A227، رمادي مخضر #8FA79B، أخضر ورق #3E7A5E — طبق دايرة ٧٤px من فوق بظل، سطور منيو ١٠px بأسعار دهبية على الشمال ونقاط ٣/١px، خطوط دهبية ١px تفصل الأقسام.",sw:["#0F2A22","#F3ECDC","#C9A227","#8FA79B","#3E7A5E"],draw:drawRestProfile,shell:"s73"},
+ {id:"bizcard",name:"كارت عمل (وجه وضهر)",src:"كارتين على ترابيزة دافية: ضهر تيل بمارك، ووجه كريمي بالاسم والدور والتواصل، مايلين ومتداخلين بظل ناعم — مش من فيديو",meta:"كارت: ترابيزة #DDD6C9، كريمي #FAF6EC، حبر #1A1714، رمادي #8C8478، تيل #1E4B57، دهب #C9A227 — ٢٨٦×١٦٤ (٩٠×٥٤mm)، ميل ‎-٥° و+٣°، شريط تيل ٥px على الحرف، اسم سيريف ١٩px، وظل واحد ١٤–١٦px.",sw:["#DDD6C9","#FAF6EC","#1A1714","#1E4B57","#C9A227"],draw:drawBizCard,shell:"s74"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4409,6 +4419,267 @@ function drawNeonRacer(cv){
   g.fillText("سباق نيون ليلي",W-120,H-14);
 }
 
+/* ---------- batch 11: cinema poster, icon set, brand guide, restaurant profile, business card ---------- */
+function drawCinePoster(cv){
+  const g=cv.getContext("2d");
+  const night="#0E0C0B",cream="#EDE3CE",gold="#C9A227",red="#8E1B1F",mute="#6A6058";
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#171311");bg.addColorStop(0.55,"#0D0B0A");bg.addColorStop(1,"#060505");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // back light: hard key from behind the figure
+  g.save();
+  g.beginPath();g.moveTo(292,18);g.lineTo(452,18);g.lineTo(520,H);g.lineTo(150,H);g.closePath();
+  const beam=g.createLinearGradient(0,18,0,H);
+  beam.addColorStop(0,"rgba(237,227,206,0.20)");beam.addColorStop(0.6,"rgba(237,227,206,0.07)");beam.addColorStop(1,"rgba(237,227,206,0.01)");
+  g.fillStyle=beam;g.fill();g.restore();
+  // moon disc
+  g.fillStyle="rgba(237,227,206,0.90)";g.beginPath();g.arc(150,96,44,0,7);g.fill();
+  g.fillStyle="rgba(237,227,206,0.07)";g.beginPath();g.arc(150,96,72,0,7);g.fill();
+  g.fillStyle="rgba(14,12,11,0.85)";g.beginPath();g.arc(168,84,40,0,7);g.fill();
+  // ground
+  g.fillStyle="#0A0908";g.fillRect(0,272,W,H-272);
+  g.fillStyle="rgba(237,227,206,0.10)";g.fillRect(0,272,W,1);
+  // figure: hat, long coat, backlit silhouette with a cream rim on the right edge
+  const fx=306,foot=272;
+  g.fillStyle="#050505";
+  g.beginPath();g.moveTo(fx-13,foot-96);g.lineTo(fx-10,foot-2);g.lineTo(fx+10,foot-2);g.lineTo(fx+13,foot-96);g.closePath();g.fill();
+  g.fillRect(fx-14,foot-124,28,32);
+  g.beginPath();g.arc(fx,foot-138,10,0,7);g.fill();
+  g.beginPath();g.ellipse(fx,foot-150,19,3.4,0,0,7);g.fill();
+  g.fillRect(fx-11,foot-152,22,9);
+  g.strokeStyle="rgba(237,227,206,0.85)";g.lineWidth=1.4;g.lineCap="round";
+  g.beginPath();g.moveTo(fx+13,foot-96);g.lineTo(fx+10,foot-3);g.stroke();
+  g.beginPath();g.moveTo(fx+14,foot-124);g.lineTo(fx+14,foot-93);g.stroke();
+  g.beginPath();g.moveTo(fx+10,foot-146);g.lineTo(fx+18,foot-148);g.stroke();
+  // title block, right side, RTL
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=gold;g.font="700 8px Tahoma,sans-serif";
+  g.fillText("في الصالات ٢٨ يناير",500,74);
+  g.fillStyle=cream;g.font="700 46px Tahoma,sans-serif";
+  g.fillText("الظل",500,132);
+  g.fillText("الأخير",500,182);
+  g.fillStyle=red;g.fillRect(392,198,108,3);
+  g.fillStyle="rgba(237,227,206,0.75)";g.font="400 8px Tahoma,sans-serif";
+  g.fillText("إخراج  سامي عبد الرحمن",500,218);
+  g.fillStyle=mute;g.font="400 6.5px Tahoma,sans-serif";
+  g.fillText("بطولة  منى فؤاد · كريم صالح · هدى لطفي",500,232);
+  g.fillText("سيناريو  يوسف نبيل · تصوير  طارق فتحي · موسيقى  عمر حسان",500,243);
+  g.fillText("إنتاج  استوديو النيل — ٢٠٢٦",500,254);
+  // rating badge
+  g.direction="ltr";g.textAlign="center";
+  g.fillStyle="rgba(237,227,206,0.10)";g.beginPath();g.arc(60,262,19,0,7);g.fill();
+  g.strokeStyle="rgba(237,227,206,0.55)";g.lineWidth=1;g.beginPath();g.arc(60,262,19,0,7);g.stroke();
+  g.fillStyle=cream;g.font="700 11px Tahoma,sans-serif";g.fillText("+١٥",60,266);
+  // grain
+  for(let i=0;i<520;i++){g.fillStyle="rgba(255,255,255,"+(Math.random()*0.05).toFixed(3)+")";
+    g.fillRect(Math.random()*W,Math.random()*H,1,1)}
+}
+function drawIconSet(cv){
+  const g=cv.getContext("2d");
+  const page="#FFFFFF",ink="#111827",mute="#6B7280",hair="#E5E7EB",accent="#0E7C66";
+  g.fillStyle=page;g.fillRect(0,0,W,H);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=ink;g.font="700 11px Tahoma,sans-serif";g.fillText("طقم أيقونات — ٢٤px",532,30);
+  g.fillStyle=mute;g.font="400 7px Tahoma,sans-serif";g.fillText("شبكة ٢٤ · خط ٢px · أطراف مدوّرة",532,44);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=mute;g.font="400 7px 'Courier New',monospace";g.fillText("24 / 2px / r2",28,30);
+  g.fillStyle=hair;g.fillRect(28,52,W-56,1);
+  const t=62,gap=10,pitch=80,x0=(W-(t*3+gap*2))/2,y0=64;
+  const names=["الرئيسية","بحث","تنبيه","سلة","حساب","تشغيل","مجلد","مفضلة","إعدادات"];
+  const icons=[
+    (cx,cy)=>{g.beginPath();g.moveTo(cx-12,cy-1);g.lineTo(cx,cy-12);g.lineTo(cx+12,cy-1);g.stroke();
+      g.beginPath();g.moveTo(cx-8.5,cy-3);g.lineTo(cx-8.5,cy+11);g.lineTo(cx+8.5,cy+11);g.lineTo(cx+8.5,cy-3);g.stroke();
+      g.beginPath();g.moveTo(cx-2.5,cy+11);g.lineTo(cx-2.5,cy+3);g.lineTo(cx+2.5,cy+3);g.lineTo(cx+2.5,cy+11);g.stroke()},
+    (cx,cy)=>{g.beginPath();g.arc(cx-2,cy-2,8,0,7);g.stroke();g.beginPath();g.moveTo(cx+4,cy+4);g.lineTo(cx+11.5,cy+11.5);g.stroke()},
+    (cx,cy)=>{g.beginPath();g.moveTo(cx-9,cy+5);g.lineTo(cx-9,cy-3);g.quadraticCurveTo(cx-9,cy-11,cx,cy-11);
+      g.quadraticCurveTo(cx+9,cy-11,cx+9,cy-3);g.lineTo(cx+9,cy+5);g.stroke();
+      g.beginPath();g.moveTo(cx-12,cy+5);g.lineTo(cx+12,cy+5);g.stroke();
+      g.beginPath();g.arc(cx,cy+8.5,2.8,0,Math.PI);g.stroke()},
+    (cx,cy)=>{g.beginPath();g.moveTo(cx-11,cy-7);g.lineTo(cx+11,cy-7);g.lineTo(cx+8,cy+11);g.lineTo(cx-8,cy+11);g.closePath();g.stroke();
+      g.beginPath();g.moveTo(cx-4,cy-7);g.quadraticCurveTo(cx-4,cy-13,cx+2,cy-13);g.quadraticCurveTo(cx+6,cy-13,cx+6,cy-7);g.stroke()},
+    (cx,cy)=>{g.beginPath();g.arc(cx,cy-5,6,0,7);g.stroke();
+      g.beginPath();g.moveTo(cx-11,cy+12);g.quadraticCurveTo(cx-11,cy+2,cx,cy+2);g.quadraticCurveTo(cx+11,cy+2,cx+11,cy+12);g.stroke()},
+    (cx,cy)=>{g.beginPath();g.moveTo(cx-9,cy-11);g.lineTo(cx+11,cy);g.lineTo(cx-9,cy+11);g.closePath();g.stroke()},
+    (cx,cy)=>{g.beginPath();g.moveTo(cx-11,cy-6);g.lineTo(cx-3,cy-6);g.lineTo(cx+1,cy-10);g.lineTo(cx+9,cy-10);
+      g.lineTo(cx+9,cy+11);g.lineTo(cx-11,cy+11);g.closePath();g.stroke()},
+    (cx,cy)=>{g.beginPath();g.moveTo(cx,cy+11);g.bezierCurveTo(cx-16,cy+1,cx-9,cy-12,cx,cy-5);
+      g.bezierCurveTo(cx+9,cy-12,cx+16,cy+1,cx,cy+11);g.stroke()},
+    (cx,cy)=>{[[-8,-3],[0,5],[8,-2]].forEach(s=>{
+        g.strokeStyle=ink;g.beginPath();g.moveTo(cx-11,cy+s[0]);g.lineTo(cx+11,cy+s[0]);g.stroke();
+        g.fillStyle=page;g.beginPath();g.arc(cx+s[1],cy+s[0],3.8,0,7);g.fill();
+        g.strokeStyle=ink;g.beginPath();g.arc(cx+s[1],cy+s[0],3.8,0,7);g.stroke()})}
+  ];
+  g.lineWidth=2;g.lineCap="round";g.lineJoin="round";
+  for(let i=0;i<9;i++){
+    const cx=x0+(i%3)*(t+gap)+t/2, cy=y0+Math.floor(i/3)*pitch+t/2;
+    const isAccent=(i===4);
+    if(isAccent){g.fillStyle=accent;g.beginPath();g.arc(cx,cy,t/2,0,7);g.fill();}
+    else{g.strokeStyle=hair;g.lineWidth=1;g.beginPath();g.arc(cx,cy,t/2-0.5,0,7);g.stroke();g.lineWidth=2;}
+    g.strokeStyle=isAccent?"#FFFFFF":ink;
+    icons[i](cx,cy);
+    g.fillStyle=isAccent?accent:mute;g.direction="rtl";g.textAlign="center";
+    g.font="400 5.5px Tahoma,sans-serif";g.fillText(names[i],cx,cy+t/2+11);
+  }
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=mute;g.font="400 7px Tahoma,sans-serif";
+  g.fillText("نفس السماكة ونفس الأطراف في التسعة — أيقونة واحدة بس معبّية بالأكسنت",532,302);
+  g.fillStyle=accent;g.fillRect(28,296,22,2);
+  g.fillStyle=hair;g.fillRect(28,288,W-56,1);
+}
+
+function drawBrandGuide(cv){
+  const g=cv.getContext("2d");
+  const desk="#E6E0D4",paper="#F4F2EC",ink="#101010",brand="#1E4B57",gold="#C9A227",mute="#8A8578";
+  g.fillStyle=desk;g.fillRect(0,0,W,H);
+  const rad=g.createRadialGradient(280,140,40,280,180,420);
+  rad.addColorStop(0,"rgba(255,255,255,0.55)");rad.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle=rad;g.fillRect(0,0,W,H);
+  // spread
+  const sx=46,sy=30,pw=234,ph=270;
+  g.save();g.shadowColor="rgba(40,32,20,0.28)";g.shadowBlur=18;g.shadowOffsetY=6;
+  g.fillStyle=paper;g.fillRect(sx,sy,pw*2,ph);g.restore();
+  // spine
+  const sp=g.createLinearGradient(sx+pw-16,0,sx+pw+16,0);
+  sp.addColorStop(0,"rgba(40,32,20,0)");sp.addColorStop(0.5,"rgba(40,32,20,0.22)");sp.addColorStop(1,"rgba(40,32,20,0)");
+  g.fillStyle=sp;g.fillRect(sx+pw-16,sy,32,ph);
+  // LEFT PAGE: logo lockup
+  const lx=sx+34;
+  g.fillStyle=brand;g.beginPath();g.arc(lx+34,sy+64,32,0,7);g.fill();
+  g.fillStyle=paper;g.fillRect(lx+18,sy+48,20,20);
+  g.fillStyle=gold;g.fillRect(lx+42,sy+62,14,14);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=ink;g.font="700 24px Georgia,serif";g.fillText("نمط",lx+pw-70,sy+120);
+  g.fillStyle=brand;g.font="400 8px Tahoma,sans-serif";g.fillText("هوية بصرية — الإصدار ٢",lx+pw-70,sy+136);
+  g.fillStyle=gold;g.fillRect(lx+pw-146,sy+148,80,1.4);
+  g.fillStyle=mute;g.font="400 7px Tahoma,sans-serif";
+  g.fillText("المساحة الآمنة حوالين العلامة = عرض الحرف «ن»",lx+pw-70,sy+170);
+  g.fillText("ممنوع تغيير نسب العلامة أو تدويرها",lx+pw-70,sy+183);
+  g.fillText("الحد الأدنى ١٦px للشاشة، ١٢mm للطباعة",lx+pw-70,sy+196);
+  // spacing diagram
+  g.strokeStyle="rgba(30,75,87,0.35)";g.lineWidth=0.8;g.setLineDash([3,3]);
+  g.strokeRect(lx+18,sy+206,116,44);g.setLineDash([]);
+  g.fillStyle="rgba(30,75,87,0.08)";g.fillRect(lx+18,sy+206,116,44);
+  g.fillStyle="#0E3B45";g.font="700 6.5px 'Courier New',monospace";g.textAlign="center";g.direction="ltr";
+  g.fillText("8",lx+30,sy+232);g.fillText("16",lx+76,sy+232);g.fillText("24",lx+120,sy+232);
+  g.fillStyle="rgba(30,75,87,0.30)";g.fillRect(lx+30,sy+236,1,4);g.fillRect(lx+76,sy+236,1,4);g.fillRect(lx+120,sy+236,1,4);
+  // RIGHT PAGE: swatches + type scale
+  const rx=sx+pw+34;
+  g.textAlign="right";g.direction="rtl";
+  g.fillStyle=ink;g.font="700 9px Tahoma,sans-serif";g.fillText("الألوان",rx+pw-70,sy+42);
+  const cols=[brand,gold,ink,mute];
+  const names=["#1E4B57","#C9A227","#101010","#8A8578"];
+  cols.forEach((c,i)=>{
+    const bx=rx+16+i*42;
+    g.fillStyle=c;g.fillRect(bx,sy+54,34,34);
+    g.fillStyle=mute;g.font="400 5px 'Courier New',monospace";g.textAlign="center";g.direction="ltr";
+    g.fillText(names[i],bx+17,sy+98);g.textAlign="right";g.direction="rtl";
+  });
+  g.fillStyle=ink;g.font="700 9px Tahoma,sans-serif";g.fillText("الخط",rx+pw-70,sy+128);
+  g.fillStyle=ink;g.font="700 20px Georgia,serif";g.fillText("عنوان ٢٠",rx+pw-70,sy+154);
+  g.fillStyle=ink;g.font="400 10px Tahoma,sans-serif";g.fillText("نص أساسي ١٠ — ارتفاع السطر ١٦",rx+pw-70,sy+172);
+  g.fillStyle=mute;g.font="400 7px Tahoma,sans-serif";g.fillText("تفصيل ٧ — رمادي، للتواريخ والمصادر",rx+pw-70,sy+186);
+  g.fillStyle="rgba(16,16,16,0.10)";g.fillRect(rx+16,sy+198,pw-52,1);
+  g.fillStyle=mute;g.font="400 6px 'Courier New',monospace";g.direction="ltr";g.textAlign="left";
+  g.fillText("SANS 10 / 16    SERIF 20    MONO 6",rx+16,sy+212);
+  // page numbers
+  g.fillStyle=mute;g.font="400 6px Tahoma,sans-serif";g.textAlign="center";g.direction="ltr";
+  g.fillText("12",sx+34,sy+ph-14);g.fillText("13",sx+pw*2-34,sy+ph-14);
+}
+function drawRestProfile(cv){
+  const g=cv.getContext("2d");
+  const deep="#0F2A22",deep2="#0A1D18",cream="#F3ECDC",gold="#C9A227",mute="#8FA79B",leaf="#3E7A5E";
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,deep);bg.addColorStop(1,deep2);
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(201,162,39,0.55)";g.fillRect(28,26,W-56,1);
+  // plate, top view
+  const cx=150,cy=168,r=74;
+  g.fillStyle="rgba(0,0,0,0.28)";g.beginPath();g.ellipse(cx,cy+6,r+6,r*0.98,0,0,7);g.fill();
+  g.fillStyle="#EFE7D6";g.beginPath();g.arc(cx,cy,r,0,7);g.fill();
+  g.fillStyle="#DCD2BC";g.beginPath();g.arc(cx,cy,r-9,0,7);g.fill();
+  g.fillStyle="#20362C";g.beginPath();g.arc(cx,cy,r-14,0,7);g.fill();
+  // rice mound
+  g.fillStyle="#EFE3C6";g.beginPath();g.ellipse(cx-14,cy+16,26,18,0,0,7);g.fill();
+  g.fillStyle="#D9CBA6";
+  for(let i=0;i<14;i++){g.beginPath();g.ellipse(cx-14+Math.cos(i)*16,cy+16+Math.sin(i*1.7)*10,3.2,1.6,i,0,7);g.fill()}
+  // grilled skewers
+  g.strokeStyle="#8A5A32";g.lineWidth=3;g.lineCap="round";
+  g.beginPath();g.moveTo(cx+2,cy-26);g.lineTo(cx+30,cy-6);g.stroke();
+  g.beginPath();g.moveTo(cx+6,cy-16);g.lineTo(cx+34,cy+4);g.stroke();
+  g.fillStyle="#B4763E";
+  [[cx+10,cy-20],[cx+18,cy-14],[cx+26,cy-8]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],5.4,0,7);g.fill()});
+  [[cx+14,cy-10],[cx+22,cy-4],[cx+30,cy+2]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],5.4,0,7);g.fill()});
+  // greens + lemon
+  g.fillStyle=leaf;
+  [[cx-40,cy-18,11],[cx-30,cy-30,8],[cx-44,cy-4,7]].forEach(p=>{g.beginPath();g.ellipse(p[0],p[1],p[2],p[2]*0.6,-0.5,0,7);g.fill()});
+  g.fillStyle="#E8C33C";g.beginPath();g.arc(cx+34,cy+26,11,0,7);g.fill();
+  g.strokeStyle="#F5E9B8";g.lineWidth=1.2;
+  for(let i=0;i<4;i++){const a=i*Math.PI/2+0.6;g.beginPath();g.moveTo(cx+34,cy+26);
+    g.lineTo(cx+34+Math.cos(a)*9,cy+26+Math.sin(a)*9);g.stroke()}
+  // name + menu, RTL
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=cream;g.font="700 26px Georgia,serif";g.fillText("مطعم النخلة",518,84);
+  g.fillStyle=gold;g.font="400 8px Tahoma,sans-serif";g.fillText("مشاوي على الفحم · وسط البلد · من ١٩٩٨",518,102);
+  g.fillStyle="rgba(243,236,220,0.18)";g.fillRect(268,116,W-268-42,1);
+  const rows=[["كباب لحم بلدي","٢٤٠"],["فراخ مشوية نصف","١٩٥"],["كفتة بالطحينة","٢١٠"],["حمام محشي","٢٦٥"]];
+  rows.forEach((rw,i)=>{
+    const y=142+i*30;
+    g.fillStyle=cream;g.font="400 10px Tahoma,sans-serif";g.fillText(rw[0],518,y);
+    g.fillStyle=gold;g.font="700 10px Tahoma,sans-serif";g.textAlign="left";g.direction="ltr";
+    g.fillText(rw[1]+" ج.م",286,y);g.textAlign="right";g.direction="rtl";
+    g.fillStyle="rgba(243,236,220,0.16)";
+    for(let d=0;d<14;d++){g.fillRect(300+d*14,y-2,3,1)}
+  });
+  g.fillStyle="rgba(201,162,39,0.55)";g.fillRect(268,266,W-268-42,1);
+  g.fillStyle=mute;g.font="400 7px Tahoma,sans-serif";
+  g.fillText("يوميًا ١ ظهرًا – ١ صباحًا · ٠١٠٠ ١٢٣ ٤٥٦٧",518,282);
+  g.fillStyle=leaf;g.beginPath();g.arc(292,278,4,0,7);g.fill();
+  g.textAlign="left";g.fillStyle=mute;g.font="400 6px 'Courier New',monospace";g.fillText("OPEN NOW",302,280);
+}
+function drawBizCard(cv){
+  const g=cv.getContext("2d");
+  const desk="#DDD6C9",cream="#FAF6EC",ink="#1A1714",mute="#8C8478",teal="#1E4B57",gold="#C9A227";
+  g.fillStyle=desk;g.fillRect(0,0,W,H);
+  const rad=g.createRadialGradient(300,120,30,300,170,460);
+  rad.addColorStop(0,"rgba(255,255,255,0.75)");rad.addColorStop(1,"rgba(255,255,255,0)");
+  g.fillStyle=rad;g.fillRect(0,0,W,H);
+  // texture: subtle paper fibres
+  for(let i=0;i<300;i++){g.fillStyle="rgba(120,105,80,"+(Math.random()*0.05).toFixed(3)+")";
+    g.fillRect(Math.random()*W,Math.random()*H,2,1)}
+  const cw=286,ch=164;
+  // back card (teal), rotated
+  g.save();g.translate(214,168);g.rotate(-0.09);
+  g.shadowColor="rgba(40,32,20,0.35)";g.shadowBlur=16;g.shadowOffsetY=8;
+  g.fillStyle=teal;g.fillRect(-cw/2,-ch/2,cw,ch);g.restore();
+  g.save();g.translate(214,168);g.rotate(-0.09);
+  g.fillStyle=cream;g.beginPath();g.arc(-cw/2+52,0,26,0,7);g.fill();
+  g.fillStyle=teal;g.fillRect(-cw/2+42,-10,20,20);
+  g.fillStyle=gold;g.fillRect(-cw/2+64,2,13,13);
+  g.fillStyle="rgba(250,246,236,0.85)";g.font="400 7px 'Courier New',monospace";g.textAlign="left";
+  g.fillText("NAM6 · BRAND STUDIO",-cw/2+30,ch/2-22);
+  g.restore();
+  // front card (cream), rotated the other way
+  g.save();g.translate(330,158);g.rotate(0.055);
+  g.shadowColor="rgba(40,32,20,0.30)";g.shadowBlur=14;g.shadowOffsetY=7;
+  g.fillStyle=cream;g.fillRect(-cw/2,-ch/2,cw,ch);
+  g.shadowColor="transparent";g.shadowBlur=0;g.shadowOffsetY=0;
+  g.fillStyle=teal;g.fillRect(-cw/2,-ch/2,5,ch);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=ink;g.font="700 19px Georgia,serif";g.fillText("جمال أيمن",cw/2-24,-ch/2+50);
+  g.fillStyle=teal;g.font="400 8px Tahoma,sans-serif";g.fillText("مصمم جرافيك · هوية بصرية",cw/2-24,-ch/2+66);
+  g.fillStyle="rgba(26,23,20,0.15)";g.fillRect(-cw/2+24,-ch/2+80,cw-48,1);
+  g.fillStyle=mute;g.font="400 7.5px Tahoma,sans-serif";
+  g.fillText("gamal215.github.io",cw/2-24,-ch/2+100);
+  g.fillText("+٢٠ ١٠٩ ٠٢٠ ١٥١٣",cw/2-24,-ch/2+114);
+  g.fillText("القاهرة · مصر",cw/2-24,-ch/2+128);
+  g.fillStyle=gold;g.fillRect(-cw/2+24,-ch/2+140,42,2);
+  g.restore();
+  // caption
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle="rgba(26,23,20,0.55)";g.font="400 7px Tahoma,sans-serif";
+  g.fillText("٩٠×٥٤mm · وجه وضهر · ورق ٣٥٠ جرام",W-24,H-16);
+}
+
 const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
@@ -4567,6 +4838,6 @@ try{
 </script>
 
 <!-- © notice -->
-<div id="copyright" style="text-align:center;font:11px/1.6 system-ui,-apple-system,sans-serif;color:#6b6257;padding:10px 8px 14px">© جمال أيمن</div>
+<div id="copyright" style="text-align:center;font:11px/1.6 system-ui,-apple-system,sans-serif;color:#6b6257;padding:10px 8px 14px">© جمال أيمن ٢٠٢٦</div>
 </body>
 </html>
