@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الميزان — الفصل الأول</title>
+<style>
+  :root{--navy:#1B2130;--navy2:#262C3E;--sand:#CEAD88;--dune:#BB7854;--gold:#C08A3E;--cream:#C7C9CA;--red:#561B17;--sky:#B0D1E4}
+  *{box-sizing:border-box}
+  body{margin:0;background:#141926;color:#E8E2D6;font:15px/1.7 Tahoma,system-ui,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid rgba(199,201,202,.16)}
+  .mark{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.5px}
+  .mark i{width:26px;height:26px;border-radius:50%;background:var(--gold);display:block;position:relative}
+  .mark i:after{content:"";position:absolute;inset:7px;border-radius:2px;background:var(--red)}
+  nav{display:flex;gap:18px;font-size:13px;color:#A9B2AB}
+  main{max-width:1120px;margin:0 auto;padding:0 0 30px}
+  .hero{position:relative;line-height:0;border-bottom:3px solid var(--gold)}
+  .hero canvas{width:100%;height:auto;display:block}
+  .titles{padding:20px 22px 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  h1{font:700 40px/1.15 Georgia,"Times New Roman",serif;margin:0;color:#F3ECDC}
+  h1 small{display:block;font:400 13px/1.6 Tahoma,sans-serif;color:var(--sand);margin-top:8px;letter-spacing:.4px}
+  .meta{font-size:12px;color:#9AA39C;display:flex;gap:14px;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--gold);color:#1B1710;font-weight:700;font-size:14px;padding:11px 26px;border-radius:3px;text-decoration:none}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 22px 0}
+  .thumb{border:1px solid rgba(199,201,202,.18);border-radius:4px;overflow:hidden;background:#101521}
+  .thumb canvas{width:100%;height:auto;display:block}
+  .thumb p{margin:0;padding:9px 11px;font-size:12px;color:#A9B2AB}
+  .thumb b{color:#E8E2D6}
+  footer{max-width:1120px;margin:0 auto;padding:22px;color:#6E7783;font-size:12px;text-align:center;border-top:1px solid rgba(199,201,202,.12)}
+  @media(max-width:700px){h1{font-size:28px}.thumbs{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><i></i> ميزان</div>
+  <nav><span>الفصول</span><span>الشخصيات</span><span>عن الفيلم</span></nav>
+</header>
+<main>
+  <div class="hero"><canvas id="hero" width="1120" height="660"></canvas></div>
+  <div class="titles">
+    <div>
+      <h1>الميزان<small>الفصل الأول — وزن القلب</small></h1>
+      <div class="meta"><span>٣ دقايق</span><span>أنمي ٢دي</span><span>٢٠٢٦</span><span>ميثولوجيا مصرية</span></div>
+    </div>
+    <a class="cta" href="#">شوف الفصل</a>
+  </div>
+  <div class="thumbs">
+    <div class="thumb"><canvas id="t1" width="360" height="220"></canvas><p><b>الميدان</b> — خصمين على الكثبان</p></div>
+    <div class="thumb"><canvas id="t2" width="360" height="220"></canvas><p><b>الميزان</b> — قلب مقابل ريشة</p></div>
+    <div class="thumb"><canvas id="t3" width="360" height="220"></canvas><p><b>البوابة</b> — المعبد وقت الغروب</p></div>
+  </div>
+</main>
+<footer>© جمال أيمن ٢٠٢٦ — صفحة اختبار ستايل (أنمي مصري ٢دي)</footer>
+<script>
+const W=560,H=330;
+function drawEgyptianAnime(cv){
+  const g=cv.getContext("2d");
+  const line="#251114",sand="#CEAD88",sandSh="#B27D5A",dune="#BB7854",duneSh="#844731",
+        fg="#A66748",fgSh="#58281E",sky1="#CBE0EE",sky2="#B0D1E4",navy="#262C3E",navyLit="#3A4358",
+        cream="#C7C9CA",gold="#C08A3E",red="#561B17",bronze="#6C4D46";
+  g.lineJoin="round";g.lineCap="round";
+  // sky
+  const sky=g.createLinearGradient(0,0,0,220);
+  sky.addColorStop(0,sky1);sky.addColorStop(1,sky2);
+  g.fillStyle=sky;g.fillRect(0,0,W,224);
+  // sun disc + thin ink ring
+  g.fillStyle="#EBD7AC";g.beginPath();g.arc(432,58,22,0,7);g.fill();
+  g.strokeStyle="rgba(37,17,20,0.55)";g.lineWidth=0.9;g.stroke();
+  // distant pylon gate + obelisk on the left horizon
+  g.fillStyle=duneSh;
+  g.beginPath();g.moveTo(0,200);g.lineTo(0,168);g.lineTo(26,160);g.lineTo(26,148);g.lineTo(40,148);
+  g.lineTo(40,160);g.lineTo(64,168);g.lineTo(64,200);g.closePath();g.fill();
+  g.strokeStyle="rgba(37,17,20,0.5)";g.lineWidth=0.8;g.stroke();
+  g.fillStyle=duneSh;g.beginPath();g.moveTo(76,200);g.lineTo(80,158);g.lineTo(88,158);g.lineTo(92,200);g.closePath();g.fill();
+  g.fillStyle=dune;g.fillRect(104,178,30,22);
+  // far dune band
+  g.beginPath();g.moveTo(0,202);g.quadraticCurveTo(160,188,320,200);g.quadraticCurveTo(460,210,W,196);
+  g.lineTo(W,330);g.lineTo(0,330);g.closePath();g.fillStyle=dune;g.fill();
+  g.strokeStyle=line;g.lineWidth=1.2;g.stroke();
+  g.beginPath();g.moveTo(0,208);g.quadraticCurveTo(160,194,320,206);g.quadraticCurveTo(460,216,W,202);
+  g.lineTo(W,220);g.quadraticCurveTo(460,234,320,224);g.quadraticCurveTo(160,212,0,226);g.closePath();
+  g.fillStyle=duneSh;g.fill();
+  // mid dune
+  g.beginPath();g.moveTo(0,248);g.quadraticCurveTo(180,226,380,252);g.quadraticCurveTo(480,266,W,256);
+  g.lineTo(W,330);g.lineTo(0,330);g.closePath();g.fillStyle=sand;g.fill();
+  g.strokeStyle=line;g.lineWidth=1.3;g.stroke();
+  g.beginPath();g.moveTo(300,248);g.quadraticCurveTo(430,262,W,250);g.lineTo(W,330);g.lineTo(300,330);g.closePath();
+  g.fillStyle=sandSh;g.fill();
+  // near dune
+  g.beginPath();g.moveTo(0,296);g.quadraticCurveTo(130,282,270,304);g.lineTo(W,290);g.lineTo(W,330);g.lineTo(0,330);g.closePath();
+  g.fillStyle=fg;g.fill();g.strokeStyle=line;g.lineWidth=1.4;g.stroke();
+  g.beginPath();g.moveTo(0,310);g.quadraticCurveTo(130,298,270,318);g.lineTo(W,304);g.lineTo(W,330);g.lineTo(0,330);g.closePath();
+  g.fillStyle=fgSh;g.fill();
+  // cracked ink strokes
+  g.strokeStyle="rgba(37,17,20,0.7)";g.lineWidth=0.9;
+  for(let i=0;i<8;i++){const x=24+i*30;g.beginPath();g.moveTo(x,326);
+    g.quadraticCurveTo(x+6,316,x-3,306);g.stroke()}
+  // kneeling figure for scale (navy flat)
+  g.fillStyle=navy;
+  g.beginPath();g.moveTo(88,306);g.lineTo(93,286);g.lineTo(103,280);g.lineTo(111,288);g.lineTo(118,306);g.closePath();g.fill();
+  g.beginPath();g.arc(101,274,7,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1.1;g.stroke();
+  // ================= the judge, monumental, cropped by the frame =================
+  const bx=326;
+  // robe: broad shoulders, flared to the bottom edge
+  g.beginPath();g.moveTo(bx-48,106);g.lineTo(bx+48,106);g.lineTo(bx+70,330);g.lineTo(bx-70,330);g.closePath();
+  g.fillStyle=navy;g.fill();g.strokeStyle=line;g.lineWidth=1.6;g.stroke();
+  // hard shadow half (cell shading)
+  g.beginPath();g.moveTo(bx+4,106);g.lineTo(bx+48,106);g.lineTo(bx+70,330);g.lineTo(bx+18,330);g.closePath();
+  g.fillStyle="#1B2130";g.fill();
+  // robe folds: thin ink lines
+  g.strokeStyle="rgba(37,17,20,0.55)";g.lineWidth=0.9;
+  [-30,-12,10,30].forEach(d=>{g.beginPath();g.moveTo(bx+d,140);g.lineTo(bx+d*1.35,330);g.stroke()});
+  // cream rim on the lit contour
+  g.strokeStyle="rgba(199,201,202,0.9)";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(bx-48,110);g.lineTo(bx-70,328);g.stroke();
+  // usekh collar: concentric bands, not a ladder
+  g.save();
+  g.beginPath();g.arc(bx,92,62,Math.PI*0.16,Math.PI*0.84);
+  g.arc(bx,92,32,Math.PI*0.84,Math.PI*0.16,true);g.closePath();
+  g.fillStyle=gold;g.fill();g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.strokeStyle=red;g.lineWidth=5;g.beginPath();g.arc(bx,92,55,Math.PI*0.20,Math.PI*0.80);g.stroke();
+  g.strokeStyle=cream;g.lineWidth=3.5;g.beginPath();g.arc(bx,92,47,Math.PI*0.22,Math.PI*0.78);g.stroke();
+  g.strokeStyle=navy;g.lineWidth=3;g.beginPath();g.arc(bx,92,40,Math.PI*0.24,Math.PI*0.76);g.stroke();
+  g.restore();
+  // red sash under the collar
+  g.beginPath();g.moveTo(bx-30,140);g.lineTo(bx+30,140);g.lineTo(bx+32,160);g.lineTo(bx-32,160);g.closePath();
+  g.fillStyle=red;g.fill();g.strokeStyle=line;g.lineWidth=1.3;g.stroke();
+  // left arm reaching out to hold the staff
+  g.beginPath();g.moveTo(bx-40,120);g.lineTo(bx-54,132);g.lineTo(214,160);g.lineTo(212,180);g.lineTo(bx-46,158);g.closePath();
+  g.fillStyle=navy;g.fill();g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.beginPath();g.moveTo(bx-40,120);g.lineTo(bx-28,124);g.lineTo(bx-38,154);g.lineTo(bx-54,146);g.closePath();
+  g.fillStyle=navyLit;g.fill();
+  // hand
+  g.fillStyle=bronze;g.beginPath();g.ellipse(214,170,9,10,0,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1.2;g.stroke();
+  // neck
+  g.fillStyle=bronze;g.beginPath();g.moveTo(bx-12,100);g.lineTo(bx+12,100);g.lineTo(bx+10,78);g.lineTo(bx-10,78);g.closePath();g.fill();
+  g.strokeStyle=line;g.lineWidth=1.4;g.stroke();
+  // nemes hood: cream, small, stripes only on the lappet
+  g.beginPath();g.moveTo(bx-20,56);g.quadraticCurveTo(bx-4,26,bx+24,40);g.lineTo(bx+30,104);
+  g.lineTo(bx+16,110);g.lineTo(bx+12,74);g.lineTo(bx-14,70);g.lineTo(bx-24,96);g.closePath();
+  g.fillStyle=cream;g.fill();g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.save();g.beginPath();g.moveTo(bx-20,56);g.quadraticCurveTo(bx-4,26,bx+24,40);g.lineTo(bx+30,104);
+  g.lineTo(bx+16,110);g.lineTo(bx+12,74);g.lineTo(bx-14,70);g.lineTo(bx-24,96);g.closePath();g.clip();
+  g.strokeStyle=navy;g.lineWidth=3;
+  for(let i=0;i<3;i++){g.beginPath();g.moveTo(bx+12+i*6,40);g.lineTo(bx+12+i*6,112);g.stroke()}
+  g.restore();
+  // gold headband
+  g.strokeStyle=gold;g.lineWidth=3.4;g.beginPath();g.moveTo(bx-20,58);g.quadraticCurveTo(bx-2,34,bx+22,44);g.stroke();
+  // cream ruff under the head
+  g.strokeStyle=cream;g.lineWidth=6;g.lineCap="round";
+  g.beginPath();g.moveTo(bx-18,88);g.quadraticCurveTo(bx-2,98,bx+14,88);g.stroke();
+  // head: ibis profile facing left, long thin beak
+  g.beginPath();g.ellipse(bx-4,64,15,18,0,0,7);g.fillStyle="#8A6A55";g.fill();
+  g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.save();g.beginPath();g.ellipse(bx-4,64,15,18,0,0,7);g.clip();
+  g.fillStyle="#4A3230";g.fillRect(bx+2,42,20,46);g.restore();
+  g.beginPath();g.moveTo(bx-13,59);g.quadraticCurveTo(bx-40,66,bx-35,94);
+  g.quadraticCurveTo(bx-29,76,bx-10,72);g.closePath();
+  g.fillStyle="#2C1E22";g.fill();g.strokeStyle=line;g.lineWidth=1.3;g.stroke();
+  g.strokeStyle="rgba(192,138,62,0.75)";g.lineWidth=1;
+  g.beginPath();g.moveTo(bx-13,60);g.quadraticCurveTo(bx-38,67,bx-34,90);g.stroke();
+  g.fillStyle=line;g.beginPath();g.arc(bx-22,70,1.3,0,7);g.fill();
+  g.strokeStyle="rgba(199,201,202,0.35)";g.lineWidth=0.9;
+  g.beginPath();g.moveTo(bx-18,62);g.quadraticCurveTo(bx-38,70,bx-37,88);g.stroke();
+  // eye
+  g.fillStyle=cream;g.beginPath();g.ellipse(bx-8,56,6,5,0,0,7);g.fill();
+  g.fillStyle=line;g.beginPath();g.arc(bx-9,56,2.4,0,7);g.fill();
+  g.fillStyle="#FFFFFF";g.beginPath();g.arc(bx-10.5,54.5,1,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1;g.beginPath();g.moveTo(bx-14,48);g.lineTo(bx-2,50);g.stroke();
+
+  // ================= gold scales =================
+  const sx=198;
+  g.strokeStyle=gold;g.lineWidth=4;
+  g.beginPath();g.moveTo(sx,52);g.lineTo(sx,250);g.stroke();
+  g.strokeStyle=line;g.lineWidth=0.9;
+  g.beginPath();g.moveTo(sx,52);g.lineTo(sx,250);g.stroke();
+  g.fillStyle=gold;g.beginPath();g.arc(sx,50,8,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1.1;g.stroke();
+  g.strokeStyle=gold;g.lineWidth=2.6;
+  g.beginPath();g.moveTo(sx-58,84);g.lineTo(sx+46,74);g.stroke();
+  g.strokeStyle=line;g.lineWidth=0.8;g.beginPath();g.moveTo(sx-58,84);g.lineTo(sx+46,74);g.stroke();
+  // pans (left lower = heavier)
+  [[-58,84,64],[46,74,52]].forEach(p=>{
+    const px=sx+p[0],top=p[1],len=p[2];
+    g.strokeStyle=gold;g.lineWidth=1.2;
+    g.beginPath();g.moveTo(px,top);g.lineTo(px-17,top+len);g.stroke();
+    g.beginPath();g.moveTo(px,top);g.lineTo(px+17,top+len);g.stroke();
+    g.beginPath();g.moveTo(px-17,top+len);g.lineTo(px+17,top+len);g.stroke();
+    g.beginPath();g.ellipse(px,top+len+2,18,6,0,0,7);g.fillStyle=gold;g.fill();
+    g.strokeStyle=line;g.lineWidth=1.1;g.stroke();
+  });
+  // heart on the lower pan
+  g.fillStyle=red;
+  g.beginPath();g.moveTo(sx-58,140);g.bezierCurveTo(sx-74,128,sx-66,112,sx-58,122);
+  g.bezierCurveTo(sx-50,112,sx-42,128,sx-58,140);g.fill();
+  g.strokeStyle=line;g.lineWidth=1;g.stroke();
+  // feather on the higher pan
+  g.strokeStyle=cream;g.lineWidth=2.6;
+  g.beginPath();g.moveTo(sx+46,80);g.lineTo(sx+46,120);g.stroke();
+  g.lineWidth=1.3;
+  for(let i=0;i<7;i++){g.beginPath();g.moveTo(sx+46,86+i*5);g.lineTo(sx+55,82+i*5);g.stroke();
+    g.beginPath();g.moveTo(sx+46,86+i*5);g.lineTo(sx+37,82+i*5);g.stroke()}
+  // thin ink accents in the sky
+  g.strokeStyle="rgba(37,17,20,0.30)";g.lineWidth=0.8;
+  g.beginPath();g.moveTo(0,150);g.quadraticCurveTo(110,142,220,150);g.stroke();
+  g.beginPath();g.moveTo(320,120);g.quadraticCurveTo(400,112,470,120);g.stroke();
+  // two distant birds
+  g.strokeStyle="rgba(37,17,20,0.45)";g.lineWidth=1.1;
+  [[120,74],[146,64]].forEach(p=>{g.beginPath();g.moveTo(p[0]-6,p[1]);g.quadraticCurveTo(p[0],p[1]-4,p[0]+6,p[1]);g.stroke()});
+}
+/* ---- hero ---- */
+(function(){
+  const cv=document.getElementById("hero");const g=cv.getContext("2d");
+  g.setTransform(2,0,0,2,0,0);
+  const wrap={width:W*2,height:H*2,getContext:()=>g};
+  drawEgyptianAnime(wrap);
+})();
+/* ---- thumbs: same rules, smaller ---- */
+function thumbBase(g,w,h){
+  const sky=g.createLinearGradient(0,0,0,h*0.66);
+  sky.addColorStop(0,"#CBE0EE");sky.addColorStop(1,"#B0D1E4");
+  g.fillStyle=sky;g.fillRect(0,0,w,h);
+  g.lineJoin="round";g.lineCap="round";
+}
+function dunes(g,w,h,hor){
+  g.fillStyle="#BB7854";g.beginPath();g.moveTo(0,hor);g.quadraticCurveTo(w*0.5,hor-10,w,hor-2);
+  g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();
+  g.strokeStyle="#251114";g.lineWidth=1.1;g.stroke();
+  g.fillStyle="#844731";g.beginPath();g.moveTo(0,hor+6);g.quadraticCurveTo(w*0.5,hor-4,w,hor+4);
+  g.lineTo(w,hor+18);g.quadraticCurveTo(w*0.5,hor+8,0,hor+20);g.closePath();g.fill();
+  g.fillStyle="#CEAD88";g.beginPath();g.moveTo(0,hor+42);g.quadraticCurveTo(w*0.55,hor+28,w,hor+40);
+  g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();g.strokeStyle="#251114";g.lineWidth=1.2;g.stroke();
+  g.fillStyle="#B27D5A";g.beginPath();g.moveTo(w*0.55,hor+34);g.quadraticCurveTo(w*0.8,hor+40,w,hor+38);
+  g.lineTo(w,h);g.lineTo(w*0.55,h);g.closePath();g.fill();
+  g.fillStyle="#A66748";g.beginPath();g.moveTo(0,h*0.86);g.quadraticCurveTo(w*0.4,h*0.82,w,h*0.88);
+  g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();g.strokeStyle="#251114";g.lineWidth=1.2;g.stroke();
+}
+(function(){
+  const g=document.getElementById("t1").getContext("2d");const w=180,h=110;
+  g.setTransform(2,0,0,2,0,0);
+  thumbBase(g,w,h);dunes(g,w,h,64);
+  // two facing silhouettes
+  g.fillStyle="#262C3E";g.strokeStyle="#251114";g.lineWidth=1.2;
+  g.beginPath();g.moveTo(52,96);g.lineTo(55,72);g.lineTo(62,68);g.lineTo(68,74);g.lineTo(72,96);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.arc(61,64,6,0,7);g.fill();g.stroke();
+  g.fillStyle="#561B17";
+  g.beginPath();g.moveTo(108,96);g.lineTo(104,70);g.lineTo(116,62);g.lineTo(128,72);g.lineTo(126,96);g.closePath();g.fill();g.stroke();
+  g.fillStyle="#6C4D46";g.beginPath();g.arc(116,58,6,0,7);g.fill();g.stroke();
+  g.fillStyle="#C7C9CA";g.beginPath();g.moveTo(110,54);g.quadraticCurveTo(116,46,124,54);g.lineTo(122,60);g.lineTo(112,60);g.closePath();g.fill();
+  // sun
+  g.fillStyle="#EBD7AC";g.beginPath();g.arc(150,26,10,0,7);g.fill();
+  g.strokeStyle="rgba(37,17,20,.5)";g.lineWidth=0.8;g.stroke();
+})();
+(function(){
+  const g=document.getElementById("t2").getContext("2d");const w=180,h=110;
+  g.setTransform(2,0,0,2,0,0);
+  thumbBase(g,w,h);dunes(g,w,h,88);
+  const sx=90;
+  g.strokeStyle="#C08A3E";g.lineWidth=3;g.beginPath();g.moveTo(sx,18);g.lineTo(sx,96);g.stroke();
+  g.strokeStyle="#251114";g.lineWidth=0.8;g.beginPath();g.moveTo(sx,18);g.lineTo(sx,96);g.stroke();
+  g.fillStyle="#C08A3E";g.beginPath();g.arc(sx,16,5,0,7);g.fill();g.strokeStyle="#251114";g.lineWidth=1;g.stroke();
+  g.strokeStyle="#C08A3E";g.lineWidth=2;g.beginPath();g.moveTo(sx-34,32);g.lineTo(sx+34,28);g.stroke();
+  [[-34,32,26],[34,28,20]].forEach(p=>{const px=sx+p[0],top=p[1],len=p[2];
+    g.strokeStyle="#C08A3E";g.lineWidth=1;
+    g.beginPath();g.moveTo(px,top);g.lineTo(px-10,top+len);g.stroke();
+    g.beginPath();g.moveTo(px,top);g.lineTo(px+10,top+len);g.stroke();
+    g.beginPath();g.moveTo(px-10,top+len);g.lineTo(px+10,top+len);g.stroke();
+    g.beginPath();g.ellipse(px,top+len+2,11,4,0,0,7);g.fillStyle="#C08A3E";g.fill();
+    g.strokeStyle="#251114";g.lineWidth=1;g.stroke();});
+  g.fillStyle="#561B17";
+  g.beginPath();g.moveTo(sx-34,62);g.bezierCurveTo(sx-44,54,sx-40,44,sx-34,50);
+  g.bezierCurveTo(sx-28,44,sx-24,54,sx-34,62);g.fill();g.strokeStyle="#251114";g.lineWidth=1;g.stroke();
+  g.strokeStyle="#C7C9CA";g.lineWidth=2;g.beginPath();g.moveTo(sx+34,30);g.lineTo(sx+34,50);g.stroke();
+  g.lineWidth=1;for(let i=0;i<5;i++){g.beginPath();g.moveTo(sx+34,34+i*4);g.lineTo(sx+41,31+i*4);g.stroke();
+    g.beginPath();g.moveTo(sx+34,34+i*4);g.lineTo(sx+27,31+i*4);g.stroke();}
+})();
+(function(){
+  const g=document.getElementById("t3").getContext("2d");const w=180,h=110;
+  g.setTransform(2,0,0,2,0,0);
+  thumbBase(g,w,h);
+  // dusk wash
+  const d=g.createLinearGradient(0,0,0,h);
+  d.addColorStop(0,"rgba(235,215,172,0.55)");d.addColorStop(1,"rgba(187,120,84,0.45)");
+  g.fillStyle=d;g.fillRect(0,0,w,h);
+  dunes(g,w,h,74);
+  // pylon gate
+  g.fillStyle="#844731";g.strokeStyle="#251114";g.lineWidth=1.3;
+  g.beginPath();g.moveTo(56,96);g.lineTo(56,42);g.lineTo(74,34);g.lineTo(92,34);g.lineTo(110,42);g.lineTo(110,96);g.closePath();g.fill();g.stroke();
+  g.fillStyle="#B27D5A";g.fillRect(74,44,18,52);
+  g.strokeStyle="#251114";g.lineWidth=1.1;g.strokeRect(74,44,18,52);
+  g.fillStyle="#262C3E";g.fillRect(78,52,10,44);
+  // figure walking in
+  g.fillStyle="#262C3E";
+  g.beginPath();g.moveTo(126,98);g.lineTo(129,80);g.lineTo(136,76);g.lineTo(142,82);g.lineTo(145,98);g.closePath();g.fill();
+  g.beginPath();g.arc(135,72,5,0,7);g.fill();
+  g.strokeStyle="#251114";g.lineWidth=1;g.stroke();
+})();
+</script>
+</body>
+</html>

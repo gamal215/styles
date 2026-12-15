@@ -146,6 +146,9 @@
 .deep h2{font-size:20px;color:#EEF1E6;letter-spacing:.3px}
 .deep .lead{color:#9AA39C;font-size:12.5px;line-height:1.8;margin-top:6px;max-width:980px}
 .deep .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.deep .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.deep .step{background:#16181C;border:1px solid #262A2E;border-radius:10px;padding:11px 13px;font-size:11.5px;color:#A9B2AB;line-height:1.75}
+.deep .step b{color:#C08A3E;font-weight:700}
 .deep .scene{background:#16181C;border:1px solid #262A2E;border-radius:10px;overflow:hidden}
 .deep .scene canvas{display:block;width:100%;height:auto;border-bottom:1px solid #262A2E}
 .deep .scene .cap{font-size:11.5px;color:#A9B2AB;padding:8px 10px;line-height:1.6}
@@ -214,6 +217,7 @@
 .s72{padding:0;background:#E6E0D4;border:0;border-radius:0}
 .s73{padding:0;background:#0F2A22;border:0;border-radius:0}
 .s74{padding:0;background:#DDD6C9;border:0;border-radius:0}
+.s75{padding:0;background:#B0D1E4;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -245,6 +249,26 @@
     <div><b>حرارة اللون:</b> بارد بعيد، دافي قريب. مفيش رمادي محايد: الغامق بيتلوّن (بنّي أو أزرق) على حسب المنطقة.</div>
     <div><b>UI:</b> شريط داكن شبه شفاف، خط ١px، وأكسنت واحد. صفر تدرّجات، صفر ظلال.</div>
   </div>
+</section>
+
+<section class="deep" id="startframe">
+  <h2>طريقة الشغل: صورة start frame واحدة فيها كل الشيتس</h2>
+  <div class="lead">الكارت «أنمي مصري ٢دي» فوق اتعمل أصلاً بـ٣ برومبتات وصورة واحدة. الطريقة دي هي أرخص وأسرع حاجة نقدر نشتغل بيها، وبتشتغل مع أي ستايل في المكتبة: بدل ما نعمل صورة مرجعية لكل شخصية وكل لوكيشن، نعمل <b>صورة واحدة</b> مجمّع فيها كل الشيتس على نفس البليت — وبعد كده كل لقطة بتستخدمها كـ start frame.</div>
+  <div class="steps">
+    <div class="step"><b>١. الشيت المجمّع</b><br>صورة واحدة ١٦:٩: ٤–٦ شخصيات بأوضاع مختلفة (واقف، ماشي، قريب) + ٢–٣ لوكيشنز، كلهم على نفس البليت ونفس الإضاءة، ومكتوب تحت كل واحد اسمه.</div>
+    <div class="step"><b>٢. ٣ برومبتات بس</b><br>واحد للمشهد، واحد للحركة، واحد للكاميرا. الوصف الثابت (الوش، الهدوم، البليت) موجود في الصورة أصلاً — مش محتاج تكتبه كل مرة.</div>
+    <div class="step"><b>٣. نفس الستارت فريم</b><br>كل لقطة تبدأ من نفس الصورة، والبرومبت بيقول الكاميرا والحركة بس. ده اللي بيمنع إن الوش يتغير من مشهد لمشهد.</div>
+    <div class="step"><b>٤. رجوع للشيت مش صورة جديدة</b><br>لو حصل اختلاف، نرجع للشيت الأصلي ونعيد اللقطة — مش نولّد مرجع جديد، وإلا الشكل بيسيح بعد ٣ لقطات.</div>
+  </div>
+  <table>
+    <tr><th></th><th>الطريقة القديمة (مرجع لكل حاجة)</th><th>صورة واحدة + ٣ برومبتات</th></tr>
+    <tr><td>صور مرجعية</td><td>٨–٢٠ صورة</td><td>١</td></tr>
+    <tr><td>برومبتات لكل لقطة</td><td>وصف كامل كل مرة</td><td>٣ برومبتات للمشهد كله</td></tr>
+    <tr><td>ثبات الوش واللبس</td><td>بيتغير من لقطة للتانية</td><td>ثابت — المرجع واحد</td></tr>
+    <tr><td>الوقت</td><td>ساعة+ لكل مشهد</td><td>دقايق</td></tr>
+    <tr><td>التكلفة</td><td>عدة محاولات لكل لقطة</td><td>محاولة أو اتنين</td></tr>
+  </table>
+  <div class="lead" style="margin-top:12px">قاعدة مهمة: دي <b>طريقة شغل</b>، مش أصول. الشيت بيتعمل بشخصياتنا وبليت مقيس، والستايل بيتكتب كقواعد قابلة للتكرار — مفيش أي أصل من فيلم حد تاني بيتاخد.</div>
 </section>
 
 <div id="toolbox">
@@ -631,7 +655,8 @@ const EXTRA=[
  {id:"iconset",name:"طقم أيقونات (٢٤px)",src:"شيت أيقونات: ٩ أيقونات على شبكة ٢٤، خط ٢px وأطراف مدوّرة، واحدة بس بالأكسنت، وليبل مواصفات مونو — مش من فيديو",meta:"أيقونات: صفحة #FFFFFF، حبر #111827، رمادي #6B7280، شعرية #E5E7EB، أكسنت #0E7C66 — شبكة ٢٤، خط ٢px، أطراف مدوّرة، كل خانة ٦٤px بدايرة شعرية ١px، وأيقونة واحدة بس معبّية بالأكسنت.",sw:["#FFFFFF","#111827","#6B7280","#E5E7EB","#0E7C66"],draw:drawIconSet,shell:"s71"},
  {id:"brandguide",name:"دليل هوية (سبريد)",src:"صفحتين متقابلين: لوجو مارك + وردمارك سيريف على الشمال، بليت ٤ ألوان بأكوادها وخط بثلاث أحجام ومخطط مسافات على اليمين — مش من فيديو",meta:"دليل هوية: مكتب #E6E0D4، ورق #F4F2EC، حبر #101010، براند تيل #1E4B57، دهب #C9A227، رمادي #8A8578 — سبريد ٢٣٤×٢٧٠ لكل صفحة مع ظل كعب في النص، مارك دايرة ٣٢px + مربعين، وردمارك سيريف ٢٤px، ٤ سواتش ٣٤px بأكواد مونو ٥px، وسكيل خط ٢٠/١٠/٧.",sw:["#E6E0D4","#F4F2EC","#101010","#1E4B57","#C9A227","#8A8578"],draw:drawBrandGuide,shell:"s72"},
  {id:"restprofile",name:"بروفايل مطعم (منيو)",src:"صفحة مطعم: طبق مشاوي مرسوم من فوق (رز، سيخين، سلطة، ليمون)، اسم المطعم سيريف، ٤ سطور منيو بنقاط سعر، وفوتر مواعيد — مش من فيديو",meta:"مطعم: أخضر غامق #0F2A22→#0A1D18، كريمي #F3ECDC، دهب #C9A227، رمادي مخضر #8FA79B، أخضر ورق #3E7A5E — طبق دايرة ٧٤px من فوق بظل، سطور منيو ١٠px بأسعار دهبية على الشمال ونقاط ٣/١px، خطوط دهبية ١px تفصل الأقسام.",sw:["#0F2A22","#F3ECDC","#C9A227","#8FA79B","#3E7A5E"],draw:drawRestProfile,shell:"s73"},
- {id:"bizcard",name:"كارت عمل (وجه وضهر)",src:"كارتين على ترابيزة دافية: ضهر تيل بمارك، ووجه كريمي بالاسم والدور والتواصل، مايلين ومتداخلين بظل ناعم — مش من فيديو",meta:"كارت: ترابيزة #DDD6C9، كريمي #FAF6EC، حبر #1A1714، رمادي #8C8478، تيل #1E4B57، دهب #C9A227 — ٢٨٦×١٦٤ (٩٠×٥٤mm)، ميل ‎-٥° و+٣°، شريط تيل ٥px على الحرف، اسم سيريف ١٩px، وظل واحد ١٤–١٦px.",sw:["#DDD6C9","#FAF6EC","#1A1714","#1E4B57","#C9A227"],draw:drawBizCard,shell:"s74"}
+ {id:"bizcard",name:"كارت عمل (وجه وضهر)",src:"كارتين على ترابيزة دافية: ضهر تيل بمارك، ووجه كريمي بالاسم والدور والتواصل، مايلين ومتداخلين بظل ناعم — مش من فيديو",meta:"كارت: ترابيزة #DDD6C9، كريمي #FAF6EC، حبر #1A1714، رمادي #8C8478، تيل #1E4B57، دهب #C9A227 — ٢٨٦×١٦٤ (٩٠×٥٤mm)، ميل ‎-٥° و+٣°، شريط تيل ٥px على الحرف، اسم سيريف ١٩px، وظل واحد ١٤–١٦px.",sw:["#DDD6C9","#FAF6EC","#1A1714","#1E4B57","#C9A227"],draw:drawBizCard,shell:"s74"},
+ {id:"egyptian-anime",name:"أنمي مصري ٢دي (خطوط رفيعة)",src:"من ريل قصير لـ Mohamed Tarek Elattar: أنمي ٢دي بخطوط سودا رفيعة وتلوين مسطح، باليت صحراوي دافي مع تضاد كحلي — دراسة ستايل، مش فن الفيلم الأصلي",meta:"أنمي مصري (مقيس من ٤ كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ غامق #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود ١.٣px على كل حد، تلوين خلاية مسطح (لون + ظل واحد بحافة حادة)، تكوين أفقي عريض زي لوحة، وتفاصيل فرعونية: نمس، ميزان دهب، قلب وريشة.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawEgyptianAnime,shell:"s75"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4678,6 +4703,164 @@ function drawBizCard(cv){
   g.direction="rtl";g.textAlign="right";
   g.fillStyle="rgba(26,23,20,0.55)";g.font="400 7px Tahoma,sans-serif";
   g.fillText("٩٠×٥٤mm · وجه وضهر · ورق ٣٥٠ جرام",W-24,H-16);
+}
+
+function drawEgyptianAnime(cv){
+  const g=cv.getContext("2d");
+  const line="#251114",sand="#CEAD88",sandSh="#B27D5A",dune="#BB7854",duneSh="#844731",
+        fg="#A66748",fgSh="#58281E",sky1="#CBE0EE",sky2="#B0D1E4",navy="#262C3E",navyLit="#3A4358",
+        cream="#C7C9CA",gold="#C08A3E",red="#561B17",bronze="#6C4D46";
+  g.lineJoin="round";g.lineCap="round";
+  // sky
+  const sky=g.createLinearGradient(0,0,0,220);
+  sky.addColorStop(0,sky1);sky.addColorStop(1,sky2);
+  g.fillStyle=sky;g.fillRect(0,0,W,224);
+  // sun disc + thin ink ring
+  g.fillStyle="#EBD7AC";g.beginPath();g.arc(432,58,22,0,7);g.fill();
+  g.strokeStyle="rgba(37,17,20,0.55)";g.lineWidth=0.9;g.stroke();
+  // distant pylon gate + obelisk on the left horizon
+  g.fillStyle=duneSh;
+  g.beginPath();g.moveTo(0,200);g.lineTo(0,168);g.lineTo(26,160);g.lineTo(26,148);g.lineTo(40,148);
+  g.lineTo(40,160);g.lineTo(64,168);g.lineTo(64,200);g.closePath();g.fill();
+  g.strokeStyle="rgba(37,17,20,0.5)";g.lineWidth=0.8;g.stroke();
+  g.fillStyle=duneSh;g.beginPath();g.moveTo(76,200);g.lineTo(80,158);g.lineTo(88,158);g.lineTo(92,200);g.closePath();g.fill();
+  g.fillStyle=dune;g.fillRect(104,178,30,22);
+  // far dune band
+  g.beginPath();g.moveTo(0,202);g.quadraticCurveTo(160,188,320,200);g.quadraticCurveTo(460,210,W,196);
+  g.lineTo(W,330);g.lineTo(0,330);g.closePath();g.fillStyle=dune;g.fill();
+  g.strokeStyle=line;g.lineWidth=1.2;g.stroke();
+  g.beginPath();g.moveTo(0,208);g.quadraticCurveTo(160,194,320,206);g.quadraticCurveTo(460,216,W,202);
+  g.lineTo(W,220);g.quadraticCurveTo(460,234,320,224);g.quadraticCurveTo(160,212,0,226);g.closePath();
+  g.fillStyle=duneSh;g.fill();
+  // mid dune
+  g.beginPath();g.moveTo(0,248);g.quadraticCurveTo(180,226,380,252);g.quadraticCurveTo(480,266,W,256);
+  g.lineTo(W,330);g.lineTo(0,330);g.closePath();g.fillStyle=sand;g.fill();
+  g.strokeStyle=line;g.lineWidth=1.3;g.stroke();
+  g.beginPath();g.moveTo(300,248);g.quadraticCurveTo(430,262,W,250);g.lineTo(W,330);g.lineTo(300,330);g.closePath();
+  g.fillStyle=sandSh;g.fill();
+  // near dune
+  g.beginPath();g.moveTo(0,296);g.quadraticCurveTo(130,282,270,304);g.lineTo(W,290);g.lineTo(W,330);g.lineTo(0,330);g.closePath();
+  g.fillStyle=fg;g.fill();g.strokeStyle=line;g.lineWidth=1.4;g.stroke();
+  g.beginPath();g.moveTo(0,310);g.quadraticCurveTo(130,298,270,318);g.lineTo(W,304);g.lineTo(W,330);g.lineTo(0,330);g.closePath();
+  g.fillStyle=fgSh;g.fill();
+  // cracked ink strokes
+  g.strokeStyle="rgba(37,17,20,0.7)";g.lineWidth=0.9;
+  for(let i=0;i<8;i++){const x=24+i*30;g.beginPath();g.moveTo(x,326);
+    g.quadraticCurveTo(x+6,316,x-3,306);g.stroke()}
+  // kneeling figure for scale (navy flat)
+  g.fillStyle=navy;
+  g.beginPath();g.moveTo(88,306);g.lineTo(93,286);g.lineTo(103,280);g.lineTo(111,288);g.lineTo(118,306);g.closePath();g.fill();
+  g.beginPath();g.arc(101,274,7,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1.1;g.stroke();
+  // ================= the judge, monumental, cropped by the frame =================
+  const bx=326;
+  // robe: broad shoulders, flared to the bottom edge
+  g.beginPath();g.moveTo(bx-48,106);g.lineTo(bx+48,106);g.lineTo(bx+70,330);g.lineTo(bx-70,330);g.closePath();
+  g.fillStyle=navy;g.fill();g.strokeStyle=line;g.lineWidth=1.6;g.stroke();
+  // hard shadow half (cell shading)
+  g.beginPath();g.moveTo(bx+4,106);g.lineTo(bx+48,106);g.lineTo(bx+70,330);g.lineTo(bx+18,330);g.closePath();
+  g.fillStyle="#1B2130";g.fill();
+  // robe folds: thin ink lines
+  g.strokeStyle="rgba(37,17,20,0.55)";g.lineWidth=0.9;
+  [-30,-12,10,30].forEach(d=>{g.beginPath();g.moveTo(bx+d,140);g.lineTo(bx+d*1.35,330);g.stroke()});
+  // cream rim on the lit contour
+  g.strokeStyle="rgba(199,201,202,0.9)";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(bx-48,110);g.lineTo(bx-70,328);g.stroke();
+  // usekh collar: concentric bands, not a ladder
+  g.save();
+  g.beginPath();g.arc(bx,92,62,Math.PI*0.16,Math.PI*0.84);
+  g.arc(bx,92,32,Math.PI*0.84,Math.PI*0.16,true);g.closePath();
+  g.fillStyle=gold;g.fill();g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.strokeStyle=red;g.lineWidth=5;g.beginPath();g.arc(bx,92,55,Math.PI*0.20,Math.PI*0.80);g.stroke();
+  g.strokeStyle=cream;g.lineWidth=3.5;g.beginPath();g.arc(bx,92,47,Math.PI*0.22,Math.PI*0.78);g.stroke();
+  g.strokeStyle=navy;g.lineWidth=3;g.beginPath();g.arc(bx,92,40,Math.PI*0.24,Math.PI*0.76);g.stroke();
+  g.restore();
+  // red sash under the collar
+  g.beginPath();g.moveTo(bx-30,140);g.lineTo(bx+30,140);g.lineTo(bx+32,160);g.lineTo(bx-32,160);g.closePath();
+  g.fillStyle=red;g.fill();g.strokeStyle=line;g.lineWidth=1.3;g.stroke();
+  // left arm reaching out to hold the staff
+  g.beginPath();g.moveTo(bx-40,120);g.lineTo(bx-54,132);g.lineTo(214,160);g.lineTo(212,180);g.lineTo(bx-46,158);g.closePath();
+  g.fillStyle=navy;g.fill();g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.beginPath();g.moveTo(bx-40,120);g.lineTo(bx-28,124);g.lineTo(bx-38,154);g.lineTo(bx-54,146);g.closePath();
+  g.fillStyle=navyLit;g.fill();
+  // hand
+  g.fillStyle=bronze;g.beginPath();g.ellipse(214,170,9,10,0,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1.2;g.stroke();
+  // neck
+  g.fillStyle=bronze;g.beginPath();g.moveTo(bx-12,100);g.lineTo(bx+12,100);g.lineTo(bx+10,78);g.lineTo(bx-10,78);g.closePath();g.fill();
+  g.strokeStyle=line;g.lineWidth=1.4;g.stroke();
+  // nemes hood: cream, small, stripes only on the lappet
+  g.beginPath();g.moveTo(bx-20,56);g.quadraticCurveTo(bx-4,26,bx+24,40);g.lineTo(bx+30,104);
+  g.lineTo(bx+16,110);g.lineTo(bx+12,74);g.lineTo(bx-14,70);g.lineTo(bx-24,96);g.closePath();
+  g.fillStyle=cream;g.fill();g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.save();g.beginPath();g.moveTo(bx-20,56);g.quadraticCurveTo(bx-4,26,bx+24,40);g.lineTo(bx+30,104);
+  g.lineTo(bx+16,110);g.lineTo(bx+12,74);g.lineTo(bx-14,70);g.lineTo(bx-24,96);g.closePath();g.clip();
+  g.strokeStyle=navy;g.lineWidth=3;
+  for(let i=0;i<3;i++){g.beginPath();g.moveTo(bx+12+i*6,40);g.lineTo(bx+12+i*6,112);g.stroke()}
+  g.restore();
+  // gold headband
+  g.strokeStyle=gold;g.lineWidth=3.4;g.beginPath();g.moveTo(bx-20,58);g.quadraticCurveTo(bx-2,34,bx+22,44);g.stroke();
+  // cream ruff under the head
+  g.strokeStyle=cream;g.lineWidth=6;g.lineCap="round";
+  g.beginPath();g.moveTo(bx-18,88);g.quadraticCurveTo(bx-2,98,bx+14,88);g.stroke();
+  // head: ibis profile facing left, long thin beak
+  g.beginPath();g.ellipse(bx-4,64,15,18,0,0,7);g.fillStyle="#8A6A55";g.fill();
+  g.strokeStyle=line;g.lineWidth=1.5;g.stroke();
+  g.save();g.beginPath();g.ellipse(bx-4,64,15,18,0,0,7);g.clip();
+  g.fillStyle="#4A3230";g.fillRect(bx+2,42,20,46);g.restore();
+  g.beginPath();g.moveTo(bx-13,59);g.quadraticCurveTo(bx-40,66,bx-35,94);
+  g.quadraticCurveTo(bx-29,76,bx-10,72);g.closePath();
+  g.fillStyle="#2C1E22";g.fill();g.strokeStyle=line;g.lineWidth=1.3;g.stroke();
+  g.strokeStyle="rgba(192,138,62,0.75)";g.lineWidth=1;
+  g.beginPath();g.moveTo(bx-13,60);g.quadraticCurveTo(bx-38,67,bx-34,90);g.stroke();
+  g.fillStyle=line;g.beginPath();g.arc(bx-22,70,1.3,0,7);g.fill();
+  g.strokeStyle="rgba(199,201,202,0.35)";g.lineWidth=0.9;
+  g.beginPath();g.moveTo(bx-18,62);g.quadraticCurveTo(bx-38,70,bx-37,88);g.stroke();
+  // eye
+  g.fillStyle=cream;g.beginPath();g.ellipse(bx-8,56,6,5,0,0,7);g.fill();
+  g.fillStyle=line;g.beginPath();g.arc(bx-9,56,2.4,0,7);g.fill();
+  g.fillStyle="#FFFFFF";g.beginPath();g.arc(bx-10.5,54.5,1,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1;g.beginPath();g.moveTo(bx-14,48);g.lineTo(bx-2,50);g.stroke();
+
+  // ================= gold scales =================
+  const sx=198;
+  g.strokeStyle=gold;g.lineWidth=4;
+  g.beginPath();g.moveTo(sx,52);g.lineTo(sx,250);g.stroke();
+  g.strokeStyle=line;g.lineWidth=0.9;
+  g.beginPath();g.moveTo(sx,52);g.lineTo(sx,250);g.stroke();
+  g.fillStyle=gold;g.beginPath();g.arc(sx,50,8,0,7);g.fill();
+  g.strokeStyle=line;g.lineWidth=1.1;g.stroke();
+  g.strokeStyle=gold;g.lineWidth=2.6;
+  g.beginPath();g.moveTo(sx-58,84);g.lineTo(sx+46,74);g.stroke();
+  g.strokeStyle=line;g.lineWidth=0.8;g.beginPath();g.moveTo(sx-58,84);g.lineTo(sx+46,74);g.stroke();
+  // pans (left lower = heavier)
+  [[-58,84,64],[46,74,52]].forEach(p=>{
+    const px=sx+p[0],top=p[1],len=p[2];
+    g.strokeStyle=gold;g.lineWidth=1.2;
+    g.beginPath();g.moveTo(px,top);g.lineTo(px-17,top+len);g.stroke();
+    g.beginPath();g.moveTo(px,top);g.lineTo(px+17,top+len);g.stroke();
+    g.beginPath();g.moveTo(px-17,top+len);g.lineTo(px+17,top+len);g.stroke();
+    g.beginPath();g.ellipse(px,top+len+2,18,6,0,0,7);g.fillStyle=gold;g.fill();
+    g.strokeStyle=line;g.lineWidth=1.1;g.stroke();
+  });
+  // heart on the lower pan
+  g.fillStyle=red;
+  g.beginPath();g.moveTo(sx-58,140);g.bezierCurveTo(sx-74,128,sx-66,112,sx-58,122);
+  g.bezierCurveTo(sx-50,112,sx-42,128,sx-58,140);g.fill();
+  g.strokeStyle=line;g.lineWidth=1;g.stroke();
+  // feather on the higher pan
+  g.strokeStyle=cream;g.lineWidth=2.6;
+  g.beginPath();g.moveTo(sx+46,80);g.lineTo(sx+46,120);g.stroke();
+  g.lineWidth=1.3;
+  for(let i=0;i<7;i++){g.beginPath();g.moveTo(sx+46,86+i*5);g.lineTo(sx+55,82+i*5);g.stroke();
+    g.beginPath();g.moveTo(sx+46,86+i*5);g.lineTo(sx+37,82+i*5);g.stroke()}
+  // thin ink accents in the sky
+  g.strokeStyle="rgba(37,17,20,0.30)";g.lineWidth=0.8;
+  g.beginPath();g.moveTo(0,150);g.quadraticCurveTo(110,142,220,150);g.stroke();
+  g.beginPath();g.moveTo(320,120);g.quadraticCurveTo(400,112,470,120);g.stroke();
+  // two distant birds
+  g.strokeStyle="rgba(37,17,20,0.45)";g.lineWidth=1.1;
+  [[120,74],[146,64]].forEach(p=>{g.beginPath();g.moveTo(p[0]-6,p[1]);g.quadraticCurveTo(p[0],p[1]-4,p[0]+6,p[1]);g.stroke()});
 }
 
 const grid=document.getElementById("grid");
