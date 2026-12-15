@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قواعد العرض — مرجع كل مشروع</title>
+<style>
+  :root{--navy:#1B2130;--ink:#141926;--gold:#C08A3E;--sand:#CEAD88;--paper:#F7F1E3;--line:#D8CDB8;--red:#561B17;--ok:#3E7A5E;--bad:#8E3B2E}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:#E8E2D6;font:16px/1.75 Tahoma,system-ui,sans-serif}
+  header{max-width:900px;margin:0 auto;padding:26px 18px 10px}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#A9B2AB}
+  .mark i{width:22px;height:22px;border-radius:50%;background:var(--gold);position:relative;display:block}
+  .mark i:after{content:"";position:absolute;inset:6px;border-radius:2px;background:var(--red)}
+  h1{font-size:30px;line-height:1.3;margin:16px 0 6px;color:#F7F1E3}
+  .lead{margin:0;color:#A9B2AB;font-size:15px;max-width:640px}
+  main{max-width:900px;margin:0 auto;padding:8px 18px 40px}
+  .rule{background:#1F2533;border:1px solid rgba(199,201,202,.14);border-radius:8px;padding:16px 16px 14px;margin:14px 0}
+  .head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .n{background:var(--gold);color:#1B1710;font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  h2{font-size:18px;margin:0;color:#F7F1E3;font-weight:700}
+  .say{margin:6px 0 12px;color:#D6CFC0;font-size:15px}
+  .why{margin:0;color:#8F9899;font-size:13px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 10px}
+  .demo{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0;overflow:hidden;color:var(--navy)}
+  .tag{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 10px}
+  .ok .tag{background:#E4EFE7;color:var(--ok)}
+  .bad .tag{background:#F5E4DF;color:var(--bad)}
+  .stage{padding:12px 12px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative}
+  .num{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .url{font-size:14px;direction:ltr;unicode-bidi:isolate;display:inline-block;background:#EFE7D6;border:1px solid var(--line);border-radius:3px;padding:2px 6px;font-family:ui-monospace,Menlo,monospace}
+  .url.broken{color:var(--bad);text-decoration:line-through}
+  .lbl{font-size:8px;letter-spacing:.3px;color:#6B6F78}
+  .lbl2{font-size:14px;color:var(--navy)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .b{font-size:13px;font-weight:700;padding:12px 14px;border-radius:4px;background:#E4DAC6;color:#3A3226;border:1px solid #CFC2A9}
+  .b.gold{background:var(--gold);color:#1B1710;border-color:#A97426}
+  .b.tiny{padding:2px 5px;font-size:10px}
+  .b.cramped{margin-left:-6px}
+  .foot-demo{background:var(--paper);border-radius:6px;padding:10px;position:relative;min-height:96px}
+  .foot-demo .content{font-size:13px;color:#5C574E;padding-bottom:26px}
+  .cr{font-size:11px;color:#7B7365}
+  .cr.left{position:absolute;left:10px;bottom:8px}
+  .cr.over{position:absolute;right:10px;bottom:6px;background:#EDE4D2;padding:2px 6px;border-radius:3px}
+  .accents{display:flex;gap:8px}
+  .a{flex:1;text-align:center;font-size:13px;font-weight:700;padding:12px 6px;border-radius:4px;color:#fff}
+  .a1{background:var(--gold);color:#1B1710}
+  .a2{background:#3E7A5E}
+  .a3{background:#8E3B2E}
+  .a4{background:#4A5A7A}
+  .note{background:#232A3A;border-right:3px solid var(--gold);padding:12px 14px;border-radius:4px;margin:18px 0 0;font-size:14px;color:#D6CFC0}
+  .note b{color:#F7F1E3}
+  .back{display:inline-block;margin-top:18px;color:#A9B2AB;font-size:13px;text-decoration:none;border-bottom:1px solid rgba(169,178,171,.35);padding-bottom:2px}
+  footer{max-width:900px;margin:0 auto;padding:18px;border-top:1px solid rgba(199,201,202,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#6E7783;font-size:12px}
+  @media(max-width:640px){
+    h1{font-size:24px}
+    .pair{grid-template-columns:1fr}
+    .stage{min-height:84px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><i></i> مكتبة الستايلات</div>
+  <h1>قواعد العرض</h1>
+  <p class="lead">ستة قرارات بتتكرر في كل مشروع. اللي تحت هو الصح، واللي جنبه هو نفس الغلطة اللي بتتكرر.</p>
+</header>
+<main>
+
+  <section class="rule">
+    <div class="head"><span class="n">1</span><h2>الأرقام لاتينية (0-9)</h2></div>
+    <p class="say">أي رقم في الشاشة يتكتب 0-9 لاتيني: العدّادات، النتايج، المسافات، التواريخ، السنوات. نظام واحد في الشاشة كلها.</p>
+    <div class="pair">
+      <div class="demo ok"><div class="tag">صح</div><div class="stage"><span class="num">النتيجة 12 — 7</span><span class="cr">2026</span></div></div>
+      <div class="demo bad"><div class="tag">غلط</div><div class="stage"><span class="num">النتيجة ١٢ — ٧</span><span class="cr">٢٠٢٦</span></div></div>
+    </div>
+    <p class="why">لأن الأرقام العربية-الهندية بتتقري غلط في الألعاب والكروت الصغيرة، وبتكسر أي ترتيب أو مقارنة.</p>
+  </section>
+
+  <section class="rule">
+    <div class="head"><span class="n">2</span><h2>الفوتر: © جمال أيمن 2026</h2></div>
+    <p class="say">سنة لاتينية، أسفل الشمال، وحجم صغير. ومش فوق أي حاجة بتتدوس.</p>
+    <div class="pair">
+      <div class="demo ok"><div class="tag">صح</div><div class="foot-demo"><div class="content">محتوى الشاشة</div><div class="cr left">© جمال أيمن 2026</div></div></div>
+      <div class="demo bad"><div class="tag">غلط</div><div class="foot-demo"><div class="content">محتوى الشاشة <span class="b gold" style="display:inline-block;margin-right:6px">ابدأ</span></div><div class="cr over">© جمال أيمن ٢٠٢٦</div></div></div>
+    </div>
+    <p class="why">الفوتر اللي بيقعد فوق زرار بياكل اللمسة، واللي بياخد نص الشاشة بيبقى هو أول حاجة العين تشوفها.</p>
+  </section>
+
+  <section class="rule">
+    <div class="head"><span class="n">3</span><h2>جوه العربي: الأرقام والكود واللينكات تفضل LTR</h2></div>
+    <p class="say">الرابط، الكود، اسم البراند اللاتيني، والمعرّف بيتقفلوا في عزل اتجاه فبيفضلوا زي ما هما. العربي حواليهم يفضل RTL.</p>
+    <div class="pair">
+      <div class="demo ok"><div class="tag">صح</div><div class="stage"><span style="font-size:14px">افتح <span class="url">github.com/gamal215/styles</span></span></div></div>
+      <div class="demo bad"><div class="tag">غلط</div><div class="stage"><span style="font-size:14px">افتح <span class="url broken">styles/gamal215.github.com</span></span></div></div>
+    </div>
+    <p class="why">من غير العزل، الرابط بيتقلب ويبقى شكله غلط وأصلاً مش بيفتح.</p>
+  </section>
+
+  <section class="rule">
+    <div class="head"><span class="n">4</span><h2>أصغر خط على شاشة 360: 14 للجسم و11 للّيبل</h2></div>
+    <p class="say">مفيش نص تحت 11px على موبايل 360. الليبل الصغير أوي بيتقري كغلطة مطبعية مش كتفصيلة.</p>
+    <div class="pair">
+      <div class="demo ok"><div class="tag">صح</div><div class="stage"><span class="lbl2">المستوى 3</span><span class="cr" style="font-size:11px">مفتوح</span></div></div>
+      <div class="demo bad"><div class="tag">غلط</div><div class="stage"><span class="lbl2" style="font-size:8px">المستوى 3</span><span class="lbl">مفتوح</span></div></div>
+    </div>
+    <p class="why">الخط الصغير بيبان زي بقعة أو حرف زيادة، فالعين بتعديه ومش بتقراه.</p>
+  </section>
+
+  <section class="rule">
+    <div class="head"><span class="n">5</span><h2>مساحة اللمس: 44×44 والفرق 8</h2></div>
+    <p class="say">أي حاجة بتتدوس مساحتها 44×44 على الأقل، وبينها وبين اللي جنبها 8px على الأقل.</p>
+    <div class="pair">
+      <div class="demo ok"><div class="tag">صح</div><div class="stage"><div class="btns"><span class="b gold">ابدأ</span><span class="b">إعدادات</span></div></div></div>
+      <div class="demo bad"><div class="tag">غلط</div><div class="stage"><div class="btns"><span class="b gold tiny">ابدأ</span><span class="b tiny cramped">إعدادات</span><span class="b tiny cramped">مشاركة</span></div></div></div>
+    </div>
+    <p class="why">الزرار الصغير الملزوق بيخلي الإيد تدوس الغلط، والغلطة دي مش بترجع.</p>
+  </section>
+
+  <section class="rule">
+    <div class="head"><span class="n">6</span><h2>أكسنت واحد لكل شاشة</h2></div>
+    <p class="say">لون أكسنت واحد + رمادي الباليت. الأكسنت بيتحط على الحاجة الوحيدة اللي عايز الناس تدوسها.</p>
+    <div class="pair">
+      <div class="demo ok"><div class="tag">صح</div><div class="stage"><div class="accents"><span class="a a1">ابدأ</span><span class="a" style="background:#E4DAC6;color:#3A3226">إعدادات</span><span class="a" style="background:#E4DAC6;color:#3A3226">حول</span></div></div></div>
+      <div class="demo bad"><div class="tag">غلط</div><div class="stage"><div class="accents"><span class="a a2">ابدأ</span><span class="a a3">إعدادات</span><span class="a a4">حول</span></div></div></div>
+    </div>
+    <p class="why">لما كل حاجة ملونة، مفيش حاجة بتقول «دوس هنا»، والعين بتقف.</p>
+  </section>
+
+  <p class="note"><b>الترتيب:</b> أي مشروع جديد يبدأ من الصفحة دي قبل أول شاشة. القواعد ستة، والقرار واحد: لو حاجة مش عارف تتقري ولا لأ، صغّر الشاشة لـ360 وشوف.</p>
+  <a class="back" href="./">رجوع لمكتبة الستايلات</a>
+</main>
+<footer><span>قواعد عرض موحّدة لكل المشاريع</span><span>© جمال أيمن 2026</span></footer>
+</body>
+</html>
