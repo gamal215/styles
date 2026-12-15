@@ -206,6 +206,9 @@
 .s64{padding:0;background:#F4F1EA;border:0;border-radius:0}
 .s65{padding:0;background:#101018;border:0;border-radius:0}
 .s66{padding:0;background:#FFFFFF;border:0;border-radius:0}
+.s67{padding:0;background:#A6AFB4;border:0;border-radius:0}
+.s68{padding:0;background:#2B3040;border:0;border-radius:0}
+.s69{padding:0;background:#050B16;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -615,7 +618,10 @@ const EXTRA=[
  {id:"certificate",name:"شهادة تقدير",src:"شهادة A4 أفقي: إطار مزدوج دهبي، زخارف أركان، اسم بسيريف كبير، ختم دهب بشريط، وخطين توقيع",meta:"شهادة: ورق #FBF7EE، حبر #2B2419، دهب #B08A3E، رمادي دافي #7A6E58 — إطار ٢px عند ١٤px + ٠.٧px عند ٢٣px، تايتل ١٥px بحرف متباعد، اسم ٣٠px سيريف، ختم ٢٦px بحلقتين ونجمة ٨ أضلاع، خطين توقيع ١٢٠px.",sw:["#FBF7EE","#2B2419","#B08A3E","#7A6E58"],draw:drawCertificate,shell:"s63"},
  {id:"workshop",name:"ملصق ورشة (شبكة سويسرية)",src:"ملصق ورشة بشبكة سويسرية: بلوك أحمر على الشمال بكلمة مدوّرة، عنوان تقيل على اليمين، ٣ نقاط، وباند أسود بالتاريخ والسعر",meta:"ورشة: ورق #F4F1EA، حبر #161512، أحمر #E8543F، رمادي #6E6A60 — بلوك ١٩٦px، كلمة مدوّرة ٣٠px، عنوان ٢٥px على سطرين، ٣ بوليتس ٨px كل ١٨px، باند ٣١٨×٦٢، ودايرتين على الحرف.",sw:["#F4F1EA","#161512","#E8543F","#6E6A60"],draw:drawWorkshop,shell:"s64"},
  {id:"wallpaper",name:"خلفية سطح مكتب (حلقات)",src:"خلفية ١٦:٩: حلقات بنفسجي متحدة المركز على أسود مزرق، قوس دافي واحد وقوس سماوي، ونقط خفيفة — من غير صور",meta:"خلفية: أسود #101018، بنفسجي #6C5CE7، سماوي #00D2FF، دافي #FF9F5A — ١٦ حلقة من ١٧px لـ٢٧٢px بشفافية بتنزل من ٣٤٪، قوس دافي ١.٨px وقوس سماوي ١.٢px، نقط كل ١٤px بـ٥٪.",sw:["#101018","#6C5CE7","#00D2FF","#FF9F5A"],draw:drawWallpaper,shell:"s65"},
- {id:"product",name:"صفحة هبوط لمنتج",src:"صفحة ويب أفقية: نافبار، هيرو بمنتج مرسوم (سماعة)، عنوان وسعر وزرار، صف مواصفات تحت",meta:"منتج: صفحة #FFFFFF، حبر #14161A، رمادي #6B7280، لاين #E8EAED، أكسنت أزرق #2F6BFF، رمادي فاتح #F7F8FA — نافبار ٣٠px، عنوان ٢٦px على سطرين، زرار ١١٨×٢٨، سماعة من قوس ١١px + كابين ٢٦×٥٢، وشريط مواصفات ٥٠px.",sw:["#FFFFFF","#14161A","#6B7280","#2F6BFF","#F7F8FA"],draw:drawProduct,shell:"s66"}
+ {id:"product",name:"صفحة هبوط لمنتج",src:"صفحة ويب أفقية: نافبار، هيرو بمنتج مرسوم (سماعة)، عنوان وسعر وزرار، صف مواصفات تحت",meta:"منتج: صفحة #FFFFFF، حبر #14161A، رمادي #6B7280، لاين #E8EAED، أكسنت أزرق #2F6BFF، رمادي فاتح #F7F8FA — نافبار ٣٠px، عنوان ٢٦px على سطرين، زرار ١١٨×٢٨، سماعة من قوس ١١px + كابين ٢٦×٥٢، وشريط مواصفات ٥٠px.",sw:["#FFFFFF","#14161A","#6B7280","#2F6BFF","#F7F8FA"],draw:drawProduct,shell:"s66"},
+ {id:"meadow",name:"مرج نهار (3D دافئ) — دراسة",src:"من كادر لعبة 3D: مرج شمس، برج كهربا، قلعة على تلة، نهر، وبطل برداء أحمر — دراسة ستايل، مش فن اللعبة الأصلية",meta:"مرج: سما #D5DBD7→#B3BBC0، تلال #9BA35F و#6E7A50، مية #8FC0C6→#4C8792، أكسنت واحد أحمر #9B2E31 (الرداء)، قش #C8B24A — ٣ باندات عمق (سما/تلة/مية)، ضوء نهار ناعم من فوق يمين + هالة شمس، تفاصيل منخفضة، كاميرا تالت شخص واسعة.",sw:["#D5DBD7","#B3BBC0","#9BA35F","#6E7A50","#8FC0C6","#4C8792","#9B2E31"],draw:drawMeadow,shell:"s67"},
+ {id:"sakura",name:"شارع كريز (3D ياباني) — دراسة",src:"من كادر لعبة 3D: شارع ياباني بشجر كريز كثيف، لافتات، شخصية من ضهرها، وعمق مدينة — دراسة ستايل، مش فن اللعبة الأصلية",meta:"كريز: سما #4FA8F5، ورد #F2D6E6/#DFAECB/#C98CAE/#B0708F، مباني #767F9C/#3A4054، أسفلت #8F8D96، أكسنت أحمر #C8342E — پيرسبكتيف نقطة واحدة، الورد بياخد ~٤٠٪ من الكادر، ضوء نهار مباشر من فوق.",sw:["#4FA8F5","#F2D6E6","#DFAECB","#C98CAE","#767F9C","#3A4054","#C8342E"],draw:drawSakura,shell:"s68"},
+ {id:"neonracer",name:"سباق نيون ليلي (3D) — دراسة",src:"من كادر لعبة 3D: مدينة نيون، أسفلت مبلول بانعكاسات، عربية رياضية من ورا، وHUD سرعة — دراسة ستايل، مش فن اللعبة الأصلية",meta:"نيون: أسود #0B1626→#040A14، مباني #0F1727/#16203A، أسفلت #161E2C، نيون سماوي #22D3EE، ماجنتا #E879F9، أصفر #FDE047، أحمر #FF5A4A — ضوء من الإعلانات بس، انعكاسات رأسية على الأسفلت المبلول، كاميرا مطاردة منخفضة + HUD.",sw:["#0B1626","#040A14","#161E2C","#22D3EE","#E879F9","#FDE047","#FF5A4A"],draw:drawNeonRacer,shell:"s69"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4045,6 +4051,362 @@ function drawProduct(cv){
   g.beginPath();g.moveTo(W-210,H-44);g.lineTo(W-210,H-8);g.moveTo(W-360,H-44);g.lineTo(W-360,H-8);g.stroke();
   g.fillStyle="rgba(20,22,26,0.30)";g.font="600 5.5px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
   g.fillText("LANDING PAGE / HERO",22,H-14);
+}
+
+function drawMeadow(cv){
+  const g=cv.getContext("2d");
+  const sky1="#D5DBD7",sky2="#B3BBC0",hillL="#9BA35F",hillD="#6E7A50",hillD2="#5B6746",
+        wA="#8FC0C6",wB="#4C8792",cape="#9B2E31",capeL="#C4463F";
+  const sg=g.createLinearGradient(0,0,0,180);
+  sg.addColorStop(0,sky1);sg.addColorStop(1,sky2);
+  g.fillStyle=sg;g.fillRect(0,0,W,190);
+  // sun glow
+  const sun=g.createRadialGradient(452,34,4,452,34,180);
+  sun.addColorStop(0,"rgba(255,244,214,0.55)");sun.addColorStop(1,"rgba(255,244,214,0)");
+  g.fillStyle=sun;g.fillRect(0,0,W,190);
+  // clouds
+  [[110,48,130,26],[300,34,150,22],[430,66,120,18],[210,72,90,14]].forEach(c=>{
+    for(let k=3;k>0;k--){
+      const cg=g.createRadialGradient(c[0],c[1],2,c[0],c[1],c[2]*(k/3));
+      cg.addColorStop(0,"rgba(255,255,255,"+(0.16*k/3)+")");cg.addColorStop(1,"rgba(255,255,255,0)");
+      g.fillStyle=cg;g.beginPath();g.ellipse(c[0],c[1],c[2]*(k/3),c[3]*(k/3),0,0,7);g.fill();
+    }
+  });
+  // far ridge
+  g.fillStyle=hillL;
+  g.beginPath();g.moveTo(0,180);
+  g.bezierCurveTo(120,142,230,170,330,152);
+  g.bezierCurveTo(430,134,510,166,W,152);
+  g.lineTo(W,214);g.lineTo(0,214);g.closePath();g.fill();
+  // sunlit gradient on the ridge
+  const hg=g.createLinearGradient(300,130,520,200);
+  hg.addColorStop(0,"rgba(214,214,150,0.45)");hg.addColorStop(1,"rgba(214,214,150,0)");
+  g.fillStyle=hg;g.fillRect(0,120,W,100);
+  // trees on the ridge
+  [[160,158,9],[196,150,7],[352,150,8],[392,144,6],[330,148,5]].forEach(t=>{
+    g.fillStyle="#55633F";g.beginPath();g.ellipse(t[0],t[1],t[2],t[2]*0.75,0,0,7);g.fill();
+  });
+  // near ridge
+  g.fillStyle=hillD;
+  g.beginPath();g.moveTo(0,198);
+  g.bezierCurveTo(150,176,270,198,390,184);
+  g.bezierCurveTo(470,174,520,192,W,186);
+  g.lineTo(W,216);g.lineTo(0,216);g.closePath();g.fill();
+  g.fillStyle=hillD2;g.fillRect(0,206,W,12);
+  // flower field
+  g.fillStyle="#B3AC58";g.fillRect(0,200,W,16);
+  for(let i=0;i<80;i++){
+    const x=(i*83)%W,y=202+((i*47)%12);
+    g.fillStyle=i%3?"#DCC95A":"#F0E79C";g.fillRect(x,y,2,2);
+  }
+  // castle
+  const cx0=430,cy0=140;
+  g.fillStyle="#6B6656";g.fillRect(cx0,cy0+8,66,18);
+  [[cx0+2,cy0-8,13,18],[cx0+26,cy0-16,15,26],[cx0+50,cy0-4,13,14]].forEach(t=>{
+    g.fillRect(t[0],t[1],t[2],t[3]);
+    g.beginPath();g.moveTo(t[0]-2,t[1]);g.lineTo(t[0]+t[2]/2,t[1]-9);g.lineTo(t[0]+t[2]+2,t[1]);g.closePath();g.fill();
+  });
+  g.fillStyle="rgba(255,238,200,0.35)";g.fillRect(cx0+26,cy0-16,4,26);
+  g.strokeStyle="#6B6656";g.lineWidth=1;g.beginPath();g.moveTo(cx0+33,cy0-16);g.lineTo(cx0+33,cy0-28);g.stroke();
+  g.fillStyle="#9B2E31";g.beginPath();g.moveTo(cx0+33,cy0-28);g.lineTo(cx0+43,cy0-25);g.lineTo(cx0+33,cy0-22);g.closePath();g.fill();
+  // pylon
+  g.strokeStyle="#6E6A62";g.lineWidth=1.5;
+  g.beginPath();g.moveTo(96,208);g.lineTo(118,70);g.moveTo(142,208);g.lineTo(118,70);g.stroke();
+  g.lineWidth=0.7;
+  for(let i=0;i<6;i++){
+    const y1=196-i*22,y2=y1-22;
+    const f=(y)=>((208-y)/138);
+    const xl1=96+(118-96)*f(y1),xr1=142-(142-118)*f(y1);
+    const xl2=96+(118-96)*f(y2),xr2=142-(142-118)*f(y2);
+    g.beginPath();g.moveTo(xl1,y1);g.lineTo(xr2,y2);g.moveTo(xr1,y1);g.lineTo(xl2,y2);g.stroke();
+  }
+  g.lineWidth=1.3;
+  g.beginPath();g.moveTo(86,88);g.lineTo(150,88);g.moveTo(90,106);g.lineTo(146,106);g.stroke();
+  // wires
+  g.strokeStyle="rgba(74,76,72,0.5)";g.lineWidth=0.9;
+  [84,90,96].forEach((y,i)=>{
+    g.beginPath();g.moveTo(118,y);
+    g.quadraticCurveTo(310,y+24+i*5,W,y+8+i*4);g.stroke();
+  });
+  // water
+  const wg=g.createLinearGradient(0,214,0,H);
+  wg.addColorStop(0,wA);wg.addColorStop(0.45,"#6AA3AC");wg.addColorStop(1,wB);
+  g.fillStyle=wg;g.fillRect(0,214,W,H-214);
+  g.fillStyle="rgba(48,78,86,0.35)";g.fillRect(0,214,W,7);
+  g.fillStyle="rgba(90,120,96,0.22)";g.fillRect(0,221,W,20);
+  // specular band under the sun
+  const sp=g.createRadialGradient(430,222,4,430,222,120);
+  sp.addColorStop(0,"rgba(240,255,250,0.30)");sp.addColorStop(1,"rgba(240,255,250,0)");
+  g.fillStyle=sp;g.fillRect(0,214,W,H-214);
+  for(let i=0;i<34;i++){
+    const y=224+((i*11)%94),x=(i*67)%W,w2=22+((i*23)%80);
+    g.fillStyle="rgba(224,250,250,"+(0.08+((i%4)*0.045))+")";
+    g.fillRect(x,y,w2,1.5);
+  }
+  // hero
+  const hx=250,hy=200;
+  g.fillStyle="rgba(60,60,40,0.25)";
+  g.beginPath();g.ellipse(hx,hy+36,20,4,0,0,7);g.fill();
+  // cape (behind): fluttering folds
+  g.fillStyle=cape;
+  g.beginPath();g.moveTo(hx-3,hy+2);
+  g.lineTo(hx-32,hy-8);g.lineTo(hx-50,hy+2);g.lineTo(hx-42,hy+13);
+  g.lineTo(hx-64,hy+17);g.lineTo(hx-36,hy+27);g.lineTo(hx-6,hy+20);
+  g.closePath();g.fill();
+  g.fillStyle=capeL;
+  g.beginPath();g.moveTo(hx-4,hy+4);
+  g.lineTo(hx-30,hy-4);g.lineTo(hx-44,hy+3);g.lineTo(hx-30,hy+10);
+  g.lineTo(hx-46,hy+15);g.lineTo(hx-6,hy+14);g.closePath();g.fill();
+  g.strokeStyle="rgba(60,18,18,0.40)";g.lineWidth=0.8;
+  g.beginPath();g.moveTo(hx-3,hy+2);
+  g.lineTo(hx-32,hy-8);g.lineTo(hx-50,hy+2);g.lineTo(hx-42,hy+13);
+  g.lineTo(hx-64,hy+17);g.lineTo(hx-36,hy+27);g.lineTo(hx-6,hy+20);g.stroke();
+  // body
+  g.fillStyle="#EDE8DC";
+  g.beginPath();g.moveTo(hx-7,hy);g.lineTo(hx+7,hy);g.lineTo(hx+6,hy+21);g.lineTo(hx-6,hy+21);g.closePath();g.fill();
+  g.fillStyle="#C9BFA8";g.fillRect(hx-6,hy+12,12,2);
+  g.fillStyle="#7E7057";g.fillRect(hx-6,hy+20,4,12);g.fillRect(hx+2,hy+20,4,12);
+  // hat + head
+  g.fillStyle="#C8B24A";
+  g.beginPath();g.ellipse(hx,hy-5,15,4.6,0,0,7);g.fill();
+  g.beginPath();g.ellipse(hx,hy-12,8.5,7,0,0,7);g.fill();
+  g.fillStyle="#B29A38";
+  g.beginPath();g.ellipse(hx,hy-5,15,4.6,0,0,Math.PI);g.fill();
+  g.fillStyle="#2E2A26";g.beginPath();g.arc(hx,hy-9,5.2,0,7);g.fill();
+  // cape reflection in the water
+  g.fillStyle="rgba(155,46,49,0.22)";
+  g.beginPath();g.ellipse(hx-30,hy+44,26,5,0,0,7);g.fill();
+  g.fillStyle="rgba(155,46,49,0.12)";
+  g.beginPath();g.ellipse(hx-28,hy+54,18,3.5,0,0,7);g.fill();
+  // birds
+  g.strokeStyle="rgba(70,74,70,0.55)";g.lineWidth=1;
+  [[352,58],[374,48],[396,62]].forEach(b=>{
+    g.beginPath();g.moveTo(b[0]-5,b[1]);g.quadraticCurveTo(b[0],b[1]-4,b[0]+5,b[1]);g.stroke();
+  });
+  g.fillStyle="rgba(50,66,64,0.45)";g.font="600 6px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
+  g.fillText("3D MEADOW / DAYLIGHT",22,H-16);
+  g.textAlign="right";g.direction="rtl";g.font="600 6.5px Tahoma,sans-serif";
+  g.fillText("مرج نهار",W-22,H-16);
+}
+
+function drawSakura(cv){
+  const g=cv.getContext("2d");
+  const vpx=282,vpy=150;
+  const sky="#4FA8F5",p1="#F2D6E6",p2="#DFAECB",p3="#C98CAE",p4="#B0708F",
+        bld1="#767F9C",bld2="#3A4054",road="#8F8D96";
+  g.fillStyle="#232838";g.fillRect(0,0,W,H);
+  // sky wedge
+  g.fillStyle=sky;
+  g.beginPath();g.moveTo(206,0);g.lineTo(364,0);g.lineTo(vpx+14,vpy+46);g.lineTo(vpx-14,vpy+46);g.closePath();g.fill();
+  g.fillStyle="rgba(255,255,255,0.35)";
+  g.beginPath();g.moveTo(vpx-30,vpy+20);g.lineTo(vpx+30,vpy+20);g.lineTo(vpx+14,vpy+46);g.lineTo(vpx-14,vpy+46);g.closePath();g.fill();
+  // buildings
+  g.fillStyle=bld1;
+  g.beginPath();g.moveTo(0,0);g.lineTo(200,0);g.lineTo(vpx-12,vpy);g.lineTo(vpx-28,H);g.lineTo(0,H);g.closePath();g.fill();
+  g.beginPath();g.moveTo(W,0);g.lineTo(372,0);g.lineTo(vpx+12,vpy);g.lineTo(vpx+28,H);g.lineTo(W,H);g.closePath();g.fill();
+  // windows / facade strips
+  g.fillStyle="rgba(255,255,255,0.10)";
+  for(let i=0;i<7;i++){
+    const t=i/7, x0=200-(200-(vpx-12))*t;
+    g.fillRect(0,20+t*40,Math.max(4,x0*0.8),6);
+    g.fillRect(W-Math.max(4,x0*0.8),20+t*40,Math.max(4,x0*0.8),6);
+  }
+  // shop band
+  g.fillStyle=bld2;
+  g.beginPath();g.moveTo(0,H);g.lineTo(vpx-28,H);g.lineTo(vpx-12,vpy+40);g.lineTo(0,vpy+78);g.closePath();g.fill();
+  g.beginPath();g.moveTo(W,H);g.lineTo(vpx+28,H);g.lineTo(vpx+12,vpy+40);g.lineTo(W,vpy+78);g.closePath();g.fill();
+  // road
+  const rg=g.createLinearGradient(0,vpy,0,H);
+  rg.addColorStop(0,"#4E4C58");rg.addColorStop(1,road);
+  g.fillStyle=rg;
+  g.beginPath();g.moveTo(vpx-72,H);g.lineTo(vpx+72,H);g.lineTo(vpx+10,vpy+8);g.lineTo(vpx-10,vpy+8);g.closePath();g.fill();
+  // curbs
+  g.strokeStyle="rgba(40,42,52,0.55)";g.lineWidth=2;
+  g.beginPath();g.moveTo(vpx-72,H);g.lineTo(vpx-10,vpy+8);g.moveTo(vpx+72,H);g.lineTo(vpx+10,vpy+8);g.stroke();
+  // centre line
+  g.strokeStyle="rgba(235,235,240,0.45)";g.lineWidth=2.4;
+  g.beginPath();g.moveTo(vpx,H-6);g.lineTo(vpx,vpy+34);g.stroke();
+  // awning
+  g.fillStyle="#C4644A";
+  g.beginPath();g.moveTo(0,232);g.lineTo(104,246);g.lineTo(104,268);g.lineTo(0,258);g.closePath();g.fill();
+  g.fillStyle="#A94F39";
+  for(let i=0;i<4;i++){g.fillRect(0+i*26,234+i*3.5,12,16)}
+  // sign boxes
+  const sign=(x,y,w,h,c1,c2)=>{
+    g.fillStyle="#F2F3F5";g.fillRect(x,y,w,h);
+    g.fillStyle=c1;g.fillRect(x,y,w,3);
+    g.fillStyle=c2;g.fillRect(x+4,y+6,w-8,2.2);g.fillRect(x+4,y+11,w-8,2.2);
+    g.fillStyle="rgba(0,0,0,0.15)";g.fillRect(x,y+h-2,w,2);
+  };
+  sign(26,146,58,22,"#E2542C","#8C919B");
+  sign(20,184,46,18,"#2F6BFF","#8C919B");
+  sign(456,160,62,24,"#E8B23C","#8C919B");
+  sign(472,198,44,18,"#E2542C","#8C919B");
+  // branches
+  g.strokeStyle="#3A2B2F";g.lineCap="round";
+  g.lineWidth=6;g.beginPath();g.moveTo(56,0);g.quadraticCurveTo(100,66,76,150);g.stroke();
+  g.beginPath();g.moveTo(508,0);g.quadraticCurveTo(468,78,494,158);g.stroke();
+  g.lineWidth=3.4;
+  g.beginPath();g.moveTo(122,16);g.quadraticCurveTo(176,78,152,132);g.stroke();
+  g.beginPath();g.moveTo(440,20);g.quadraticCurveTo(388,84,414,140);g.stroke();
+  g.beginPath();g.moveTo(76,120);g.quadraticCurveTo(110,150,96,176);g.stroke();
+  g.beginPath();g.moveTo(494,130);g.quadraticCurveTo(462,158,474,182);g.stroke();
+  // blossom clusters: overlapping circles per group
+  const group=(x,y,s)=>{
+    const cs=[[0,0,1.0],[0.9,0.3,0.72],[-0.85,0.35,0.66],[0.25,-0.8,0.6],[-0.4,-0.7,0.5],[1.5,0.1,0.42]];
+    cs.forEach((c,i)=>{
+      g.fillStyle=[p1,p2,p3,p2,p1,p4][i];
+      g.beginPath();g.arc(x+c[0]*s,y+c[1]*s,s*c[2],0,7);g.fill();
+    });
+    g.fillStyle="rgba(255,245,250,0.5)";
+    g.beginPath();g.arc(x-s*0.2,y-s*0.3,s*0.34,0,7);g.fill();
+  };
+  [[62,42,40],[128,62,30],[52,116,32],[150,104,26],[186,46,22],[96,176,22],
+   [500,34,42],[442,66,32],[506,116,30],[404,106,24],[378,50,20],[470,180,20],
+   [232,34,26],[330,30,28],[206,86,20],[362,84,20],[280,58,18],[150,146,15],[420,152,15],
+   [24,196,16],[536,214,18]].forEach(c=>group(c[0],c[1],c[2]));
+  // petals in air
+  for(let i=0;i<90;i++){
+    const x=(i*97)%W,y=(i*61)%230;
+    g.fillStyle=i%2?"rgba(250,228,240,0.6)":"rgba(201,140,174,0.5)";
+    g.fillRect(x,y,2,2);
+  }
+  // power lines across the sky gap
+  g.strokeStyle="rgba(40,44,56,0.45)";g.lineWidth=0.8;
+  [70,78,86].forEach((y,i)=>{
+    g.beginPath();g.moveTo(200,y);g.quadraticCurveTo(vpx,y+14+i*4,364,y);g.stroke();
+  });
+  // small warm shop windows
+  g.fillStyle="rgba(255,214,150,0.32)";
+  [[10,246,26,10],[10,264,20,8],[W-36,240,26,10],[W-30,258,20,8],[16,222,18,7],[W-34,216,18,7]].forEach(w=>{
+    g.fillRect(w[0],w[1],w[2],w[3]);
+  });
+  // soft petal shadow on the road
+  g.fillStyle="rgba(120,70,100,0.10)";
+  g.beginPath();g.moveTo(vpx-40,H);g.lineTo(vpx+40,H);g.lineTo(vpx+8,vpy+40);g.lineTo(vpx-8,vpy+40);g.closePath();g.fill();
+  // figure
+  const fx=vpx,fy=274;
+  g.fillStyle="#2A2733";
+  g.beginPath();g.ellipse(fx,fy-30,9,10,0,0,7);g.fill();
+  g.beginPath();g.arc(fx-9,fy-37,4.5,0,7);g.fill();g.beginPath();g.arc(fx+9,fy-37,4.5,0,7);g.fill();
+  g.fillStyle="#C8342E";g.beginPath();g.arc(fx+11,fy-41,4.5,0,7);g.fill();
+  g.fillStyle="#EDE8DE";g.fillRect(fx-8,fy-21,16,15);
+  g.fillStyle="#E2542C";g.fillRect(fx-8,fy-14,16,11);
+  g.fillStyle="rgba(0,0,0,0.18)";g.fillRect(fx-8,fy-14,16,2);
+  g.fillStyle="#3A3644";g.fillRect(fx-7,fy-7,5,10);g.fillRect(fx+2,fy-7,5,10);
+  g.fillStyle="rgba(0,0,0,0.25)";g.beginPath();g.ellipse(fx,fy+4,13,3,0,0,7);g.fill();
+  g.fillStyle="rgba(20,18,26,0.45)";g.font="600 6px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
+  g.fillText("3D SAKURA STREET / NOON",22,H-14);
+  g.textAlign="right";g.direction="rtl";g.font="600 6.5px Tahoma,sans-serif";
+  g.fillText("شارع كريز",W-22,H-14);
+}
+
+function drawNeonRacer(cv){
+  const g=cv.getContext("2d");
+  const vpx=280,vpy=140;
+  const bg1="#0B1626",bg2="#040A14",road="#161E2C";
+  const cy="#22D3EE",mg="#E879F9",yl="#FDE047",rd="#FF5A4A";
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,bg1);bg.addColorStop(1,bg2);
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const blk=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  blk(0,0,152,216,"#0F1727");blk(408,0,152,216,"#0D1524");
+  blk(152,18,58,198,"#16203A");blk(350,12,62,204,"#141C30");
+  blk(210,38,54,178,"#111A2E");blk(300,42,52,174,"#121B2E");
+  // windows hint
+  g.fillStyle="rgba(140,180,255,0.10)";
+  for(let i=0;i<9;i++){g.fillRect(12+(i%3)*10,30+i*18,6,8);g.fillRect(418+(i%3)*10,26+i*18,6,8)}
+  // neon signs
+  const neon=(x,y,w,h,c,a)=>{g.fillStyle=c;g.globalAlpha=a;g.fillRect(x,y,w,h);g.globalAlpha=1};
+  neon(16,50,24,92,cy,0.9);
+  neon(50,94,16,46,yl,0.8);
+  neon(158,58,7,124,mg,0.85);
+  neon(390,52,9,132,cy,0.8);
+  neon(418,86,46,10,mg,0.9);
+  neon(418,108,32,8,yl,0.75);
+  neon(298,68,6,92,"#8AB4FF",0.6);
+  neon(248,50,30,6,"#FFFFFF",0.55);
+  neon(352,150,40,5,mg,0.6);
+  // sign glow
+  [[28,96,cy],[200,120,mg],[440,96,mg],[58,116,yl],[390,120,cy]].forEach(s=>{
+    const gl=g.createRadialGradient(s[0],s[1],2,s[0],s[1],86);
+    gl.addColorStop(0,s[2]+"66");gl.addColorStop(1,"rgba(0,0,0,0)");
+    g.fillStyle=gl;g.fillRect(0,0,W,H);
+  });
+  // road
+  g.fillStyle=road;
+  g.beginPath();g.moveTo(0,H);g.lineTo(vpx-36,vpy);g.lineTo(vpx+36,vpy);g.lineTo(W,H);g.closePath();g.fill();
+  const rg=g.createLinearGradient(0,vpy,0,H);
+  rg.addColorStop(0,"rgba(120,170,220,0.10)");rg.addColorStop(1,"rgba(120,170,220,0)");
+  g.fillStyle=rg;
+  g.beginPath();g.moveTo(vpx-36,vpy);g.lineTo(vpx+36,vpy);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  // wet reflections on the road
+  const refl=(x,c,w2,h2,a)=>{
+    const rr2=parseInt(c.slice(1,3),16),gg2=parseInt(c.slice(3,5),16),bb2=parseInt(c.slice(5,7),16);
+    const lg=g.createLinearGradient(0,vpy+30,0,vpy+30+h2);
+    lg.addColorStop(0,"rgba("+rr2+","+gg2+","+bb2+","+a+")");
+    lg.addColorStop(0.5,"rgba("+rr2+","+gg2+","+bb2+","+(a*0.4)+")");
+    lg.addColorStop(1,"rgba("+rr2+","+gg2+","+bb2+",0)");
+    g.fillStyle=lg;g.fillRect(x,vpy+30,w2,h2);
+  };
+  refl(20,cy,10,120,0.5);refl(50,yl,8,96,0.4);refl(158,mg,8,130,0.42);
+  refl(390,cy,8,124,0.4);refl(420,mg,9,110,0.42);refl(438,yl,8,88,0.36);
+  refl(250,"#FFFFFF",5,70,0.25);
+  // lane dashes
+  g.fillStyle="rgba(240,245,255,0.5)";
+  for(let i=0;i<7;i++){
+    const t=i/7, y=vpy+Math.pow(t,1.7)*(H-vpy), w=1.2+t*7;
+    g.fillRect(vpx-w/2,y,w,4+t*18);
+  }
+  // car
+  const cx=vpx,cyy=248;
+  g.fillStyle="rgba(0,0,0,0.55)";
+  g.beginPath();g.ellipse(cx,cyy+36,80,11,0,0,7);g.fill();
+  g.fillStyle="#B7332A";
+  g.beginPath();
+  g.moveTo(cx-64,cyy+32);g.lineTo(cx-60,cyy+4);g.lineTo(cx-42,cyy-14);
+  g.lineTo(cx+42,cyy-14);g.lineTo(cx+60,cyy+4);g.lineTo(cx+64,cyy+32);
+  g.closePath();g.fill();
+  g.fillStyle="#8E2620";
+  g.beginPath();g.moveTo(cx-42,cyy-14);g.lineTo(cx-31,cyy-33);g.lineTo(cx+31,cyy-33);g.lineTo(cx+42,cyy-14);g.closePath();g.fill();
+  g.fillStyle="#1A2334";
+  g.beginPath();g.moveTo(cx-30,cyy-29);g.lineTo(cx+30,cyy-29);g.lineTo(cx+25,cyy-13);g.lineTo(cx-25,cyy-13);g.closePath();g.fill();
+  g.fillStyle="rgba(140,180,255,0.25)";
+  g.beginPath();g.moveTo(cx-26,cyy-27);g.lineTo(cx-2,cyy-27);g.lineTo(cx-6,cyy-15);g.lineTo(cx-22,cyy-15);g.closePath();g.fill();
+  // spoiler
+  g.fillStyle="#2A2F3C";g.fillRect(cx-48,cyy-40,96,5);
+  g.fillRect(cx-42,cyy-38,5,10);g.fillRect(cx+37,cyy-38,5,10);
+  // wheels
+  g.fillStyle="#0A0D14";g.fillRect(cx-62,cyy+16,12,18);g.fillRect(cx+50,cyy+16,12,18);
+  // bumper + plate
+  g.fillStyle="#7E1F1A";g.fillRect(cx-50,cyy+26,100,7);
+  g.fillStyle="#0E1420";g.fillRect(cx-22,cyy+18,44,9);
+  g.fillStyle="#C9CDD6";g.font="700 5px 'Courier New',monospace";g.textAlign="center";
+  g.fillText("GML-215",cx,cyy+25);
+  // taillights
+  const tl=(x)=>{const gg=g.createRadialGradient(x,cyy+2,1,x,cyy+2,30);
+    gg.addColorStop(0,"rgba(255,90,74,0.9)");gg.addColorStop(1,"rgba(255,90,74,0)");
+    g.fillStyle=gg;g.beginPath();g.arc(x,cyy+2,30,0,7);g.fill();
+    g.fillStyle=rd;g.fillRect(x-18,cyy-3,36,8);
+    g.fillStyle="#FFD3CC";g.fillRect(x-15,cyy,30,3.4);};
+  tl(cx-34);tl(cx+34);
+  // rain
+  g.strokeStyle="rgba(200,220,255,0.10)";g.lineWidth=0.8;
+  for(let i=0;i<50;i++){
+    const x=(i*71)%W,y=(i*43)%H;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+12);g.stroke();
+  }
+  // HUD
+  g.textAlign="right";g.fillStyle="#FFFFFF";g.font="700 20px 'Courier New',monospace";g.direction="ltr";
+  g.fillText("240",W-30,300);
+  g.fillStyle="rgba(255,255,255,0.6)";g.font="600 6px 'Courier New',monospace";
+  g.fillText("KM/H",W-30,310);
+  g.fillStyle="rgba(34,211,238,0.85)";g.fillRect(W-92,292,44,3);
+  g.fillStyle="rgba(255,255,255,0.25)";g.fillRect(W-92,298,30,2);
+  g.textAlign="left";g.fillStyle="rgba(200,220,255,0.35)";g.font="600 6px 'Courier New',monospace";
+  g.fillText("3D NEON NIGHT RACE",22,H-14);
+  g.textAlign="right";g.direction="rtl";g.font="600 6.5px Tahoma,sans-serif";
+  g.fillText("سباق نيون ليلي",W-120,H-14);
 }
 
 const grid=document.getElementById("grid");
