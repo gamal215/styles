@@ -222,6 +222,10 @@
 .s76 h2{color:#F3ECDC;letter-spacing:.5px}
 .s76 .src,.s76 .meta{color:#9A8A86}
 .s76 .sw{padding-top:0}
+.s77{padding:0;background:#040807;border:1px solid #284734;border-radius:0}
+.s77 h2,.s77 .src,.s77 .meta{color:#6AA46C;font-family:'Courier New',monospace}
+.s78{padding:0;background:#ECEDEE;border:1px solid #D9DBDF;border-radius:10px}
+.s78 h2{color:#4F4F59}.s78 .src,.s78 .meta{color:#6E6E78}
 </style>
 </head>
 <body>
@@ -662,7 +666,9 @@ const EXTRA=[
  {id:"restprofile",name:"بروفايل مطعم (منيو)",src:"صفحة مطعم: طبق مشاوي مرسوم من فوق (رز، سيخين، سلطة، ليمون)، اسم المطعم سيريف، 4 سطور منيو بنقاط سعر، وفوتر مواعيد — مش من فيديو",meta:"مطعم: أخضر غامق #0F2A22→#0A1D18، كريمي #F3ECDC، دهب #C9A227، رمادي مخضر #8FA79B، أخضر ورق #3E7A5E — طبق دايرة 74px من فوق بظل، سطور منيو 10px بأسعار دهبية على الشمال ونقاط 3/1px، خطوط دهبية 1px تفصل الأقسام.",sw:["#0F2A22","#F3ECDC","#C9A227","#8FA79B","#3E7A5E"],draw:drawRestProfile,shell:"s73"},
  {id:"bizcard",name:"كارت عمل (وجه وضهر)",src:"كارتين على ترابيزة دافية: ضهر تيل بمارك، ووجه كريمي بالاسم والدور والتواصل، مايلين ومتداخلين بظل ناعم — مش من فيديو",meta:"كارت: ترابيزة #DDD6C9، كريمي #FAF6EC، حبر #1A1714، رمادي #8C8478، تيل #1E4B57، دهب #C9A227 — 286×164 (90×54mm)، ميل ‎-5° و+3°، شريط تيل 5px على الحرف، اسم سيريف 19px، وظل واحد 14–16px.",sw:["#DDD6C9","#FAF6EC","#1A1714","#1E4B57","#C9A227"],draw:drawBizCard,shell:"s74"},
  {id:"egyptian-anime",name:"أنمي مصري 2دي (خطوط رفيعة)",src:"من ريل قصير لـ Mohamed Tarek Elattar: أنمي 2دي بخطوط سودا رفيعة وتلوين مسطح، باليت صحراوي دافي مع تضاد كحلي — دراسة ستايل، مش فن الفيلم الأصلي",meta:"أنمي مصري (مقيس من 4 كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ غامق #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود 1.3px على كل حد، تلوين خلاية مسطح (لون + ظل واحد بحافة حادة)، تكوين أفقي عريض زي لوحة، وتفاصيل فرعونية: نمس، ميزان دهب، قلب وريشة.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawEgyptianAnime,shell:"s75"},
- {id:"elattar",name:"العطار — أنمي مصري بلا كلام",src:"ستايل الفيلم القصير لـ Mohamed Tarek Elattar (2:13، أنمي 2D، بلا كلام): مستوحى من شغله — مش بتاعنا ومفيش أي أصل منقول منه",meta:"العطار (مقيس من 4 كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود 1.3px، تلوين خلاية مسطح، إيقاع حركة بطيء (كل 6 ثواني بيت واحد)، إضاءة جانبية واحدة دافية من فوق يمين، وممنوع: أي كلام أو تعليق صوتي، تدرّجات ناعمة، 3D، أو تفاصيل تحت 2px.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawElattar,shell:"s76"}
+ {id:"elattar",name:"العطار — أنمي مصري بلا كلام",src:"ستايل الفيلم القصير لـ Mohamed Tarek Elattar (2:13، أنمي 2D، بلا كلام): مستوحى من شغله — مش بتاعنا ومفيش أي أصل منقول منه",meta:"العطار (مقيس من 4 كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود 1.3px، تلوين خلاية مسطح، إيقاع حركة بطيء (كل 6 ثواني بيت واحد)، إضاءة جانبية واحدة دافية من فوق يمين، وممنوع: أي كلام أو تعليق صوتي، تدرّجات ناعمة، 3D، أو تفاصيل تحت 2px.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawElattar,shell:"s76"},
+ {id:"tilemap",name:"خريطة 16-bit (من فوق)",src:"من فيديو A lếch san đơ đờ ri đỗ (جروب Hội lập trình Game Việt Nam): خريطة 16×16 بثلاث طبقات عمق — دراسة ستايل، مش أصول اللعبة",meta:"تايلماب: واجهة #040807 و#152423 و#1D2D2B · خريطة #284734 و#3C553C و#478356 و#5D8363 و#6AA46C و#82AA6C — مربعات 16×16، حواف حادة بدون anti-aliasing، 3 طبقات عمق، auto-tiles للحواف، ميّة 3-6 فريمات، وسطوع الخلفية أقل من المقدمة.",sw:["#040807","#152423","#1D2D2B","#284734","#3C553C","#478356","#5D8363","#6AA46C","#82AA6C"],draw:drawTilemap,shell:"s77"},
+ {id:"pastel-palace",name:"قصر باستيل (High-Key 3D)",src:"من فيديو DS Phong: مشهد 3D بإضاءة مسطحة عالية وظل رمادي فاتح — دراسة ستايل، مش فن الفيديو الأصلي",meta:"باستيل: #ECEDEE و#D9DBDF و#CDD1DC و#CBCFDB و#AFACA1 + وردي #E7A7C4 وبنفسجي #B9AEE0 وسما #BFD9EE — إضاءة مسطحة عالية، ظل رمادي فاتح مش أسود، ضباب أبيض على المسافات، جزيئات بيضاء، صفر أسود، ولون مشبع واحد لكل عنصر تفاعلي. أخف على موبايل ضعيف من أي ستايل سينمائي غامق.",sw:["#ECEDEE","#D9DBDF","#CDD1DC","#CBCFDB","#AFACA1","#E7A7C4","#B9AEE0"],draw:drawPastelPalace,shell:"s78"}
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4712,6 +4718,120 @@ function drawBizCard(cv){
 }
 
 /* ---------- العطار: Egyptian 2D anime, silent film language (measured from his 4 frames) ---------- */
+/* ---------- 16-bit top-down tilemap (16x16 tiles, 3 depth layers) ---------- */
+function drawTilemap(cv){
+  const g=cv.getContext("2d");
+  const ui0="#040807",ui1="#152423",ui2="#1D2D2B";
+  const g1="#284734",g2="#3C553C",g3="#478356",g4="#5D8363",g5="#6AA46C",g6="#82AA6C";
+  g.imageSmoothingEnabled=false;
+  g.fillStyle=ui0;g.fillRect(0,0,W,H);
+  g.fillStyle=ui2;g.fillRect(0,0,W,46);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=g6;g.font="700 17px 'Courier New',monospace";
+  g.fillText("خريطة 16×16",W-24,29);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=g4;g.font="400 8px 'Courier New',monospace";
+  g.fillText("TOP-DOWN TILEMAP / 3 DEPTH LAYERS / NO AA",24,20);
+  g.fillStyle=ui1;g.fillText("SOURCE: Hoi Lap Trinh Game Viet Nam",24,32);
+  // map: 16 x 12 tiles of 20px
+  const T=20,cols=16,rows=10,mx=(W-cols*T)/2,my=56;
+  // layer 0 (back): dark forest
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const back=(y<3)||(x<2)||(x>13);
+    g.fillStyle=back?g1:g2;g.fillRect(mx+x*T,my+y*T,T,T);
+  }
+  // layer 1: grass patches + path
+  for(let y=2;y<rows;y++)for(let x=2;x<14;x++){
+    if((x+y)%5===0){g.fillStyle=g3;g.fillRect(mx+x*T,my+y*T,T,T);}
+    if((x*7+y*3)%11===0){g.fillStyle=g4;g.fillRect(mx+x*T+4,my+y*T+6,4,4);}
+  }
+  // path
+  g.fillStyle=g5;
+  for(let y=3;y<rows;y++){g.fillRect(mx+6*T,my+y*T,T,T);g.fillRect(mx+7*T,my+y*T,T,T);}
+  // water (3-6 frame animation): 3 wave strips
+  for(let x=2;x<14;x++){
+    g.fillStyle="#284734";g.fillRect(mx+x*T,my+7*T,T,T);
+    g.fillStyle="#478356";g.fillRect(mx+x*T+2,my+7*T+6,6,3);
+    g.fillStyle="#5D8363";g.fillRect(mx+x*T+11,my+7*T+12,6,3);
+  }
+  // layer 2 (front): trees with hard edges
+  [[3,3],[12,4],[4,7],[11,8]].forEach(([tx,ty])=>{
+    const px=mx+tx*T,py=my+ty*T;
+    g.fillStyle=g1;g.fillRect(px+6,py+8,8,12);
+    g.fillStyle=g2;g.fillRect(px+2,py,16,10);
+    g.fillStyle=g3;g.fillRect(px+4,py+2,6,4);
+  });
+  // sprite: 16px hero (4 rects, hard edges)
+  const sx=mx+6*T+2,sy=my+5*T+2;
+  g.fillStyle="#82AA6C";g.fillRect(sx,sy,16,16);
+  g.fillStyle="#152423";g.fillRect(sx+4,sy+3,8,7);
+  g.fillStyle="#C08A3E";g.fillRect(sx+5,sy+10,6,5);
+  // chips + rules
+  const cols2=[ui0,ui1,ui2,g1,g2,g3,g4,g5,g6];
+  cols2.forEach((c,i)=>{g.fillStyle=c;g.fillRect(24+i*15,H-48,11,11);
+    g.strokeStyle="rgba(130,170,108,0.35)";g.lineWidth=.7;g.strokeRect(24.5+i*15,H-47.5,11,11);});
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle="rgba(130,170,108,0.9)";g.font="400 8px Tahoma,sans-serif";
+  g.fillText("مربعات 16×16، حواف حادة بدون anti-aliasing، 3 طبقات عمق، والميّة 3-6 فريمات",W-24,H-44);
+  g.fillText("سطوع الخلفية أقل من المقدمة — عشان العمق يبان من غير ظلال",W-24,H-32);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle="rgba(106,164,108,0.8)";g.font="400 7.5px 'Courier New',monospace";
+  g.fillText("16-BIT TILEMAP / STYLE STUDY",24,H-12);
+}
+/* ---------- pastel palace: high-key 3D, zero black ---------- */
+function drawPastelPalace(cv){
+  const g=cv.getContext("2d");
+  const p0="#ECEDEE",p1="#D9DBDF",p2="#CDD1DC",p3="#CBCFDB",sand="#AFACA1",
+        pink="#E7A7C4",lav="#B9AEE0",sky="#BFD9EE",fog="rgba(255,255,255,0.55)",ink="#6E6E78";
+  g.fillStyle=p0;g.fillRect(0,0,W,H);
+  // sky band + white fog
+  g.fillStyle=sky;g.fillRect(0,0,W,120);
+  g.fillStyle=fog;g.fillRect(0,88,W,34);
+  // distant blocks
+  g.fillStyle=p2;g.fillRect(40,70,120,80);g.fillRect(400,60,130,90);
+  g.fillStyle=p3;g.fillRect(180,80,90,70);
+  // main palace
+  g.fillStyle=p1;g.fillRect(120,120,320,120);
+  g.fillStyle=p2;g.fillRect(140,132,280,40);
+  // columns
+  for(let i=0;i<6;i++){g.fillStyle=p3;g.fillRect(150+i*46,150,22,90);
+    g.fillStyle=p0;g.fillRect(152+i*46,152,6,86);}
+  // arches
+  g.fillStyle=p2;for(let i=0;i<5;i++){g.beginPath();g.arc(172+i*46,150,16,Math.PI,0);g.fill();}
+  // flat light shadows (light gray, never black)
+  g.fillStyle="rgba(175,172,161,0.45)";g.fillRect(120,240,320,10);
+  g.fillStyle="rgba(175,172,161,0.35)";g.fillRect(150,150,22,90);
+  // ground
+  g.fillStyle=p1;g.fillRect(0,240,W,90);
+  g.fillStyle=p0;g.fillRect(0,250,W,80);
+  // one saturated accent: the door
+  g.fillStyle=pink;g.fillRect(258,196,44,64);
+  g.fillStyle=lav;g.fillRect(266,206,28,54);
+  // white particles
+  g.fillStyle="rgba(255,255,255,0.9)";
+  for(let i=0;i<40;i++){const x=(i*97)%W,y=20+((i*53)%200);g.fillRect(x,y,3,3);}
+  // label block (dark-slate text, not black)
+  g.fillStyle="rgba(236,237,238,0.92)";g.fillRect(0,0,W,44);
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=ink;g.font="700 16px Tahoma,sans-serif";
+  g.fillText("قصر باستيل (High-Key)",W-24,28);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=ink;g.font="400 8px 'Courier New',monospace";
+  g.fillText("PASTEL PALACE / HIGH-KEY 3D / ZERO BLACK",24,20);
+  g.fillText("SOURCE: DS PHONG",24,32);
+  // chips + rules
+  const cols2=[p0,p1,p2,p3,sand,pink,lav,sky];
+  cols2.forEach((c,i)=>{g.fillStyle=c;g.fillRect(24+i*15,H-56,11,11);
+    g.strokeStyle="rgba(110,110,120,0.35)";g.lineWidth=.7;g.strokeRect(24.5+i*15,H-55.5,11,11);});
+  g.direction="rtl";g.textAlign="right";
+  g.fillStyle=ink;g.font="400 8px Tahoma,sans-serif";
+  g.fillText("إضاءة مسطحة عالية، ظل رمادي فاتح مش أسود، ضباب أبيض على المسافات، جزيئات بيضاء",W-24,H-52);
+  g.fillText("صفر أسود في المشهد — ولون مشبع واحد لكل عنصر تفاعلي",W-24,H-38);
+  g.direction="ltr";g.textAlign="left";
+  g.fillStyle=ink;g.font="400 7.5px 'Courier New',monospace";
+  g.fillText("PASTEL PALACE / STYLE STUDY",24,H-20);
+}
+
 function drawElattar(cv){
   const g=cv.getContext("2d");
   const ink="#251114",sand="#CEAD88",dune="#BB7854",rust="#844731",sky="#B0D1E4",
