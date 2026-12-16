@@ -43,8 +43,7 @@ Promise.all([load('floorTiles'+sfx),load('wallBand'+sfx),load('tower'+sfx)]).the
 
 /* لاعب تجريبي — مجرد علامة عشان تشوف إن الأرضية بتستحمل حاجة متحركة فوقها */
 function pawn(g,x,y){
-  g.fillStyle='rgba(39,22,11,.22)';
-  g.beginPath();g.ellipse(x,y,10,4.6,0,0,7);g.fill();
+  GroundKit.shadow(g,x,y,22,.20);
   g.strokeStyle='#27160B';g.lineWidth=2.4;g.fillStyle='#C16C7A';
   g.beginPath();g.moveTo(x-5,y);g.lineTo(x-4.4,y-15);g.quadraticCurveTo(x,y-21,x+4.4,y-15);g.lineTo(x+5,y);g.closePath();g.fill();g.stroke();
   g.fillStyle='#E4D8D2';g.beginPath();g.arc(x,y-22,5,0,7);g.fill();g.stroke();

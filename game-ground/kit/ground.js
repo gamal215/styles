@@ -26,8 +26,36 @@
     g.scale(K, K);
     var t0 = (root.performance || Date).now();
 
+    var BYs = horizon;
+    // ---------- سماء ٣ شرايط مسطحة + سيلويت جبال/أبراج بعيدة
+    var SK = ['#D3A94A', '#E4C060', '#EBD08A'], FAR = '#CBA84F', NEAR = '#9E7F33';
+    g.fillStyle = SK[0]; g.fillRect(0, 0, W, BYs * 0.30);
+    g.fillStyle = SK[1]; g.fillRect(0, BYs * 0.30, W, BYs * 0.25);
+    g.fillStyle = SK[2]; g.fillRect(0, BYs * 0.55, W, BYs * 0.45 + 1);
+    function ridge(col, a, b, step) {
+      var x = -24;
+      while (x < W + 24) {
+        var w = step + rnd() * step * 1.5, hh = a + rnd() * (b - a);
+        g.fillStyle = col;
+        if (rnd() < 0.7) {
+          g.fillRect(x, BYs - hh, w, hh + 2);
+          if (rnd() < 0.55) {
+            var n = Math.max(2, Math.round(w / 9)), cw = w / n;
+            for (var i = 0; i < n; i++) g.fillRect(x + i * cw, BYs - hh - 5, cw * 0.55, 6);
+          } else if (rnd() < 0.5) {
+            g.fillRect(x, BYs - hh, w, hh + 2);
+            g.beginPath(); g.moveTo(x, BYs - hh); g.quadraticCurveTo(x + w / 2, BYs - hh - w * 0.42, x + w, BYs - hh); g.closePath(); g.fill();
+          }
+        } else {
+          g.beginPath(); g.moveTo(x, BYs); g.quadraticCurveTo(x + w / 2, BYs - hh * 1.35, x + w, BYs); g.closePath(); g.fill();
+        }
+        x += w;
+      }
+    }
+    ridge(FAR, BYs * 0.50, BYs * 0.70, 34);
+    ridge(NEAR, BYs * 0.30, BYs * 0.30, 46);
     g.fillStyle = SAND;
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, BYs, W, H - BYs);
 
     // ---------- الأرضية: شبكة أيزومترك من الزاوية البعيدة، مقصوصة على الكادر
     var OX = W / 2, OY = horizon - tileH / 2;
@@ -62,5 +90,14 @@
     return cv;
   }
 
-  root.GroundKit = { bake: bake, TONES: TONES, SAND: SAND };
+  // ظل مسطح للشخصية: بيخليها «واقفة» مش «لازقة»
+  function shadow(ctx, x, y, w, alpha) {
+    w = w || 26;
+    ctx.fillStyle = 'rgba(39,22,11,' + (alpha || 0.18) + ')';
+    ctx.beginPath();
+    ctx.ellipse(x, y, w / 2, w / 5.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  root.GroundKit = { bake: bake, shadow: shadow, TONES: TONES, SAND: SAND };
 })(window);
