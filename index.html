@@ -258,6 +258,8 @@
 .s93 h2{color:#E0E0B0}.s93 .src,.s93 .meta{color:#93A08A}.s93 .sw{padding-top:0}
 .s94{padding:0;background:#E4C060;border:2px solid #27160B;border-radius:0}
 .s94 h2{color:#27160B}.s94 .src,.s94 .meta{color:#4A3A18}.s94 .sw{padding-top:0}
+.s95{padding:0;background:#E4C060;border:2px solid #27160B;border-radius:0}
+.s95 h2{color:#27160B}.s95 .src,.s95 .meta{color:#4A3A18}.s95 .sw{padding-top:0}
 </style>
 </head>
 <body>
@@ -722,6 +724,7 @@ const EXTRA=[
  {id:"painterly",name:"بورتريه زيتي زيتوني (كونسبت آرت)",src:"من ريل Mohamed Tarek Elattar (٣٠ ثانية، Kling 4.5): بورتريه مرسوم زي الزيت، أخضر زيتوني غالب، وشاح أحمر غامق، وشعاع تشقّق أبيض. ألوان وإيقاع بس — مفيش أي أصل أو كادر منقول.",meta:"Painterly: أسود ⁦#101010⁩ 35% + زيتوني ⁦#405040⁩ 38% و⁦#506050⁩ 19% + فاتح ⁦#809880⁩ 7% + كريمي ⁦#E0E0B0⁩ + لمسة حمرا ⁦#6D3B1C⁩ — لومَا p50 = 45، تشبّع 0.36. القاعدة: عيلة زيتونية واحدة، لمسة دافية واحدة بس، حافة نور على الوش، والتشقّق الأبيض هو ذروة الحركة. دراسة، مش فن صاحب الريل.",sw:["#101010","#405040","#506050","#809880","#E0E0B0","#6D3B1C"],draw:drawPainterly,shell:"s93"},
 
  {id:"inkhand",name:"حبر وخط إيد (عالم من فوق) — #104",src:"من فريم فيديو بعته جيمي: عالم من فوق بزاوية مايلة، ألوان مسطحة (أصفر زيتي + وردي + أخضر باهت)، خط أسود تقيل حوالين كل شكل، إيد البطل قدام الكاميرا. **ينفع** لمشهد/كارت/غلاف تحكي فيه حكاية بإيد مرسومة. **ماينفعش** لصفحة درس طويلة أو نص كتير أو موبايل ضعيف — كل خط وكل تفصيلة محتاجة رسم حقيقي مش كود. دراسة، مش فن صاحب الفيديو.",meta:"حبر وإيد: أصفر زيتي \u2066#E4C060\u2069 65% + أخضر \u2066#A2A83C\u2069 23% + بنّي \u2066#907848\u2069 6% + وردي \u2066#C16C7A\u2069 + حبر \u2066#27160B\u2069 + بشرة \u2066#E4D8D2\u2069 — لومَا p50 = 205، تشبّع 0.52. القاعدة: سطح واحد فاتح ياخد الكادر، خط أسود 3–5px حوالين كل شكل، صفر تدرّج وصفر ظل ناعم، الظل بقعة مسطحة رمادية-بنّي، والكاميرا مايلة ٣٠–٤٠° من فوق. دراسة، مش فن صاحب الفيديو.",sw:["#E4C060","#A2A83C","#907848","#C16C7A","#27160B","#E4D8D2"],draw:drawInkHand,shell:"s94"},
+ {id:"gameground",name:"أرض وحيطان لعبة (أيزومترك) — #105",src:"مشهد لعبة من فوق بأيزومترك ٢:١: أرضية بلاط حجر كامل الكادر + حيطة خلفية بمداميك + برج بوابة. **ينفع** كأساس (base layer) لأي لعبة موبايل — مرة واحدة وقت التحميل وبعدها نسخ. **ماينفعش** لصفحة نص أو كارت عنوان. نفس لوحة ستايل #104.",meta:"أرض وحيطان: بلاط حجر ⁦#CBBA98⁩/⁦#C4B28F⁩/⁦#BCA986⁩/⁦#B4A07C⁩/⁦#AB9773⁩ + رمل ⁦#E4C060⁩ + حبر ⁦#27160B⁩ + أخضر ⁦#A2A83C⁩ + وردي ⁦#C16C7A⁩. الحجر لوحده ٦٢٪ من الكادر. إسقاط ٢:١ (TW ٦٤ / TH ٣٢)، كل بلاطة بدرجة من ٦ + شطف منوّر فوق-شمال + حد حبر 1px + حبيبات وشقوق وحواف مكسورة. حيطة خلفية ٤ مداميك بعرض الكادر + برج بوابة ١٤٢×٩٢ بـ٧ شرفات وقوس نص داير. الظل بقعة مسطحة، صفر تدرّج، والرسم كله بيتحرق مرة واحدة (bake ٢٢ms) وبعدها صورة واحدة كل فريم.",sw:["#CBBA98","#B4A07C","#AB9773","#E4C060","#A2A83C","#27160B"],draw:drawGameGround,shell:"s95"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -6132,6 +6135,80 @@ try{
   popScene(document.getElementById("deep-boss"),"boss");
   popLayers(document.getElementById("deep-layers"));
 }catch(e){console.error("DEEPFAIL "+e.message)}
+
+function drawGameGround(cv){
+  const g=cv.getContext("2d");
+  const STONE=["#CBBA98","#C4B28F","#BCA986","#B4A07C","#AB9773","#CFBE9D"];
+  const SAND="#E4C060",INK="#27160B",OLIVE="#A2A83C",PINK="#C16C7A";
+  const TW=64,TH=32,N=22,FH=64,OX=W/2,OY=104;
+  let sd=77123;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+  const iso=(x,y)=>({x:(x-y)*TW/2+OX,y:(x+y)*TH/2+OY});
+  g.fillStyle=SAND;g.fillRect(0,0,W,H);
+  for(let y=-18;y<=N;y++)for(let x=-18;x<=N;x++){
+    const p=iso(x,y); if(p.y<OY-6||p.y>H+40||p.x<-TW||p.x>W+TW) continue;
+    const j=()=>(rnd()-.5)*1.6;
+    g.beginPath();g.moveTo(p.x+j(),p.y+j());g.lineTo(p.x+TW/2+j(),p.y+TH/2+j());g.lineTo(p.x+j(),p.y+TH+j());g.lineTo(p.x-TW/2+j(),p.y+TH/2+j());g.closePath();
+    g.fillStyle=STONE[Math.floor(rnd()*STONE.length)];g.fill();
+    g.strokeStyle="rgba(255,244,214,.50)";g.lineWidth=1.5;
+    g.beginPath();g.moveTo(p.x-TW/2,p.y+TH/2);g.lineTo(p.x,p.y);g.lineTo(p.x+TW/2,p.y+TH/2);g.stroke();
+    g.strokeStyle=INK;g.lineWidth=1;g.stroke();
+    for(let i=0;i<5;i++){g.fillStyle=rnd()>.5?"rgba(39,22,11,.20)":"rgba(255,246,220,.28)";g.fillRect(p.x+(rnd()-.5)*TW*.6,p.y+TH*.5+(rnd()-.5)*TH*.5,1.6,1.6)}
+    if(rnd()<.16){let cx=p.x+(rnd()-.5)*TW*.5,cy=p.y+TH*.42;g.strokeStyle="rgba(39,22,11,.5)";g.lineWidth=1.4;g.beginPath();g.moveTo(cx,cy);for(let k=0;k<3;k++){cx+=(rnd()-.5)*10;cy+=4+rnd()*4;g.lineTo(cx,cy)}g.stroke()}
+    if(rnd()<.07){g.fillStyle=SAND;g.beginPath();g.moveTo(p.x+TW/2,p.y+TH/2);g.lineTo(p.x+TW/2-8,p.y+TH/2+3);g.lineTo(p.x+TW/2-3,p.y+TH/2+8);g.closePath();g.fill();g.strokeStyle=INK;g.lineWidth=1;g.stroke()}
+  }
+  const BY=OY+TH/2, WH=FH;
+  g.beginPath();g.moveTo(0,BY);g.lineTo(W,BY);g.lineTo(W,BY-WH);g.lineTo(0,BY-WH);g.closePath();
+  g.fillStyle=STONE[2];g.fill();
+  for(let r=0;r<4;r++){let x=-(r%2?18:0);
+    while(x<W){const sw=18+rnd()*34,y=BY-(r+1)*(WH/4);
+      g.fillStyle=STONE[Math.floor(rnd()*STONE.length)];
+      g.fillRect(x+1.2,y+1.2,Math.min(sw,W-x)-2.4,WH/4-2.4);
+      g.strokeStyle="rgba(39,22,11,.42)";g.lineWidth=1;
+      g.strokeRect(x+1.2,y+1.2,Math.min(sw,W-x)-2.4,WH/4-2.4);x+=sw}}
+  g.strokeStyle="rgba(255,246,214,.75)";g.lineWidth=2.6;g.beginPath();g.moveTo(0,BY-WH);g.lineTo(W,BY-WH);g.stroke();
+  g.strokeStyle=INK;g.lineWidth=2.6;g.beginPath();g.moveTo(0,BY);g.lineTo(W,BY);g.stroke();
+  const bw=142,th2=92,cx=OX;
+  (function tower(){
+    const L=cx-bw/2,R=cx+bw/2,sm=L+bw*0.54;
+    const face=(x0,x1,tones)=>{
+      for(let r=0,y=BY-th2;y<BY-1;r++,y+=17){
+        let x=x0-(r%2?10:0);
+        while(x<x1){
+          let w2=Math.min(18+Math.floor(rnd()*16),x1-x);
+          if(x<x0){w2-=(x0-x);x=x0}
+          if(w2>2){g.fillStyle=tones[Math.floor(rnd()*tones.length)];
+            g.fillRect(x+0.9,y+0.9,w2-1.8,15.2);
+            g.strokeStyle="rgba(39,22,11,.34)";g.lineWidth=1;
+            g.strokeRect(x+0.9,y+0.9,w2-1.8,15.2)}
+          x+=w2;
+        }
+      }
+    };
+    g.fillStyle=STONE[3];g.fillRect(L,BY-th2,bw,th2);
+    face(L,sm,[STONE[0],STONE[1],STONE[5],STONE[2]]);
+    face(sm,R,[STONE[3],STONE[4],STONE[2]]);
+    g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(L,BY-th2,bw,th2);
+    g.strokeStyle="rgba(39,22,11,.5)";g.lineWidth=2;
+    g.beginPath();g.moveTo(sm,BY-th2+2);g.lineTo(sm,BY);g.stroke();
+    g.strokeStyle="rgba(255,246,214,.8)";g.lineWidth=2.4;
+    g.beginPath();g.moveTo(L+1.5,BY-th2+1.5);g.lineTo(R-1.5,BY-th2+1.5);g.stroke();
+    const gw=Math.min(bw*0.54,74),gx=cx-gw/2,gTop=BY-th2*0.5,rad=gw/2;
+    g.fillStyle=STONE[4];
+    g.beginPath();g.moveTo(gx-6,BY);g.lineTo(gx-6,gTop);
+    g.arc(cx,gTop,rad+6,Math.PI,0);g.lineTo(gx+gw+6,BY);g.closePath();g.fill();
+    g.strokeStyle=INK;g.lineWidth=2.2;g.stroke();
+    g.fillStyle=INK;
+    g.beginPath();g.moveTo(gx,BY);g.lineTo(gx,gTop);
+    g.arc(cx,gTop,rad,Math.PI,0);g.lineTo(gx+gw,BY);g.closePath();g.fill();
+    const ch=14,n2=7,cw=(bw-4)/n2;
+    for(let i=0;i<n2;i++){
+      const x=L+2+i*cw;
+      g.fillStyle=STONE[i%2?1:0];g.fillRect(x,BY-th2-ch,cw-2.5,ch);
+      g.strokeStyle=INK;g.lineWidth=2;g.strokeRect(x,BY-th2-ch,cw-2.5,ch);
+      g.strokeStyle="rgba(255,246,214,.7)";g.lineWidth=1.6;
+      g.beginPath();g.moveTo(x+1,BY-th2-ch+1.2);g.lineTo(x+cw-3.5,BY-th2-ch+1.2);g.stroke();
+    }
+  })();}
 </script>
 
 <!-- © notice -->

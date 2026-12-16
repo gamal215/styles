@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#27160B">
+<title>ستايل الأرض والحيطان — كادر لعبة</title>
+<style>
+:root{--ink:#27160B;--sand:#E4C060;--paper:#F4E9CC;--olive:#A2A83C;--pink:#C16C7A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1C120A;color:var(--paper);font-family:Tahoma,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 8px 24px}
+.frame{width:min(92vw,360px);border:4px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+canvas{display:block;width:100%;height:auto;background:var(--sand)}
+.bar{width:min(92vw,360px);display:flex;justify-content:space-between;font-size:12px;color:#D9C79C}
+.bar b{color:var(--paper)}
+.note{max-width:min(92vw,560px);font-size:13px;line-height:1.9;color:#C8B893;text-align:center}
+.note a{color:#E4C060}
+h1{font-size:15px;font-weight:700;letter-spacing:0}
+</style>
+</head>
+<body>
+<h1>ستايل الأرض والحيطان — كادر لعبة ٣٦٠×٨٠٠</h1>
+<div class="frame"><canvas id="c" width="360" height="800"></canvas></div>
+<div class="bar"><span>الحالة: <b id="mode">كامل</b></span><span id="stats">—</span></div>
+<p class="note">نفس الكود في الوضعين. <a href="?low=1">الوضع الخفيف</a> · <a href="./">الوضع الكامل</a></p>
+<script>
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height;
+const LOW=/[?&]low=1/.test(location.search);
+document.getElementById('mode').textContent=LOW?'خفيف':'كامل';
+const STONE=['#CBBA98','#C4B28F','#BCA986','#B4A07C','#AB9773','#CFBE9D'];
+const SAND='#E4C060', INK='#27160B', OLIVE='#A2A83C', PINK='#C16C7A';
+const TW=56, TH=28, N=40, FH=84;
+let seed=20261216;
+const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const OX=W/2, OY=214;
+const iso=(x,y)=>({x:(x-y)*TW/2+OX, y:(x+y)*TH/2+OY});
+
+function bake(){
+  const b=document.createElement('canvas');b.width=W;b.height=H;
+  const g=b.getContext('2d');
+  g.fillStyle=SAND;g.fillRect(0,0,W,H);
+  // ---------- floor
+  for(let y=-18;y<=N;y++){
+    for(let x=-18;x<=N;x++){
+      const p=iso(x,y);
+      if(p.y<OY-6||p.y>H+40||p.x<-TW||p.x>W+TW) continue;
+      const j=()=>(rnd()-.5)*1.6;
+      g.beginPath();g.moveTo(p.x+j(),p.y+j());g.lineTo(p.x+TW/2+j(),p.y+TH/2+j());g.lineTo(p.x+j(),p.y+TH+j());g.lineTo(p.x-TW/2+j(),p.y+TH/2+j());g.closePath();
+      g.fillStyle=STONE[Math.floor(rnd()*STONE.length)];g.fill();
+      if(x>0&&y>0){g.strokeStyle='rgba(255,244,214,.50)';g.lineWidth=1.5;
+      g.beginPath();g.moveTo(p.x-TW/2,p.y+TH/2);g.lineTo(p.x,p.y);g.lineTo(p.x+TW/2,p.y+TH/2);g.stroke();}
+      g.strokeStyle='rgba(39,22,11,.22)';g.lineWidth=1.5;
+      g.beginPath();g.moveTo(p.x+TW/2,p.y+TH/2);g.lineTo(p.x,p.y+TH);g.lineTo(p.x-TW/2,p.y+TH/2);g.stroke();
+      g.strokeStyle=INK;g.lineWidth=1.0;g.stroke();
+      if(LOW) continue;
+      for(let i=0;i<6;i++){
+        g.fillStyle=rnd()>.5?'rgba(39,22,11,.20)':'rgba(255,246,220,.28)';
+        g.fillRect(p.x+(rnd()-.5)*TW*.62, p.y+TH*.5+(rnd()-.5)*TH*.5, 1.7,1.7);
+      }
+      if(rnd()<.16){
+        let cx=p.x+(rnd()-.5)*TW*.5, cy=p.y+TH*.42;
+        g.strokeStyle='rgba(39,22,11,.50)';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy);
+        for(let k=0;k<3;k++){cx+=(rnd()-.5)*11;cy+=4+rnd()*5;g.lineTo(cx,cy)}
+        g.stroke();
+        g.strokeStyle='rgba(255,246,220,.40)';g.lineWidth=1;g.stroke();
+      }
+      if(rnd()<.08){
+        g.fillStyle=SAND;g.beginPath();
+        g.moveTo(p.x+TW/2,p.y+TH/2);g.lineTo(p.x+TW/2-8,p.y+TH/2+3.5);g.lineTo(p.x+TW/2-2.5,p.y+TH/2+9);g.closePath();g.fill();
+        g.strokeStyle=INK;g.lineWidth=1.0;g.stroke();
+      }
+      if(rnd()<.06){g.fillStyle='rgba(39,22,11,.12)';g.beginPath();g.ellipse(p.x,p.y+TH*.62,11,4.6,0,0,7);g.fill()}
+    }
+  }
+  // ---------- back wall (band across the frame) + gate tower
+  const BY=OY+TH/2, WH=FH;
+  (function backWall(){
+    g.beginPath();g.moveTo(0,BY);g.lineTo(W,BY);g.lineTo(W,BY-WH);g.lineTo(0,BY-WH);g.closePath();
+    g.fillStyle=STONE[2];g.fill();
+    const rows=LOW?2:4, rh=WH/rows;
+    for(let r=0;r<rows;r++){
+      let x=-(r%2?18:0);
+      while(x<W){
+        const sw=18+rnd()*34, y=BY-(r+1)*rh;
+        g.fillStyle=STONE[Math.floor(rnd()*STONE.length)];
+        g.fillRect(x+1.2,y+1.2,Math.min(sw,W-x)-2.4,rh-2.4);
+        g.strokeStyle='rgba(39,22,11,.42)';g.lineWidth=1;
+        g.strokeRect(x+1.2,y+1.2,Math.min(sw,W-x)-2.4,rh-2.4);
+        x+=sw;
+      }
+    }
+    g.strokeStyle='rgba(255,246,214,.75)';g.lineWidth=2.6;
+    g.beginPath();g.moveTo(0,BY-WH);g.lineTo(W,BY-WH);g.stroke();
+    g.strokeStyle=INK;g.lineWidth=2.6;
+    g.beginPath();g.moveTo(0,BY);g.lineTo(W,BY);g.stroke();
+  })();
+  // ---------- gate tower
+  const bw=152, th=150, cx=OX;
+  (function tower(){
+    const L=cx-bw/2,R=cx+bw/2,sm=L+bw*0.54;
+    const face=(x0,x1,tones)=>{
+      for(let r=0,y=BY-th;y<BY-1;r++,y+=17){
+        let x=x0-(r%2?10:0);
+        while(x<x1){
+          let w2=Math.min(18+Math.floor(rnd()*16),x1-x);
+          if(x<x0){w2-=(x0-x);x=x0}
+          if(w2>2){g.fillStyle=tones[Math.floor(rnd()*tones.length)];
+            g.fillRect(x+0.9,y+0.9,w2-1.8,15.2);
+            g.strokeStyle='rgba(39,22,11,.34)';g.lineWidth=1;
+            g.strokeRect(x+0.9,y+0.9,w2-1.8,15.2)}
+          x+=w2;
+        }
+      }
+    };
+    g.fillStyle=STONE[3];g.fillRect(L,BY-th,bw,th);
+    face(L,sm,[STONE[0],STONE[1],STONE[5],STONE[2]]);
+    face(sm,R,[STONE[3],STONE[4],STONE[2]]);
+    g.strokeStyle=INK;g.lineWidth=3;g.strokeRect(L,BY-th,bw,th);
+    g.strokeStyle='rgba(39,22,11,.5)';g.lineWidth=2;
+    g.beginPath();g.moveTo(sm,BY-th+2);g.lineTo(sm,BY);g.stroke();
+    g.strokeStyle='rgba(255,246,214,.8)';g.lineWidth=2.4;
+    g.beginPath();g.moveTo(L+1.5,BY-th+1.5);g.lineTo(R-1.5,BY-th+1.5);g.stroke();
+    const gw=Math.min(bw*0.56,88),gx=cx-gw/2,gTop=BY-th*0.52,rad=gw/2;
+    g.fillStyle=STONE[4];
+    g.beginPath();g.moveTo(gx-6,BY);g.lineTo(gx-6,gTop);
+    g.arc(cx,gTop,rad+6,Math.PI,0);g.lineTo(gx+gw+6,BY);g.closePath();g.fill();
+    g.strokeStyle=INK;g.lineWidth=2.2;g.stroke();
+    g.fillStyle=INK;
+    g.beginPath();g.moveTo(gx,BY);g.lineTo(gx,gTop);
+    g.arc(cx,gTop,rad,Math.PI,0);g.lineTo(gx+gw,BY);g.closePath();g.fill();
+    const ch=16,n2=7,cw=(bw-4)/n2;
+    for(let i=0;i<n2;i++){
+      const x=L+2+i*cw;
+      g.fillStyle=STONE[i%2?1:0];g.fillRect(x,BY-th-ch,cw-2.5,ch);
+      g.strokeStyle=INK;g.lineWidth=2;g.strokeRect(x,BY-th-ch,cw-2.5,ch);
+      g.strokeStyle='rgba(255,246,214,.7)';g.lineWidth=1.6;
+      g.beginPath();g.moveTo(x+1,BY-th-ch+1.2);g.lineTo(x+cw-3.5,BY-th-ch+1.2);g.stroke();
+    }
+  })();
+  // ---------- flat sun patch + tufts
+  if(!LOW) for(let i=0;i<20;i++){
+    const p=iso(rnd()*N, rnd()*2.2);
+    g.strokeStyle='rgba(162,168,60,.85)';g.lineWidth=1.4;
+    g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+(rnd()-.5)*4,p.y-3-rnd()*4);g.stroke();
+  }
+  return b;
+}
+const t0=performance.now();
+const bg=bake();
+const bakeMs=Math.round(performance.now()-t0);
+let frames=0,last=performance.now(),acc=0;
+function loop(now){
+  acc+=now-last;last=now;frames++;
+  ctx.drawImage(bg,0,0);
+  if(acc>500){
+    const fps=Math.round(frames*1000/acc);
+    document.getElementById('stats').textContent=fps+' fps · bake '+bakeMs+'ms';
+    frames=0;acc=0;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
