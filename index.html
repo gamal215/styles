@@ -238,6 +238,12 @@
 .s83 h2{color:#FCF4DD}.s83 .src,.s83 .meta{color:#9FA6B5}.s83 .sw{padding-top:0}
 .s84{padding:0;background:#0B151F;border:1px solid #393C4F;border-radius:4px}
 .s84 h2{color:#E8EDF5}.s84 .src,.s84 .meta{color:#8E97A8}.s84 .sw{padding-top:0}
+.s85{padding:0;background:#0C111B;border:1px solid #2B3E56;border-radius:2px}
+.s85 h2{color:#E9E4D8}.s85 .src,.s85 .meta{color:#7E8A99}.s85 .sw{padding-top:0}
+.s86{padding:0;background:#606F6B;border:1px solid #A6C0BB;border-radius:0}
+.s86 h2{color:#EEF1E6}.s86 .src,.s86 .meta{color:#E8EDE4}.s86 .sw{padding-top:0}
+.s87{padding:0;background:#11141C;border:1px solid #DAC4AE;border-radius:3px}
+.s87 h2{color:#E8DBCB}.s87 .src,.s87 .meta{color:#9C8E80}.s87 .sw{padding-top:0}
 </style>
 </head>
 <body>
@@ -622,9 +628,9 @@ const EXTRA=[
  {id:"artdeco",name:"Art Deco (واجهة سينما)",src:"واجهة سينما متماثلة: برج مدرّج، شمس مشعّة، شيفرونات، إطار دهب",meta:"Art Deco: أسود #0B0B0B، كريمي #F2E8D5، دهب #C9A227، بردقاني #6E1F2A، زمردي #14524A — تماثل تام، أشكال هندسية بس، خطوط دهب 1.5px، صفر تدرّج.",sw:["#0B0B0B","#F2E8D5","#C9A227","#6E1F2A","#14524A"],draw:drawDeco,shell:"s18"},
  {id:"clay",name:"Claymation (تعلّب طيني)",src:"تعلب طيني على ديكور صغير، إضاءة استوديو ناعمة، بصمات صوابع، عمق ميدان ضحل",meta:"Clay: طين #C97B5A/#B0654A، كريمي #E8D6C0، سيج #7E9C7B، غامق #3A2E2A، إضاءة #FFE9C9 — كله تدرّجات ناعمة، صفر حواف حادة، بصمات أقواس 6% ألفا، خلفية مش ضبابية قوي.",sw:["#C97B5A","#E8D6C0","#7E9C7B","#3A2E2A","#FFE9C9"],draw:drawClay,shell:"s19"},
  {id:"persian",name:"منمنم فارسي (حديقة وعندليب)",src:"حديقة بمنمنم فارسي: مستوى واحد، صفر ظل، شجرة وعندليب ورد، إطار أرابيسك",meta:"منمنم فارسي: لازورد #1F3B73، دهب #D9A441، ورد #C2436B، سيج #5E7F52، كريمي #F0E3C8، خط #241C14 — كله مسطح، مفيش منظور ولا ظل، العناصر بتطلع لفوق في طبقات.",sw:["#1F3B73","#D9A441","#C2436B","#5E7F52","#F0E3C8"],draw:drawPersian,shell:"s20"},
- {id:"lastmoon",name:"Last Moon (دراسة) — كاميرا من فوق مايلة",src:"غابة من فوق بميل بسيط، شمس غروب باردة #658AE0/#4D4891، وشخصية صغيرة بفانوس دافي، شريط UI صغير في الكورنر",meta:"Last Moon: #658AE0 24% / #4D4891 22% / #B98BA5 15% / #9E5196 15% / #F6EADF 13% — ضوء واحد دافي بس (الفانوس)، الباقي بارد، صفر أوتلاین، شجر كورنر مدوّر. — دراسة، مش فن اللعبة الأصلية.",sw:["#658AE0","#4D4891","#B98BA5","#9E5196","#F6EADF"],draw:drawLastMoon,shell:"s21"},
- {id:"lufona",name:"LUFONA: Lior's Nocturne (دراسة) — ضوء واحد",src:"ليل #0B0D1D، ضوء دهبي واحد #D1C681 بيملا الكادر، سيلويت مجنّح جوّاه، وعلامة بوصلة في الكورنر",meta:"LUFONA: #0B0D1D 21% + #D1C681 20% / #958E66 18% / #F1EEC5 11% — تباين عالي، مصدر ضوء واحد هو البطل والتهديد، صفر تدرّج برّه الهالة. — دراسة، مش فن اللعبة الأصلية.",sw:["#0B0D1D","#D1C681","#958E66","#F1EEC5"],draw:drawLufona,shell:"s22"},
- {id:"pandora",name:"Legacy of Pandora (دراسة) — حبر وأمفورا",src:"كتل حبر سودا، أمفورا يونانية كريمية، وشريط تدرّج برتقالي — عنوان بخط عريض",meta:"Pandora: #141314 + #040405 47% / #68434A 19% / #BF8B55 13% / #F4C778 13% — أسود مسيطر، حواف كريمي، تدرّج برتقالي واحد، صفر تظليل ناعم. — دراسة، مش فن اللعبة الأصلية.",sw:["#141314","#040405","#68434A","#BF8B55","#F4C778"],draw:drawPandora,shell:"s23"},
+ {id:"lastmoon",name:"Last Moon (دراسة) — كاميرا من فوق مايلة",src:"غابة من فوق بميل بسيط، شمس غروب باردة #658AE0/#4D4891، وشخصية صغيرة بفانوس دافي، شريط UI صغير في الكورنر",meta:"Last Moon: #658AE0 24% / #4D4891 22% / #B98BA5 15% / #9E5196 15% / #F6EADF 13% / #A3BFE3 10% — ضوء واحد دافي بس (الفانوس)، الباقي بارد، صفر أوتلاین، شجر كورنر مدوّر. — دراسة، مش فن اللعبة الأصلية.",sw:["#658AE0","#4D4891","#B98BA5","#9E5196","#F6EADF"],draw:drawLastMoon,shell:"s21"},
+ {id:"lufona",name:"LUFONA: Lior's Nocturne (دراسة) — ضوء واحد",src:"ليل #0B0D1D، ضوء دهبي واحد #D1C681 بيملا الكادر، سيلويت مجنّح جوّاه، وعلامة بوصلة في الكورنر",meta:"LUFONA: #0B0D1D 21% / #D1C681 20% / #03040D 19% / #958E66 18% / #2F2F30 12% / #F1EEC5 11% — تباين عالي، مصدر ضوء واحد هو البطل والتهديد، صفر تدرّج برّه الهالة. — دراسة، مش فن اللعبة الأصلية.",sw:["#0B0D1D","#D1C681","#958E66","#F1EEC5"],draw:drawLufona,shell:"s22"},
+ {id:"pandora",name:"Legacy of Pandora (دراسة) — حبر وأمفورا",src:"كتل حبر سودا، أمفورا يونانية كريمية، وشريط تدرّج برتقالي — عنوان بخط عريض",meta:"Pandora: #141314 + #040405 47% / #68434A 19% / #BF8B55 13% / #F4C778 13% / #4A1617 8% — أسود مسيطر، حواف كريمي، تدرّج برتقالي واحد، صفر تظليل ناعم. — دراسة، مش فن اللعبة الأصلية.",sw:["#141314","#040405","#68434A","#BF8B55","#F4C778"],draw:drawPandora,shell:"s23"},
  {id:"actnormal",name:"Act Normal (دراسة) — طين مات وصورة جماعية",src:"أربع شخصيات طينية واقفة في صف على خلفية خرسانة، مسطرة أطوال ورا، إضاءة استوديو مسطحة",meta:"Act Normal: #615B50 20% / #23211C 19% / #383832 18% / #4E4233 15% / #8A7D6C 15% / #B0A392 12% — تظليل ناعم من غير لمعان، صفر أوتلاین، وقفة مسطحة مسرحية. — دراسة، مش فن اللعبة الأصلية.",sw:["#615B50","#23211C","#383832","#4E4233","#8A7D6C","#B0A392"],draw:drawActNormal,shell:"s24"},
  {id:"zellige",name:"زليج إسلامي (نجوم وتماسك)",src:"بانل زليج: نجوم ثمانية متكرّرة ومربعات بينها، ميدالية كبيرة في النص، إطار دهب",meta:"زليج: لازورد #1B3A6B، تركواز #2E8C8C، كريمي #EFE6D2، طيني #B4653A، دهب #D9A441، خط #12203A — تماسك هندسي بحت، صفر تظليل، كل الخطوط 1.5px.",sw:["#1B3A6B","#2E8C8C","#EFE6D2","#B4653A","#D9A441"],draw:drawZellige,shell:"s25"},
  {id:"khatt",name:"خط عربي (بوستر كوفي)",src:"بوستر بخط عربي عريض على أخضر غامق، إطار هندسي كوفي، وقرص دهب صغير",meta:"خط عربي: أخضر #0E2A22، دهب #D9A441، كريمي #F2E6C8 — حرف واحد كبير هو البطل، إطار من مربعات، صفر تدرّج، صفر ظل.",sw:["#0E2A22","#D9A441","#F2E6C8"],draw:drawKhatt,shell:"s26"},
@@ -633,7 +639,7 @@ const EXTRA=[
  {id:"lineup",name:"Lineup (دراسة) — سطح محايد ولون واحد",src:"صفحة متجر: سطح رمادي 77%، موديل بلونه #785F52، وأكسنت برتقالي واحد بس — مش فن اللعبة الأصلية",meta:"Lineup: #D6D0D2 / #DDDDDF / #E3E3E4 / #EBEBEC / #FAFBFB + #785F52 + برتقالي #F2622E — القاعدة: حاجة واحدة بس بلون، والباقي رمادي. دراسة، مش فن اللعبة الأصلية.",sw:["#FAFBFB","#EBEBEC","#E3E3E4","#DDDDDF","#D6D0D2","#785F52","#F2622E"],draw:drawLineup,shell:"s29"},
  {id:"fitness",name:"Fitness UI (دراسة) — رقم ورا شكل",src:"شاشة تمرين: أورنج بيملا الكادر، رقم أسود ضخم، وشكل مقصوص جوّه الرقم — مش فن اللعبة الأصلية",meta:"Fitness: #FF5935 25% / #7B3121 23% / #6E2617 28% / #32130C 20% — عيلة لون واحدة، الرقم هو الخلفية والشكل مقصوص منه. دراسة، مش فن اللعبة الأصلية.",sw:["#FF5935","#7B3121","#6E2617","#32130C"],draw:drawFitness,shell:"s30"},
  {id:"pizza",name:"Pizza Delivery UI (دراسة) — أسود ولمسة نعناعية",src:"كارت تتبّع أوردر: أسود 88%، خط تقدّم ولمسة نعناعية واحدة شايلة المعنى — مش فن اللعبة الأصلية",meta:"Pizza UI: #0E0E0E 44% / #0F0E10 31% / #262627 13% + نعناعي #58E0B0 — الأكسنت الصغير هو اللي بيقول «إيه اللي بيحصل». دراسة، مش فن اللعبة الأصلية.",sw:["#0E0E0E","#0F0E10","#262627","#58E0B0"],draw:drawPizza,shell:"s31"},
- {id:"pop",name:"Prince of Persia: The Lost Crown (دراسة)",src:"غابة ضباب تركواز، أرض دافية، وشجرة واحدة بيضا مضيئة، كاميرا 2.5D جانبية بميل بسيط — مش فن اللعبة الأصلية",meta:"PoP: ضباب #A6C0BB / #8A9385 / #606F6B، أرض #826E4D / #4D483B، نقطة تركيز #EEF1E6 — دافئ تحت بارد، ونقطة بيضا واحدة بس. دراسة، مش فن اللعبة الأصلية.",sw:["#A6C0BB","#8A9385","#606F6B","#826E4D","#4D483B","#EEF1E6"],draw:drawPop,shell:"s32"},
+ {id:"persia",name:"Prince of Persia: The Lost Crown (دراسة)",src:"غابة ضباب تركواز، أرض دافية، وشجرة واحدة بيضا مضيئة، كاميرا 2.5D جانبية بميل بسيط — مش فن اللعبة الأصلية",meta:"PoP: ضباب #A6C0BB / #8A9385 / #606F6B، أرض #826E4D / #4D483B، نقطة تركيز #EEF1E6 — دافئ تحت بارد، ونقطة بيضا واحدة بس. دراسة، مش فن اللعبة الأصلية.",sw:["#A6C0BB","#8A9385","#606F6B","#826E4D","#4D483B","#EEF1E6"],draw:drawPop,shell:"s32"},
  {id:"onecolor",name:"قاعدة اللون الواحد (مبدأ ألوان)",src:"سطح غالب 77% + لون مشبع واحد شايل المعنى + غوامق متلوّنة مش رمادية — الكرسي الأحمر هو الحاجة الوحيدة المشبعة",meta:"مبدأ: سطح #E7E5E2 بياخد ~77% من الكادر، لون واحد مشبع #E2453A بيسحب العين على طول، والغامق #2A2320 بنّي مش رمادي محايد — تلات أدوار، مفيش رابع.",sw:["#E7E5E2","#CFCCC8","#E2453A","#2A2320","#4A4038"],draw:drawOneColor,shell:"s33"}
 ,
  {id:"voxdoc",name:"VOX وثائقي (كولاج ورقي)",src:"من فيديو Beshoy Magdy «ستايل VOX» + الريل بتاعه — ورق كريمي وشبكة طباعية، أحمر واحد، صور أرشيف أبيض وأسود بإطار أبيض، ورقم سيريف كبير",meta:"VOX: ورق #D9D8D3، شبكة #CFCDC6، أحمر #B21621، أسود #141210، رمادي فوتو #8C8A85، إطار أبيض #FFFFFF — خط أحمر 7px فوق وتحت، الرقم السيريف 16% من ارتفاع الكادر، الكابشن الأحمر 4%، وكل صورة بإطار أبيض وظل خفيف.",sw:["#D9D8D3","#B21621","#141210","#8C8A85","#FFFFFF"],draw:drawVoxDoc,shell:"s34"},
@@ -689,6 +695,10 @@ const EXTRA=[
  {id:"quran-word",name:"كارت كلمة (قالب — سلسلة المفردات)",src:"قالب لكارت الكلمة في سلسلة المفردات: الكلمة اللي على الكارت **محايدة ومش دينية** (العلم / معرفة الأشياء) — أي كلمة أو آية أو حديث في السلسلة الحقيقية بيتأكدوا من مصدرهم ويتعرضوا على جيمي قبل النشر. كلمة واحدة كبيرة، معناها في شيب نيون، وخرز تقدّم تحت. القالب فاضي من أي نص قرآني — الكلمة والمعنى لازم يتأكدوا من مصدرهم ويتعرضوا على جيمي قبل النشر. الشكل مبني على ستايل #90 خط الخرز النيون.",meta:"كارت الكلمة: نفس لوحة #90 (كحلي \u2066#10121E\u2069، نيون \u2066#00DEB7\u2069، كريمي \u2066#FCF4DD\u2069، رمادي \u2066#A3A6B3\u2069) بس بتكوين تاني: الكلمة في النص على 96px، المعنى في شيب نيون تحتها، وخرز التقدّم 5 حبات تحت على خط أفقي. الكلمة أكبر حاجة على الشاشة، والمعنى مش أكتر من سطر واحد.",sw:["#10121E","#00DEB7","#FCF4DD","#A3A6B3","#204B3D"],draw:drawWordCard,shell:"s83"},
 
  {id:"neonnr",name:"Neon Night Racing (سباق ليلي في المطر)",src:"من لينك فيسبوك رقم 13: لعبة سباق 3D في شوارع طوكيو وقت المطر. الباليت والقواعد من صاحب الطلب — الرسم من الصفر: أسفلت مبلول، نيون هو مصدر النور الوحيد، وضباب على المسافة.",meta:"سباق ليلي: \u2066#0B151F\u2069 سما وأسفلت، مبانٍ \u2066#121C29\u2069 و\u2066#182031\u2069 و\u2066#212935\u2069، حافة \u2066#252B3E\u2069 و\u2066#393C4F\u2069، لمسة \u2066#572836\u2069 — والنيون هو مصدر النور الوحيد: كل لمعة على الأسفلت انعكاس عمودي لعلامة، مفيش ضوء سماوي. الضباب بيبلع المباني البعيدة في نفس لون السما. الـHUD بلون واحد صارخ بس (كهرماني \u2066#F2A93B\u2069) — السرعة والعدّاد بس، مفيش أيقونات ملونة تانية.",sw:["#0B151F","#121C29","#182031","#212935","#252B3E","#393C4F","#572836","#F2A93B"],draw:drawNeonNR,shell:"s84"},
+
+ {id:"avatar",name:"Unleash The Avatar (دراسة) — كحلي وأكسنت كهربائي",src:"من كابسول ستيم الرسمي للعبة (app 4054220): بطل سولزلايك أسطوري، عينين مولّعة، هدوم تركواز بحواف ذهبية، كهربا زرقا، ولوجو سيرِف كريمي. البالِت مقيس بالبكسل من الكابسول — لون وشكل بس، مفيش أي أصل منقول.",meta:"Avatar: \u2066#0C111B\u2069 25% / \u2066#2B3E56\u2069 21% / \u2066#1B2330\u2069 16% / \u2066#5C6A7A\u2069 14% / \u2066#0F1D30\u2069 12% / \u2066#B1ADA6\u2069 12% — لومَا p50 = 42، يعني غامق، والأكسنت الكهربائي هو أفتح حاجة في الكادر. كحلي شبه أحادي + أكسنت واحد + تفصيلة دافية + لوجو كريمي.",sw:["#0C111B","#2B3E56","#1B2330","#5C6A7A","#0F1D30","#B1ADA6"],draw:drawAvatar,shell:"s85"},
+ {id:"pop",name:"Prince of Persia: The Lost Crown (دراسة) — ضباب تركواز وأرض دافية",src:"من فريم أول لريل على صفحة BLACK PANDA (إعادة رفع، مش قناة الناشر): ضباب تركواز بارد وأرض دافية وبؤرة بيضا محروقة، كاميرا 2.5D جانبية مايلة. الاستخدام لون وشكل بس — مفيش أي أصل منقول.",meta:"Persia: \u2066#4D483B\u2069 24% / \u2066#8A9385\u2069 18% / \u2066#A6C0BB\u2069 16% / \u2066#826E4D\u2069 15% / \u2066#606F6B\u2069 15% / \u2066#EEF1E6\u2069 12% — الضباب كله تركواز بارد والأرض دافية، والتباين جاي من بؤرة واحدة بيضا محروقة. الكاميرا 2.5D جانبية مايلة 15–20 درجة.",sw:["#4D483B","#8A9385","#A6C0BB","#826E4D","#606F6B","#EEF1E6"],draw:drawPersia,shell:"s86"},
+ {id:"lineart",name:"Line-art متحرك (نهار/ليل)",src:"من مكتبة line-art-animation مفتوحة المصدر (MIT، JDhruv14): رسومات SVG بخط إيد — بيت وشجر وعربية وفلاح — بنسختين نهار وليل. الكارت ده رسم من الصفر بنفس اللوجيك: خط واحد رفيع، كريمي على أسود.",meta:"Line-art: كريمي \u2066#DAC4AE\u2069 17% و\u2066#E8DBCB\u2069 11% على أسود \u2066#11141C\u2069 و\u2066#0D1017\u2069 و\u2066#030305\u2069 59% — خط واحد رفيع (1.2px) ومفيش تعبئة، العمق بالتراكب مش بالظل. نسختين من نفس المشهد: نهار (كريمي على أسود) وليل (نفس الخط + فوانيس دافية).",sw:["#11141C","#0D1017","#DAC4AE","#E8DBCB"],draw:drawLineArt,shell:"s87"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -5093,6 +5103,117 @@ function drawNeonNR(cv){
   g.font="700 12px 'Courier New',monospace";g.textAlign="left";
   g.fillText("LAP 2/3",22,42);
   g.fillText("NEON NIGHT",22,26);
+}
+
+function drawAvatar(cv){
+  const g=cv.getContext("2d");
+  const bg="#0C111B",mid="#2B3E56",dark="#1B2330",steel="#5C6A7A",deep="#0F1D30",cream="#B1ADA6";
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // radial cold glow behind the figure
+  const rg=g.createRadialGradient(W*0.42,H*0.45,10,W*0.42,H*0.45,240);
+  rg.addColorStop(0,"rgba(92,106,122,0.55)");rg.addColorStop(1,"rgba(12,17,27,0)");
+  g.fillStyle=rg;g.fillRect(0,0,W,H);
+  // dark pillar shapes
+  g.fillStyle=deep;g.fillRect(0,H-70,W,70);
+  g.fillStyle=dark;g.beginPath();g.moveTo(0,H);g.lineTo(40,60);g.lineTo(120,40);g.lineTo(150,H);g.closePath();g.fill();
+  g.fillStyle=mid;g.beginPath();g.moveTo(W,H);g.lineTo(W-70,80);g.lineTo(W-160,60);g.lineTo(W-190,H);g.closePath();g.fill();
+  // figure: cloak + head + arms
+  g.fillStyle="#0A1017";
+  g.beginPath();g.moveTo(250,H-40);g.lineTo(262,150);g.lineTo(300,120);g.lineTo(338,150);g.lineTo(352,H-40);g.closePath();g.fill();
+  g.fillStyle=mid;g.beginPath();g.moveTo(268,H-60);g.lineTo(276,170);g.lineTo(300,156);g.lineTo(300,H-60);g.closePath();g.fill();
+  // head + eyes (glow first, small)
+  g.fillStyle="rgba(177,173,166,0.16)";g.beginPath();g.arc(300,104,34,0,7);g.fill();
+  g.fillStyle="#131A24";g.beginPath();g.arc(300,104,24,0,7);g.fill();
+  g.fillStyle=cream;g.beginPath();g.arc(293,102,3.4,0,7);g.arc(308,102,3.4,0,7);g.fill();
+  // gold trim
+  g.strokeStyle="rgba(193,150,80,0.85)";g.lineWidth=3;
+  g.beginPath();g.moveTo(262,150);g.lineTo(300,138);g.lineTo(338,150);g.stroke();
+  // electric arcs
+  g.strokeStyle="rgba(200,225,240,0.85)";g.lineWidth=1.8;
+  for(let i=0;i<2;i++){
+    g.beginPath();let x=340+i*16,y=196+i*18;g.moveTo(x,y);
+    for(let k=0;k<4;k++){x+=(k%2?14:-10);y+=15;g.lineTo(x,y);}g.stroke();
+  }
+  // shoulder plates
+  g.fillStyle=mid;g.beginPath();g.moveTo(262,152);g.lineTo(240,196);g.lineTo(268,190);g.closePath();g.fill();
+  g.beginPath();g.moveTo(338,152);g.lineTo(360,196);g.lineTo(332,190);g.closePath();g.fill();
+  // serif logo with ornamental divider
+  g.direction="ltr";g.textAlign="center";g.fillStyle="#E9E4D8";
+  g.font="700 34px Georgia,serif";g.fillText("UNLEASH",W/2,278);
+  g.font="700 22px Georgia,serif";g.fillText("THE AVATAR",W/2,304);
+  g.strokeStyle=cream;g.lineWidth=1;
+  g.beginPath();g.moveTo(W/2-56,286);g.lineTo(W/2-14,286);g.moveTo(W/2+14,286);g.lineTo(W/2+56,286);g.stroke();
+  g.beginPath();g.arc(W/2,286,3,0,7);g.stroke();
+  g.textAlign="left";
+}
+
+function drawPersia(cv){
+  const g=cv.getContext("2d");
+  const ground="#4D483B",warm="#826E4D",fog2="#8A9385",fog1="#A6C0BB",fog3="#606F6B",blow="#EEF1E6";
+  g.fillStyle=fog2;g.fillRect(0,0,W,H);
+  // fog bands
+  g.fillStyle=fog1;g.fillRect(0,40,W,70);
+  g.fillStyle=fog3;g.fillRect(0,150,W,50);
+  // distant arches
+  g.fillStyle="rgba(96,111,107,0.85)";
+  for(let i=0;i<4;i++){const x=40+i*140;g.fillRect(x,90,16,80);g.fillRect(x+52,90,16,80);g.beginPath();g.arc(x+34,92,34,Math.PI,0);g.fill();}
+  // ground platform
+  g.fillStyle=ground;g.fillRect(0,H-96,W,96);
+  g.fillStyle=warm;g.fillRect(0,H-96,W,14);
+  // platform edges (2.5D)
+  g.fillStyle="#3B372D";g.beginPath();g.moveTo(0,H);g.lineTo(W,H);g.lineTo(W,H-26);g.lineTo(0,H-40);g.closePath();g.fill();
+  // blown highlight
+  const rg=g.createRadialGradient(W*0.72,H*0.34,4,W*0.72,H*0.34,110);
+  rg.addColorStop(0,"rgba(238,241,230,0.95)");rg.addColorStop(1,"rgba(238,241,230,0)");
+  g.fillStyle=rg;g.fillRect(0,0,W,H);
+  // small figure with rim light
+  g.fillStyle="#2B2A22";
+  g.beginPath();g.arc(202,H-166,9,0,7);g.fill();                 // head
+  g.beginPath();g.moveTo(193,H-156);g.lineTo(211,H-156);g.lineTo(214,H-118);g.lineTo(190,H-118);g.closePath();g.fill(); // torso
+  g.fillRect(192,H-118,7,26);g.fillRect(203,H-118,7,26);        // legs
+  g.fillRect(186,H-152,8,26);g.fillRect(208,H-152,8,26);        // arms
+  g.fillStyle=blow;g.fillRect(196,H-174,3,12);                  // rim light on the head
+  g.fillStyle="rgba(238,241,230,0.55)";g.fillRect(213,H-150,3,22);
+  // light shafts
+  g.strokeStyle="rgba(238,241,230,0.22)";g.lineWidth=2;
+  g.beginPath();g.moveTo(W*0.72,H*0.30);g.lineTo(W*0.5,H);g.moveTo(W*0.72,H*0.30);g.lineTo(W*0.95,H);g.stroke();
+}
+
+function drawLineArt(cv){
+  const g=cv.getContext("2d");
+  const ink0="#11141C",ink1="#0D1017",cream="#DAC4AE",cream2="#E8DBCB";
+  g.fillStyle=ink0;g.fillRect(0,0,W,H);
+  g.fillStyle=ink1;g.fillRect(0,H*0.62,W,H*0.38);
+  g.strokeStyle=cream;g.lineWidth=1.3;g.lineJoin="round";g.lineCap="round";
+  // ground line
+  g.beginPath();g.moveTo(0,H*0.72);g.lineTo(W,H*0.72);g.stroke();
+  // house
+  g.beginPath();g.moveTo(70,H*0.72);g.lineTo(70,H*0.42);g.lineTo(150,H*0.42);g.lineTo(150,H*0.72);g.stroke();
+  g.beginPath();g.moveTo(58,H*0.42);g.lineTo(110,H*0.26);g.lineTo(162,H*0.42);g.stroke();
+  g.beginPath();g.moveTo(96,H*0.72);g.lineTo(96,H*0.56);g.lineTo(124,H*0.56);g.lineTo(124,H*0.72);g.stroke();
+  // window with warm glow (night)
+  g.fillStyle="rgba(232,219,203,0.18)";g.fillRect(80,H*0.46,20,18);
+  g.strokeStyle=cream2;g.strokeRect(80,H*0.46,20,18);
+  // tree
+  g.strokeStyle=cream;
+  g.beginPath();g.moveTo(220,H*0.72);g.lineTo(220,H*0.50);g.stroke();
+  g.beginPath();g.arc(220,H*0.44,26,0,7);g.stroke();
+  g.beginPath();g.arc(240,H*0.50,18,0,7);g.stroke();
+  // cart
+  g.strokeRect(300,H*0.62,64,20);
+  g.beginPath();g.arc(314,H*0.66,9,0,7);g.arc(350,H*0.66,9,0,7);g.stroke();
+  // small figure
+  g.beginPath();g.arc(410,H*0.56,7,0,7);g.stroke();
+  g.beginPath();g.moveTo(410,H*0.59);g.lineTo(410,H*0.68);g.moveTo(410,H*0.61);g.lineTo(398,H*0.65);g.moveTo(410,H*0.61);g.lineTo(422,H*0.65);g.moveTo(410,H*0.68);g.lineTo(402,H*0.74);g.moveTo(410,H*0.68);g.lineTo(418,H*0.74);g.stroke();
+  // far buildings
+  g.strokeStyle="rgba(218,196,174,0.45)";
+  for(let i=0;i<6;i++){const x=440+i*20;g.beginPath();g.moveTo(x,H*0.72);g.lineTo(x,H*0.58);g.lineTo(x+14,H*0.58);g.lineTo(x+14,H*0.72);g.stroke();}
+  // stars
+  g.fillStyle="rgba(232,219,203,0.6)";
+  for(let i=0;i<40;i++){const x=(i*97)%W,y=(i*53)%(H*0.4);g.fillRect(x,y,1.4,1.4);}
+  // label
+  g.fillStyle=cream2;g.font="700 11px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
+  g.fillText("LINE ART / NIGHT",20,26);
 }
 
 function drawTilemap(cv){
