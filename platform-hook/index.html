@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كتاب حيّ — كل درس حكاية</title>
+<style>
+  :root{
+    --ink:#000000;--wood:#403830;--wood2:#706050;--orange:#DB6C3E;
+    --white:#F8F8F8;--cream:#EFE4CE;--red:#C0342B;--grey:#8C8478;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--white);
+    font-family:"Noto Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+  body{padding:0 0 28px}
+  .wrap{max-width:430px;margin:0 auto;padding:22px 18px 0;position:relative}
+  .brand{font-size:12px;color:var(--grey);display:flex;align-items:center;gap:8px}
+  .brand i{width:8px;height:8px;border-radius:50%;background:var(--orange);display:block}
+  h1{font-size:34px;line-height:1.28;margin:18px 0 4px;font-weight:700;color:var(--white)}
+  h1 span{display:block;color:var(--orange);font-size:38px}
+  .sub{font-size:14px;line-height:1.9;color:#C9C2B6;margin:10px 0 0}
+  .stage{position:relative;margin:6px -18px 0}
+  .stage svg{display:block;width:100%;height:auto}
+  .cta{background:var(--cream);border:2px solid var(--red);border-radius:12px;
+    padding:14px 16px 16px;margin:6px 0 0}
+  .cta h2{font-size:15px;margin:0 0 8px;color:#8A2F26;font-weight:700}
+  .cta p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#6A5C46}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:46px;
+    background:var(--red);color:#FFF3E4;border-radius:8px;font-size:15px;font-weight:700;
+    text-decoration:none}
+  .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .chip{flex:1 1 44%;min-height:44px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(248,248,248,.22);border-radius:10px;color:#D8D2C6;
+    font-size:13px;text-decoration:none;padding:10px}
+  footer{margin-top:22px;padding-top:12px;border-top:1px solid rgba(248,248,248,.14);
+    font-size:12px;color:rgba(248,248,248,.55);display:flex;gap:6px;
+    direction:ltr;justify-content:flex-start}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i></i> كتاب حيّ · دروس المنصة</div>
+
+  <h1>كل درس<span>حكاية</span></h1>
+  <p class="sub">شرح، أمثلة، وتدريب على نفس الصفحة. الدرس يبدأ بمشهد، وبعدين يسأل، وبعدين يثبّت القاعدة — مش نص طويل تقراه.</p>
+
+  <div class="stage">
+    <svg viewBox="0 0 430 300" role="img" aria-label="غرفة درس صغيرة بمنظور أيزومترك">
+      <defs>
+        <radialGradient id="pool" cx="50%" cy="66%" r="46%">
+          <stop offset="0" stop-color="#706050" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="430" height="300" fill="#000"/>
+      <rect width="430" height="300" fill="url(#pool)"/>
+      <!-- walls -->
+      <path d="M215 96 L47 148 L47 226 L215 174 Z" fill="#1E1812"/>
+      <path d="M215 96 L383 148 L383 226 L215 174 Z" fill="#2B221A"/>
+      <!-- shelves -->
+      <g stroke="#6E5A44" stroke-width="2.2" fill="none">
+        <path d="M62 190 L200 148"/><path d="M62 172 L200 130"/><path d="M62 208 L200 166"/>
+        <path d="M368 190 L230 148"/><path d="M368 172 L230 130"/>
+      </g>
+      <!-- floor -->
+      <path d="M215 174 L47 226 L215 278 L383 226 Z" fill="#8A7458"/>
+      <path d="M47 226 L215 278 L383 226 L383 236 L215 288 L47 236 Z" fill="#6E5A44"/>
+      <!-- rug -->
+      <path d="M215 226 L143 202 L215 178 L287 202 Z" fill="#A8825C" opacity=".55"/>
+      <!-- desk -->
+      <path d="M118 208 L172 190 L252 214 L198 232 Z" fill="#2E241B"/>
+      <rect x="140" y="186" width="5" height="22" fill="#6E5A44"/>
+      <rect x="212" y="196" width="5" height="22" fill="#6E5A44"/>
+      <!-- book + lamp -->
+      <path d="M162 188 L198 177 L214 184 L178 195 Z" fill="#D9C7A6"/>
+      <circle cx="212" cy="164" r="6" fill="#DB6C3E"/>
+      <!-- figures -->
+      <g fill="#C9B79A"><circle cx="284" cy="212" r="7"/><rect x="277" y="220" width="14" height="20" rx="3"/></g>
+      <g fill="#8A7458"><circle cx="316" cy="220" r="6"/><rect x="310" y="227" width="12" height="17" rx="3"/></g>
+    </svg>
+  </div>
+
+  <div class="cta">
+    <h2>الدرس بقى لعبة</h2>
+    <p>افتح الدرس، جرّب الإجابة، وارجع للقاعدة في نفس الصفحة.</p>
+    <a class="btn" href="https://gamal215.github.io/livebook/">افتح الدرس</a>
+  </div>
+
+  <div class="row">
+    <a class="chip" href="https://gamal215.github.io/styles/livebook-template/">قالب الدرس</a>
+    <a class="chip" href="https://gamal215.github.io/styles/">مكتبة الستايلات</a>
+  </div>
+
+  <footer><span>©</span><span>جمال أيمن</span><span>2026</span></footer>
+</div>
+</body>
+</html>
