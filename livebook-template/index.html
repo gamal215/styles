@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب درس · كتاب حيّ</title>
+<style>
+  :root{
+    --navy:#10121E; --layer:#161A2B; --mint:#00DEB7; --cream:#FCF4DD;
+    --white:#F9FBFF; --grey:#A3A6B3; --pill:#204B3D; --glass:rgba(249,251,255,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--navy);color:var(--cream);
+    font-family:"Noto Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+  body{padding:0 0 40px}
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:18px 16px 0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .brand{font-size:13px;color:var(--grey)}
+  .pill{background:var(--pill);color:var(--cream);font-size:12px;padding:6px 12px;border-radius:999px}
+  h1{font-size:26px;line-height:1.35;margin:6px 0 6px;color:var(--white);font-weight:700}
+  .crumb{font-size:13px;color:var(--grey);margin-bottom:16px}
+  .card{background:var(--glass);border:1px solid rgba(252,244,221,.45);border-radius:14px;padding:16px}
+  .lead{font-size:15px;line-height:1.9;color:var(--cream);margin:0 0 18px}
+  h2{font-size:18px;margin:22px 0 8px;color:var(--white)}
+  .hint{font-size:14px;line-height:1.8;color:var(--grey);margin:0 0 12px}
+  .sentence{font-size:24px;line-height:1.7;text-align:center;color:var(--cream);margin:6px 0 0;min-height:44px}
+  .counter{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-bottom:8px}
+  .bar{height:3px;border-radius:3px;background:rgba(252,244,221,.14);margin:0 0 12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .25s}
+  .ask{font-size:13px;color:var(--grey);text-align:center;margin:10px 0 0}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .answers button{min-height:48px;border-radius:12px;border:1.5px solid rgba(0,222,183,.7);
+    background:rgba(0,222,183,.08);color:var(--cream);font-size:16px;font-family:inherit;
+    padding:12px 10px;cursor:pointer}
+  .answers button:active{background:rgba(0,222,183,.22)}
+  .answers button[aria-pressed="true"]{background:var(--mint);color:var(--navy);font-weight:700;border-color:var(--mint)}
+  .answers button[disabled]{opacity:.55}
+  .rules{list-style:none;padding:0;margin:10px 0 0}
+  .rules li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(252,244,221,.12)}
+  .rules li:last-child{border-bottom:0}
+  .num{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--navy);
+    font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;
+    font-family:"DejaVu Sans Mono",monospace}
+  .rule-t{font-size:15px;color:var(--white);font-weight:700;display:block;margin-bottom:2px}
+  .rule-b{font-size:14px;line-height:1.8;color:var(--cream)}
+  .ex{color:var(--mint)}
+  footer{margin:26px 0 0;padding-top:14px;border-top:1px solid rgba(252,244,221,.15);
+    font-size:12px;color:rgba(252,244,221,.7);display:flex;gap:6px;direction:ltr;justify-content:flex-start}
+  .note{margin-top:10px;font-size:12px;color:var(--grey);line-height:1.7}
+  .note a{color:var(--mint)}
+</style>
+</head>
+<body>
+<canvas class="stars" id="sky"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand" id="brand"></div>
+    <div class="pill" id="pill"></div>
+  </header>
+  <h1 id="title"></h1>
+  <div class="crumb" id="crumb"></div>
+  <p class="lead" id="lead"></p>
+  <div id="quiz"></div>
+  <div id="rulesbox"></div>
+  <p class="note" id="note"></p>
+  <footer><span>©</span><span>جمال أيمن</span><span>2026</span></footer>
+</div>
+<script>
+/* ============================================================
+   قالب درس «كتاب حيّ» — الغامق (اختيار جيمي، ١٦ ديسمبر ٢٠٢٦)
+   عدّل الكائن LESSON بس. مفيش داعي تلمس الـ CSS ولا الـ renderer.
+   ============================================================ */
+var LESSON = {
+  brand: "كتاب حيّ",
+  pill: "درس تجريبي",
+  title: "الجملة الاسمية والفعلية",
+  crumb: "عربي · الصف الثالث الابتدائي · الترم الثاني",
+  lead: "الجملة التي تبدأ باسم جملة اسمية، والتي تبدأ بفعل — ماضٍ أو مضارع أو أمر — جملة فعلية. وأول كلمة في الجملة هي التي تدلك.",
+  quizTitle: "حدّد نوع الجملة",
+  quizHint: "اقرأ الجملة، وانظر إلى أول كلمة فيها، ثم اختر نوعها.",
+  quiz: [
+    { sentence: "الْمَدْرَسَةُ نَظِيفَةٌ.", ok: "اسمية", no: "فعلية", why: "أول كلمة «الْمَدْرَسَةُ» اسم." },
+    { sentence: "كَتَبَ التِّلْمِيذُ الدَّرْسَ.", ok: "فعلية", no: "اسمية", why: "أول كلمة «كَتَبَ» فعل ماضٍ." },
+    { sentence: "الْكِتَابُ مُفِيدٌ.", ok: "اسمية", no: "فعلية", why: "أول كلمة «الْكِتَابُ» اسم." },
+    { sentence: "تَلْعَبُ الطِّفْلَةُ.", ok: "فعلية", no: "اسمية", why: "أول كلمة «تَلْعَبُ» فعل مضارع." },
+    { sentence: "الْقَلَمُ فِي الْحَقِيبَةِ.", ok: "اسمية", no: "فعلية", why: "أول كلمة «الْقَلَمُ» اسم." },
+    { sentence: "اقْرَأِ الْقِصَّةَ.", ok: "فعلية", no: "اسمية", why: "أول كلمة «اقْرَأْ» فعل أمر." },
+    { sentence: "الطَّالِبُ مُجْتَهِدٌ.", ok: "اسمية", no: "فعلية", why: "أول كلمة «الطَّالِبُ» اسم." },
+    { sentence: "وَضَعَ خَالِدٌ الْقَلَمَ.", ok: "فعلية", no: "اسمية", why: "أول كلمة «وَضَعَ» فعل ماضٍ." },
+    { sentence: "الشَّمْسُ مُشْرِقَةٌ.", ok: "اسمية", no: "فعلية", why: "أول كلمة «الشَّمْسُ» اسم." },
+    { sentence: "يَقْرَأُ الْوَلَدُ.", ok: "فعلية", no: "اسمية", why: "أول كلمة «يَقْرَأُ» فعل مضارع." }
+  ],
+  rulesTitle: "القواعد",
+  rules: [
+    { t: "الجملة الاسمية", b: "هي التي تبدأ باسم — ", ex: "التِّلْمِيذُ مُجْتَهِدٌ / الْمَدْرَسَةُ جَمِيلَةٌ / الْكِتَابُ مُفِيدٌ." },
+    { t: "الجملة الفعلية", b: "هي التي تبدأ بفعل (ماضٍ أو مضارع أو أمر) — ", ex: "كَتَبَ التِّلْمِيذُ الدَّرْسَ / تَلْعَبُ الطِّفْلَةُ / اقْرَأِ الْقِصَّةَ." },
+    { t: "كيف نعرف؟", b: "انظر إلى أول كلمة في الجملة: اسمًا كانت فهي اسمية، وفعلًا كانت فهي فعلية.", ex: "" },
+    { t: "خد بالك", b: "«الْقَلَمُ فِي الْحَقِيبَةِ» اسمية لأنها بدأت باسم، و«وَضَعَ خَالِدٌ الْقَلَمَ» فعلية لأنها بدأت بفعل.", ex: "" }
+  ],
+  note: "قالب جاهز — النص ده يتغيّر لكل درس. الشكل واحد، والمحتوى بيتغيّر.",
+  noteHref: "",
+  noteHrefText: ""
+};
+
+(function(){
+  function el(id){ return document.getElementById(id); }
+  el("brand").textContent = LESSON.brand;
+  el("pill").textContent = LESSON.pill;
+  el("title").textContent = LESSON.title;
+  el("crumb").textContent = LESSON.crumb;
+  el("lead").textContent = LESSON.lead;
+
+  var box = el("quiz");
+  var h = document.createElement("h2"); h.textContent = LESSON.quizTitle; box.appendChild(h);
+  var hint = document.createElement("p"); hint.className = "hint"; hint.textContent = LESSON.quizHint; box.appendChild(hint);
+
+  var card = document.createElement("div"); card.className = "card";
+  var counter = document.createElement("div"); counter.className = "counter";
+  var cLeft = document.createElement("span"), cRight = document.createElement("span");
+  counter.appendChild(cLeft); counter.appendChild(cRight); card.appendChild(counter);
+  var bar = document.createElement("div"); bar.className = "bar"; var fill = document.createElement("i");
+  bar.appendChild(fill); card.appendChild(bar);
+  var sent = document.createElement("p"); sent.className = "sentence"; card.appendChild(sent);
+  var ask = document.createElement("p"); ask.className = "ask"; ask.textContent = "اختر الإجابة"; card.appendChild(ask);
+  var answers = document.createElement("div"); answers.className = "answers"; card.appendChild(answers);
+  var fb = document.createElement("p"); fb.className = "ask"; fb.style.minHeight = "20px"; fb.style.color = "var(--mint)"; card.appendChild(fb);
+  box.appendChild(card);
+
+  var i = 0, score = 0, locked = false;
+
+  function render(){
+    locked = false;
+    var item = LESSON.quiz[i];
+    cLeft.textContent = "جملة " + (i + 1) + " من " + LESSON.quiz.length;
+    cRight.textContent = "صح: " + score;
+    fill.style.width = (i / LESSON.quiz.length * 100) + "%";
+    sent.textContent = item.sentence;
+    fb.textContent = "";
+    answers.innerHTML = "";
+    [item.ok, item.no].forEach(function(label){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label;
+      b.addEventListener("click", function(){ pick(b, label === item.ok, item); });
+      answers.appendChild(b);
+    });
+  }
+
+  function pick(btn, correct, item){
+    if (locked) return;
+    locked = true;
+    btn.setAttribute("aria-pressed", "true");
+    if (correct) score++;
+    fb.textContent = correct ? ("صح — " + item.why) : ("لأ — " + item.why);
+    fb.style.color = correct ? "var(--mint)" : "var(--cream)";
+    cRight.textContent = "صح: " + score;
+    Array.prototype.forEach.call(answers.children, function(b){ b.disabled = true; });
+    setTimeout(function(){
+      i++;
+      if (i < LESSON.quiz.length) { render(); }
+      else {
+        fill.style.width = "100%";
+        cLeft.textContent = "خلصت";
+        sent.textContent = "نتيجتك: " + score + " من " + LESSON.quiz.length;
+        ask.textContent = score === LESSON.quiz.length ? "ممتاز" : "راجع القواعد تحت";
+        answers.innerHTML = "";
+        fb.textContent = "";
+      }
+    }, 1100);
+  }
+
+  render();
+
+  var rb = el("rulesbox");
+  var rh = document.createElement("h2"); rh.textContent = LESSON.rulesTitle; rb.appendChild(rh);
+  var ul = document.createElement("ul"); ul.className = "rules";
+  LESSON.rules.forEach(function(r, n){
+    var li = document.createElement("li");
+    var num = document.createElement("span"); num.className = "num"; num.textContent = String(n + 1);
+    var wrap = document.createElement("span");
+    var t = document.createElement("span"); t.className = "rule-t"; t.textContent = r.t;
+    var b = document.createElement("span"); b.className = "rule-b"; b.textContent = r.b;
+    if (r.ex) { var e = document.createElement("span"); e.className = "ex"; e.textContent = r.ex; b.appendChild(e); }
+    wrap.appendChild(t); wrap.appendChild(b); li.appendChild(num); li.appendChild(wrap); ul.appendChild(li);
+  });
+  rb.appendChild(ul);
+
+  var note = el("note");
+  note.textContent = LESSON.note;
+  if (LESSON.noteHref) {
+    var a = document.createElement("a"); a.href = LESSON.noteHref; a.textContent = LESSON.noteHrefText || LESSON.noteHref;
+    note.appendChild(document.createTextNode(" ")); note.appendChild(a);
+  }
+
+  var c = document.getElementById("sky"), g = c.getContext("2d");
+  function draw(){
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    var s = 7;
+    for (var k = 0; k < 90; k++) {
+      s = (s * 1103515245 + 12345) % 2147483648; var x = (s / 2147483648) * innerWidth;
+      s = (s * 1103515245 + 12345) % 2147483648; var y = (s / 2147483648) * innerHeight;
+      s = (s * 1103515245 + 12345) % 2147483648; var r = 0.7 + (s / 2147483648) * 1.4;
+      s = (s * 1103515245 + 12345) % 2147483648; var a = 0.15 + (s / 2147483648) * 0.4;
+      g.fillStyle = "rgba(249,251,255," + a.toFixed(2) + ")";
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+  }
+  draw(); addEventListener("resize", draw);
+})();
+</script>
+</body>
+</html>
