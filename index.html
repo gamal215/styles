@@ -6136,7 +6136,8 @@ try{
   popLayers(document.getElementById("deep-layers"));
 }catch(e){console.error("DEEPFAIL "+e.message)}
 
-function drawGameGround(cv){
+function drawGameGround(cv,opt){
+  const SIL=(opt&&opt.silhouette)||"city";   // city | hills | none
   const g=cv.getContext("2d");
   const STONE=["#CBBA98","#C4B28F","#BCA986","#B4A07C","#AB9773","#CFBE9D"];
   const SAND="#E4C060",INK="#27160B",OLIVE="#A2A83C",PINK="#C16C7A";
@@ -6156,23 +6157,25 @@ function drawGameGround(cv){
     if(rnd()<.16){let cx=p.x+(rnd()-.5)*TW*.5,cy=p.y+TH*.42;g.strokeStyle="rgba(39,22,11,.5)";g.lineWidth=1.4;g.beginPath();g.moveTo(cx,cy);for(let k=0;k<3;k++){cx+=(rnd()-.5)*10;cy+=4+rnd()*4;g.lineTo(cx,cy)}g.stroke()}
     if(rnd()<.07){g.fillStyle=SAND;g.beginPath();g.moveTo(p.x+TW/2,p.y+TH/2);g.lineTo(p.x+TW/2-8,p.y+TH/2+3);g.lineTo(p.x+TW/2-3,p.y+TH/2+8);g.closePath();g.fill();g.strokeStyle=INK;g.lineWidth=1;g.stroke()}
   }
-  // ---------- سماء ٣ شرايط مسطحة + سيلويت بعيد (بيتحرق مع الأرض)
-  (function sky(){
+  // ---------- سماء ٣ شرايط مسطحة + سيلويت (بذرة ثابتة = نفس المدينة كل مرة) — خيار silhouette: city | hills | none
+  (function sky(SIL){
     const BYs=OY+TH/2, SK=["#D3A94A","#E4C060","#EBD08A"], FAR="#CBA84F", NEAR="#9E7F33";
     g.fillStyle=SK[0];g.fillRect(0,0,W,BYs*0.30);
     g.fillStyle=SK[1];g.fillRect(0,BYs*0.30,W,BYs*0.25);
     g.fillStyle=SK[2];g.fillRect(0,BYs*0.55,W,BYs*0.45);
-    const ridge=(col,a,b,step)=>{
+    if(SIL==="none")return;
+    let ss=20010221;const sr=()=>{ss=(ss*1103515245+12345)%2147483648;return ss/2147483648};
+    const ridge=(col,a,b,step,city)=>{
       let x=-24;
       while(x<W+24){
-        const w=step+rnd()*step*1.5, hh=a+rnd()*(b-a);
+        const w=step+sr()*step*1.5, hh=a+sr()*(b-a), k=sr();
         g.fillStyle=col;
-        if(rnd()<0.7){
+        if(city&&k<0.7){
           g.fillRect(x,BYs-hh,w,hh+2);
-          if(rnd()<0.55){const n=Math.max(2,Math.round(w/9));
+          const k2=sr();
+          if(k2<0.55){const n=Math.max(2,Math.round(w/9));
             for(let i=0;i<n;i++)g.fillRect(x+i*(w/n),BYs-hh-5,(w/n)*0.55,6);
-          } else if(rnd()<0.5){
-            g.fillRect(x,BYs-hh,w,hh+2);
+          } else if(sr()<0.5){
             g.beginPath();g.moveTo(x,BYs-hh);g.quadraticCurveTo(x+w/2,BYs-hh-w*0.42,x+w,BYs-hh);g.closePath();g.fill();
           }
         } else {
@@ -6181,9 +6184,9 @@ function drawGameGround(cv){
         x+=w;
       }
     };
-    ridge(FAR,BYs*0.50,BYs*0.70,34);
-    ridge(NEAR,BYs*0.30,BYs*0.30,46);
-  })();
+    ridge(FAR,BYs*0.50,BYs*0.70,34,SIL!=="hills");
+    ridge(NEAR,BYs*0.30,BYs*0.30,46,SIL!=="hills");
+  })(SIL);
   const BY=OY+TH/2, WH=FH;
   g.beginPath();g.moveTo(0,BY);g.lineTo(W,BY);g.lineTo(W,BY-WH);g.lineTo(0,BY-WH);g.closePath();
   g.fillStyle=STONE[2];g.fill();

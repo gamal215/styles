@@ -2,7 +2,8 @@
    مرة واحدة: GroundKit.bake(...) → canvas. بعدها كل فريم: drawImage واحدة.
    الخيارات: W,H (مقاس الشاشة بـ CSS px) · horizon (خط قاعدة الحيطة) ·
    tiles,wall,tower (صور) · tileW,tileH (٦٤×٣٢) · K (كثافة الصور: ١ أو ٢) ·
-   low (الوضع الخفيف) · seed (نفس البذرة = نفس الأرضية كل مرة)
+   low (الوضع الخفيف) · seed (نفس البذرة = نفس الأرضية كل مرة) ·
+   silhouette ('city' افتراضي | 'hills' | 'none') — الشكل ثابت ببذرة مقفولة
    © جمال أيمن 2026 */
 (function (root) {
   var TONES = ['#CBBA98', '#C4B28F', '#BCA986', '#B4A07C', '#AB9773', '#CFBE9D'];
@@ -27,33 +28,38 @@
     var t0 = (root.performance || Date).now();
 
     var BYs = horizon;
-    // ---------- سماء ٣ شرايط مسطحة + سيلويت جبال/أبراج بعيدة
+    // ---------- سماء ٣ شرايط مسطحة + سيلويت (بذرة ثابتة = نفس المدينة كل مرة) — o.silhouette: city | hills | none
+    var SIL = o.silhouette || 'city';
     var SK = ['#D3A94A', '#E4C060', '#EBD08A'], FAR = '#CBA84F', NEAR = '#9E7F33';
     g.fillStyle = SK[0]; g.fillRect(0, 0, W, BYs * 0.30);
     g.fillStyle = SK[1]; g.fillRect(0, BYs * 0.30, W, BYs * 0.25);
     g.fillStyle = SK[2]; g.fillRect(0, BYs * 0.55, W, BYs * 0.45 + 1);
-    function ridge(col, a, b, step) {
-      var x = -24;
-      while (x < W + 24) {
-        var w = step + rnd() * step * 1.5, hh = a + rnd() * (b - a);
-        g.fillStyle = col;
-        if (rnd() < 0.7) {
-          g.fillRect(x, BYs - hh, w, hh + 2);
-          if (rnd() < 0.55) {
-            var n = Math.max(2, Math.round(w / 9)), cw = w / n;
-            for (var i = 0; i < n; i++) g.fillRect(x + i * cw, BYs - hh - 5, cw * 0.55, 6);
-          } else if (rnd() < 0.5) {
+    if (SIL !== 'none') {
+      var ss = 20010221;
+      var sr = function () { ss = (ss * 1103515245 + 12345) % 2147483648; return ss / 2147483648; };
+      var ridge = function (col, a, b, step, city) {
+        var x = -24;
+        while (x < W + 24) {
+          var w = step + sr() * step * 1.5, hh = a + sr() * (b - a), kk = sr();
+          g.fillStyle = col;
+          if (city && kk < 0.7) {
             g.fillRect(x, BYs - hh, w, hh + 2);
-            g.beginPath(); g.moveTo(x, BYs - hh); g.quadraticCurveTo(x + w / 2, BYs - hh - w * 0.42, x + w, BYs - hh); g.closePath(); g.fill();
+            var k2 = sr();
+            if (k2 < 0.55) {
+              var n = Math.max(2, Math.round(w / 9)), cw = w / n;
+              for (var i2 = 0; i2 < n; i2++) g.fillRect(x + i2 * cw, BYs - hh - 5, cw * 0.55, 6);
+            } else if (sr() < 0.5) {
+              g.beginPath(); g.moveTo(x, BYs - hh); g.quadraticCurveTo(x + w / 2, BYs - hh - w * 0.42, x + w, BYs - hh); g.closePath(); g.fill();
+            }
+          } else {
+            g.beginPath(); g.moveTo(x, BYs); g.quadraticCurveTo(x + w / 2, BYs - hh * 1.35, x + w, BYs); g.closePath(); g.fill();
           }
-        } else {
-          g.beginPath(); g.moveTo(x, BYs); g.quadraticCurveTo(x + w / 2, BYs - hh * 1.35, x + w, BYs); g.closePath(); g.fill();
+          x += w;
         }
-        x += w;
-      }
+      };
+      ridge(FAR, BYs * 0.50, BYs * 0.70, 34, SIL !== 'hills');
+      ridge(NEAR, BYs * 0.30, BYs * 0.30, 46, SIL !== 'hills');
     }
-    ridge(FAR, BYs * 0.50, BYs * 0.70, 34);
-    ridge(NEAR, BYs * 0.30, BYs * 0.30, 46);
     g.fillStyle = SAND;
     g.fillRect(0, BYs, W, H - BYs);
 
@@ -86,7 +92,7 @@
 
     try { g.getImageData(0, 0, 1, 1); } catch (e) {}   // flush: من غيرها القياس بيكدب (الرسم مؤجل على GPU) — محتاج same-origin
     cv.bakeMs = Math.round((root.performance || Date).now() - t0);
-    cv.meta = { W: W, H: H, K: K, horizon: horizon, tileW: tileW, tileH: tileH, low: low, tilesDrawn: drawn };
+    cv.meta = { W: W, H: H, K: K, horizon: horizon, tileW: tileW, tileH: tileH, low: low, silhouette: SIL, tilesDrawn: drawn };
     return cv;
   }
 
@@ -99,5 +105,5 @@
     ctx.fill();
   }
 
-  root.GroundKit = { bake: bake, shadow: shadow, TONES: TONES, SAND: SAND };
+  root.GroundKit = { bake: bake, shadow: shadow, TONES: TONES, SAND: SAND, SILHOUETTES: ['city', 'hills', 'none'] };
 })(window);

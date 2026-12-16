@@ -73,23 +73,25 @@ function bake(){
       if(rnd()<.06){g.fillStyle='rgba(39,22,11,.12)';g.beginPath();g.ellipse(p.x,p.y+TH*.62,11,4.6,0,0,7);g.fill()}
     }
   }
-  // ---------- سماء ٣ شرايط + سيلويت بعيد
-  (function sky(){
+  // ---------- سماء ٣ شرايط + سيلويت (بذرة ثابتة = نفس المدينة كل مرة) — silhouette: city | hills | none
+  (function sky(SIL){
     const BYs=OY+TH/2, SK=['#D3A94A','#E4C060','#EBD08A'], FAR='#CBA84F', NEAR='#9E7F33';
     g.fillStyle=SK[0];g.fillRect(0,0,W,BYs*0.30);
     g.fillStyle=SK[1];g.fillRect(0,BYs*0.30,W,BYs*0.25);
     g.fillStyle=SK[2];g.fillRect(0,BYs*0.55,W,BYs*0.45+1);
-    const ridge=(col,a,b,step)=>{
+    if(SIL==='none')return;
+    let ss=20010221;const sr=()=>{ss=(ss*1103515245+12345)%2147483648;return ss/2147483648};
+    const ridge=(col,a,b,step,city)=>{
       let x=-24;
       while(x<W+24){
-        const w=step+rnd()*step*1.5, hh=a+rnd()*(b-a);
+        const w=step+sr()*step*1.5, hh=a+sr()*(b-a), kk=sr();
         g.fillStyle=col;
-        if(rnd()<0.7){
+        if(city&&kk<0.7){
           g.fillRect(x,BYs-hh,w,hh+2);
-          if(rnd()<0.55){const n=Math.max(2,Math.round(w/9)),cw=w/n;
+          const k2=sr();
+          if(k2<0.55){const n=Math.max(2,Math.round(w/9)),cw=w/n;
             for(let i=0;i<n;i++)g.fillRect(x+i*cw,BYs-hh-5,cw*0.55,6);
-          } else if(rnd()<0.5){
-            g.fillRect(x,BYs-hh,w,hh+2);
+          } else if(sr()<0.5){
             g.beginPath();g.moveTo(x,BYs-hh);g.quadraticCurveTo(x+w/2,BYs-hh-w*0.42,x+w,BYs-hh);g.closePath();g.fill();
           }
         } else {
@@ -98,9 +100,9 @@ function bake(){
         x+=w;
       }
     };
-    ridge(FAR,BYs*0.50,BYs*0.70,34);
-    ridge(NEAR,BYs*0.30,BYs*0.30,46);
-  })();
+    ridge(FAR,BYs*0.50,BYs*0.70,34,SIL!=='hills');
+    ridge(NEAR,BYs*0.30,BYs*0.30,46,SIL!=='hills');
+  })('city');
   // ---------- back wall (band across the frame) + gate tower
   const BY=OY+TH/2, WH=FH;
   (function backWall(){
