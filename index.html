@@ -228,6 +228,8 @@
 .s78 h2{color:#4F4F59}.s78 .src,.s78 .meta{color:#6E6E78}
 .s79{padding:0;background:#241608;border:2px solid #E8A33D;border-radius:6px}
 .s79 h2{color:#F5E9D2}.s79 .src,.s79 .meta{color:#C9A87E}
+.s80{padding:0;background:#0E1019;border:1px solid #00DEB7;border-radius:10px}
+.s80 h2{color:#FCF4DD}.s80 .src,.s80 .meta{color:#9FA6B5}.s80 .sw{padding-top:0}
 </style>
 </head>
 <body>
@@ -671,7 +673,8 @@ const EXTRA=[
  {id:"elattar",name:"العطار — أنمي مصري بلا كلام",src:"ستايل الفيلم القصير لـ Mohamed Tarek Elattar (2:13، أنمي 2D، بلا كلام): مستوحى من شغله — مش بتاعنا ومفيش أي أصل منقول منه",meta:"العطار (مقيس من 4 كادرات): رمل #CEAD88، برتقالي محروق #BB7854، صدأ #844731، سما باهتة #B0D1E4، كحلي #262C3E، أحمر غامق #561B17، أسود الخطوط #251114، رمادي كريمي #C7C9CA — خط أسود 1.3px، تلوين خلاية مسطح، إيقاع حركة بطيء (كل 6 ثواني بيت واحد)، إضاءة جانبية واحدة دافية من فوق يمين، وممنوع: أي كلام أو تعليق صوتي، تدرّجات ناعمة، 3D، أو تفاصيل تحت 2px.",sw:["#CEAD88","#BB7854","#844731","#B0D1E4","#262C3E","#561B17","#251114","#C7C9CA"],draw:drawElattar,shell:"s76"},
  {id:"tilemap",name:"خريطة 16-bit (من فوق)",src:"من فيديو A lếch san đơ đờ ri đỗ (جروب Hội lập trình Game Việt Nam): خريطة 16×16 بثلاث طبقات عمق — دراسة ستايل، مش أصول اللعبة",meta:"تايلماب: واجهة #040807 و#152423 و#1D2D2B · خريطة #284734 و#3C553C و#478356 و#5D8363 و#6AA46C و#82AA6C — مربعات 16×16، حواف حادة بدون anti-aliasing، 3 طبقات عمق، auto-tiles للحواف، ميّة 3-6 فريمات، وسطوع الخلفية أقل من المقدمة.",sw:["#040807","#152423","#1D2D2B","#284734","#3C553C","#478356","#5D8363","#6AA46C","#82AA6C"],draw:drawTilemap,shell:"s77"},
  {id:"pastel-palace",name:"قصر باستيل (High-Key 3D)",src:"من فيديو DS Phong: مشهد 3D بإضاءة مسطحة عالية وظل رمادي فاتح — دراسة ستايل، مش فن الفيديو الأصلي",meta:"باستيل: #ECEDEE و#D9DBDF و#CDD1DC و#CBCFDB و#AFACA1 + وردي #E7A7C4 وبنفسجي #B9AEE0 وسما #BFD9EE — إضاءة مسطحة عالية، ظل رمادي فاتح مش أسود، ضباب أبيض على المسافات، جزيئات بيضاء، صفر أسود، ولون مشبع واحد لكل عنصر تفاعلي. أخف على موبايل ضعيف من أي ستايل سينمائي غامق.",sw:["#ECEDEE","#D9DBDF","#CDD1DC","#CBCFDB","#AFACA1","#E7A7C4","#B9AEE0"],draw:drawPastelPalace,shell:"s78"},
- {id:"anime-hud",name:"HUD لعبة أنمي 3D موبايل",src:"من منشور جيمي في جروب Mobile Gamers: HUD موبايل — ليفل 60، HP 1276، 6 مهارات، بوكس مهمة فوق شمال، جويستيك شمال، ويل مهارات يمين، وكروت تحت. المصغّرة هي المرجع — دراسة ستايل، مش أصول اللعبة",meta:"HUD: مشهد دافي #7A4B2A و#A9703C و#4E2F1B، بانل #18100A بشفافية 82%، أكسنت برتقالي-ذهبي #E8A33D و#B4761F، HP #D8482F على #4A2418، نص كريمي #F5E9D2، مهارات #3E7FBF و#8E4BB0 و#2E9E7A و#D8543A — كل عنصر على دايرة أو شريط، الـHUD هو الموضوع مش المشهد، أرقام لاتينية صريحة (LV 60 / HP 1276)، والمهارات على قوس واحد مش شبكة.",sw:["#7A4B2A","#A9703C","#4E2F1B","#E8A33D","#D8482F","#F5E9D2","#3E7FBF","#8E4BB0"],draw:drawAnimeHud,shell:"s79"}
+ {id:"anime-hud",name:"HUD لعبة أنمي 3D موبايل",src:"من منشور جيمي في جروب Mobile Gamers: HUD موبايل — ليفل 60، HP 1276، 6 مهارات، بوكس مهمة فوق شمال، جويستيك شمال، ويل مهارات يمين، وكروت تحت. المصغّرة هي المرجع — دراسة ستايل، مش أصول اللعبة",meta:"HUD: مشهد دافي #7A4B2A و#A9703C و#4E2F1B، بانل #18100A بشفافية 82%، أكسنت برتقالي-ذهبي #E8A33D و#B4761F، HP #D8482F على #4A2418، نص كريمي #F5E9D2، مهارات #3E7FBF و#8E4BB0 و#2E9E7A و#D8543A — كل عنصر على دايرة أو شريط، الـHUD هو الموضوع مش المشهد، أرقام لاتينية صريحة (LV 60 / HP 1276)، والمهارات على قوس واحد مش شبكة.",sw:["#7A4B2A","#A9703C","#4E2F1B","#E8A33D","#D8482F","#F5E9D2","#3E7FBF","#8E4BB0"],draw:drawAnimeHud,shell:"s79"},
+ {id:"beadline",name:"خط الخرز النيون (فيديو شرحي)",src:"من فيديو مرجعي (1:06، 720×1280، بدون كلام): مشاهد شرح بكحلي نجوم + خرز نيون مترقّم معلّق على خط + كارت زجاجي لنص عربي + سطر إنجليزي رمادي تحت كل مشهد. دراسة ستايل بس — المحتوى الأصلي محتوى ديني ومفيش أي نص أو صورة أو صوت منه هنا.",meta:"خط الخرز: كحلي \u2066#10121E\u2069 وطبقة \u2066#161A2B\u2069، نيون \u2066#00DEB7\u2069 (تباين 10.8:1)، كريمي \u2066#FCF4DD\u2069 (17:1)، أبيض \u2066#F9FBFF\u2069، رمادي \u2066#A3A6B3\u2069 (7.7:1)، بيل أخضر \u2066#204B3D\u2069 — الخرز 26px بمسافة 8px على خط 3px عرض 121px، الكارت الزجاجي 330×42 نصف قطر 12 وحد 1px كريمي 55% وتعبئة أبيض 10%، العنوان 21px، السطر الإنجليزي 13px بمسافة 14px. أرقام لاتينية جوه الدواير (المصدر بأرقام عربية-هندية، إحنا بنلتزم باللاتيني).",sw:["#10121E","#161A2B","#00DEB7","#FCF4DD","#F9FBFF","#A3A6B3","#204B3D"],draw:drawBeadLine,shell:"s80"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4802,6 +4805,67 @@ function drawAnimeHud(cv){
   g.direction="ltr";g.textAlign="left";
   g.fillStyle="rgba(232,163,61,0.85)";g.font="400 7.5px 'Courier New',monospace";
   
+}
+
+function drawBeadLine(cv){
+  const g=cv.getContext("2d");
+  const navy="#10121E",mint="#00DEB7",cream="#FCF4DD",white="#F9FBFF",grey="#A3A6B3",pillG="#204B3D";
+  g.fillStyle=navy;g.fillRect(0,0,W,H);
+  // faint giant letters as background texture
+  g.save();g.globalAlpha=.55;g.fillStyle="#191E2E";g.font="700 140px Tahoma,sans-serif";
+  g.textAlign="center";g.direction="rtl";g.fillText("د ر س",W/2,H+34);g.restore();
+  // starfield (deterministic)
+  let sd=11;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648;};
+  for(let i=0;i<110;i++){const x=rnd()*W,y=rnd()*H*0.95,r=rnd()<0.86?0.9:1.7;
+    g.fillStyle="rgba(249,251,255,"+(0.22+rnd()*0.5).toFixed(2)+")";
+    g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  // hanging line + beads
+  const ly=66,lx0=196,lx1=364;
+  g.strokeStyle=cream;g.lineWidth=3;g.lineCap="round";
+  g.beginPath();g.moveTo(lx0,ly);g.lineTo(lx1,ly);g.stroke();
+  const beads=[[236,106,1],[280,86,2],[324,86,3]];
+  beads.forEach(function(b){
+    const x=b[0],y=b[1],n=b[2];
+    g.strokeStyle=mint;g.lineWidth=2;g.beginPath();g.moveTo(x,ly);g.lineTo(x,y-15);g.stroke();
+    g.fillStyle="rgba(0,222,183,0.20)";g.beginPath();g.arc(x,y,22,0,7);g.fill();
+    g.fillStyle=mint;g.beginPath();g.arc(x,y,15,0,7);g.fill();
+    g.fillStyle=navy;g.font="700 13px 'Courier New',monospace";g.textAlign="center";g.direction="ltr";
+    g.fillText(String(n),x,y+5);
+  });
+  // glass text card
+  const cx0=40,cy0=148,cw=480,ch=52;
+  g.fillStyle="rgba(249,251,255,0.10)";g.strokeStyle="rgba(252,244,221,0.55)";g.lineWidth=1;
+  g.beginPath();g.roundRect(cx0,cy0,cw,ch,12);g.fill();g.stroke();
+  g.direction="ltr";g.textAlign="center";g.fillStyle=cream;g.font="400 18px Tahoma,sans-serif";
+  g.fillText("ثلاث خطوات توصل للفكرة",W/2,cy0+33);
+  g.fillStyle="rgba(252,244,221,0.55)";g.font="400 10px Tahoma,sans-serif";
+  g.fillText("◆",cx0+22,cy0+33);g.fillText("◆",cx0+cw-22,cy0+33);
+  // label pill sitting on the card's top edge
+  const pw=104,px=W-40-pw,py=cy0-13;
+  g.fillStyle=pillG;g.beginPath();g.roundRect(px,py,pw,26,13);g.fill();
+  g.fillStyle=cream;g.font="400 12px Tahoma,sans-serif";g.textAlign="center";g.direction="rtl";
+  g.fillText("درس 01",px+pw/2,py+18);
+  // headline: cream + one mint keyword (RTL segments)
+  function segs(list,y){
+    let tot=0;list.forEach(function(t){g.font=t[2];tot+=g.measureText(t[0]).width;});
+    tot+=(list.length-1)*6;
+    let x=W/2+tot/2;
+    list.forEach(function(t){g.font=t[2];const w=g.measureText(t[0]).width;x-=w;
+      g.fillStyle=t[1];g.textAlign="left";g.direction="rtl";g.fillText(t[0],x,y);x-=6;});
+  }
+  segs([["الفكرة: ","#F9FBFF","700 20px Tahoma,sans-serif"],
+        ["تبدأ ","#00DEB7","700 20px Tahoma,sans-serif"],
+        ["من سؤال","#F9FBFF","700 20px Tahoma,sans-serif"]],226);
+  // one highlighted word in a mint chip
+  g.font="700 15px Tahoma,sans-serif";
+  const chipT="سؤال واحد", cw2=g.measureText(chipT).width+28, chx=W/2-cw2/2;
+  g.fillStyle=mint;g.beginPath();g.roundRect(chx,246,cw2,30,15);g.fill();
+  g.fillStyle=navy;g.textAlign="center";g.direction="rtl";g.fillText(chipT,W/2,267);
+  // small grey english caption, two lines
+  g.direction="ltr";g.textAlign="center";g.fillStyle=grey;g.font="400 10px 'Courier New',monospace";
+  g.fillText("Three steps, one card, one line of English under every scene.",W/2,300);
+  g.fillText("The neon is for what matters, never for the frame.",W/2,314);
+  g.direction="ltr";g.textAlign="left";
 }
 
 function drawTilemap(cv){
