@@ -256,6 +256,8 @@
 .s92 h2{color:#DED9D5}.s92 .src,.s92 .meta{color:#8FA8A2}.s92 .sw{padding-top:0}
 .s93{padding:0;background:#1A1E14;border:1px solid #506050;border-radius:2px}
 .s93 h2{color:#E0E0B0}.s93 .src,.s93 .meta{color:#93A08A}.s93 .sw{padding-top:0}
+.s94{padding:0;background:#E4C060;border:2px solid #27160B;border-radius:0}
+.s94 h2{color:#27160B}.s94 .src,.s94 .meta{color:#4A3A18}.s94 .sw{padding-top:0}
 </style>
 </head>
 <body>
@@ -718,6 +720,8 @@ const EXTRA=[
  {id:"yellowbait",name:"أصفر إعلاني (ستيكرات وأسهم)",src:"من ريل Ahmed Ali (٣٤ ثانية): خلفية أصفر صارخ، نص أسود عريض، كروت ستيكر مايلة (كارت ٠ دولار، شيب نجمة، ساعة إيقاف)، وشرائط كابشن سودا على الكلام. دراسة ستايل — مفيش أي أصل منقول.",meta:"Yellow bait: أصفر ⁦#F8C000⁩ 56% و⁦#F8E050⁩ 13% + أسود ⁦#0E0E0F⁩ + بشرة ⁦#D0A090⁩ + بنّي ⁦#706050⁩ — لومَا p50 = 189، تشبّع 0.66 (أعلى ستايل في المكتبة). القاعدة: لون واحد بياخد نص الكادر، أسود للنص والحدود، وكل عنصر ستيكر مايل بظل قاسي. دراسة، مش فن صاحب الريل.",sw:["#F8C000","#F8E050","#0E0E0F","#D0A090","#706050","#FFFFFF"],draw:drawYellowBait,shell:"s91"},
  {id:"challexp",name:"شرح بورد (شالك + أغراض + مدارات)",src:"من فيديو «العلم بالملعقة» (١٢ دقيقة، حلقة جدلية): شالك بورد فيه رسم بالطباشير، كوباية شاي حقيقية، مخ بيكهرب، مدارات كواكب، وكارت بردية فيه رسم توضيحي — كل مفهوم بياخد غرضه الحقيقي. دراسة ستايل — مفيش أي صورة منقولة.",meta:"شرح بورد: كحلي ⁦#203040⁩ 28% + تيل ⁦#588880⁩ 19% و⁦#609088⁩ 12% + كريمي ⁦#C8B088⁩ 7% + أبيض ⁦#DED9D5⁩ — لومَا p50 = 63، تشبّع 0.39. القاعدة: مفهوم = غرض واحد حقيقي، خلفية كحلي/تيل ثابتة، وكارت بردية للرسم التوضيحي. دراسة، مش فن القناة الأصلية.",sw:["#203040","#588880","#609088","#C8B088","#DED9D5","#0A1018"],draw:drawChallExplain,shell:"s92"},
  {id:"painterly",name:"بورتريه زيتي زيتوني (كونسبت آرت)",src:"من ريل Mohamed Tarek Elattar (٣٠ ثانية، Kling 4.5): بورتريه مرسوم زي الزيت، أخضر زيتوني غالب، وشاح أحمر غامق، وشعاع تشقّق أبيض. ألوان وإيقاع بس — مفيش أي أصل أو كادر منقول.",meta:"Painterly: أسود ⁦#101010⁩ 35% + زيتوني ⁦#405040⁩ 38% و⁦#506050⁩ 19% + فاتح ⁦#809880⁩ 7% + كريمي ⁦#E0E0B0⁩ + لمسة حمرا ⁦#6D3B1C⁩ — لومَا p50 = 45، تشبّع 0.36. القاعدة: عيلة زيتونية واحدة، لمسة دافية واحدة بس، حافة نور على الوش، والتشقّق الأبيض هو ذروة الحركة. دراسة، مش فن صاحب الريل.",sw:["#101010","#405040","#506050","#809880","#E0E0B0","#6D3B1C"],draw:drawPainterly,shell:"s93"},
+
+ {id:"inkhand",name:"حبر وخط إيد (عالم من فوق) — #104",src:"من فريم فيديو بعته جيمي: عالم من فوق بزاوية مايلة، ألوان مسطحة (أصفر زيتي + وردي + أخضر باهت)، خط أسود تقيل حوالين كل شكل، إيد البطل قدام الكاميرا. **ينفع** لمشهد/كارت/غلاف تحكي فيه حكاية بإيد مرسومة. **ماينفعش** لصفحة درس طويلة أو نص كتير أو موبايل ضعيف — كل خط وكل تفصيلة محتاجة رسم حقيقي مش كود. دراسة، مش فن صاحب الفيديو.",meta:"حبر وإيد: أصفر زيتي \u2066#E4C060\u2069 65% + أخضر \u2066#A2A83C\u2069 23% + بنّي \u2066#907848\u2069 6% + وردي \u2066#C16C7A\u2069 + حبر \u2066#27160B\u2069 + بشرة \u2066#E4D8D2\u2069 — لومَا p50 = 205، تشبّع 0.52. القاعدة: سطح واحد فاتح ياخد الكادر، خط أسود 3–5px حوالين كل شكل، صفر تدرّج وصفر ظل ناعم، الظل بقعة مسطحة رمادية-بنّي، والكاميرا مايلة ٣٠–٤٠° من فوق. دراسة، مش فن صاحب الفيديو.",sw:["#E4C060","#A2A83C","#907848","#C16C7A","#27160B","#E4D8D2"],draw:drawInkHand,shell:"s94"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -5894,6 +5898,85 @@ function drawPainterly(cv){                // olive painterly portrait, one warm
   const vg=g.createRadialGradient(cx,H*0.5,70,cx,H*0.5,W*0.75);
   vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,0.66)");
   g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+/* ---------- #104: hand-drawn ink, flat colours, tilted top-down world ---------- */
+function drawInkHand(cv){
+  const g=cv.getContext("2d");
+  const field="#E4C060",green="#A2A83C",pink="#C16C7A",ink="#27160B",skin="#E4D8D2";
+  g.fillStyle=field;g.fillRect(0,0,W,H);
+  let sd=97;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};
+  g.strokeStyle=ink;g.lineCap="round";g.lineJoin="round";
+  // hill contours
+  for(let i=0;i<3;i++){
+    const y=86+i*70;
+    g.lineWidth=2.6;g.beginPath();g.moveTo(-10,y);
+    for(let x=0;x<=W;x+=36) g.lineTo(x,y+Math.sin(x*0.02+i)*8+(rnd()-0.5)*5);
+    g.stroke();
+  }
+  // grass tufts
+  for(let i=0;i<160;i++){
+    const x=rnd()*W,y=36+rnd()*(H-64);
+    g.strokeStyle=rnd()>0.5?green:"#C9A845";g.lineWidth=1.7;
+    const h=3+rnd()*7;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-0.5)*5,y-h);g.stroke();
+  }
+  // pink flower dots
+  for(let i=0;i<28;i++){
+    g.fillStyle=pink;g.beginPath();g.arc(rnd()*W,76+rnd()*(H-110),2+rnd()*2.4,0,7);g.fill();
+  }
+  // rocks
+  for(let i=0;i<7;i++){
+    const x=50+rnd()*(W-100), y=96+rnd()*(H-170), r=10+rnd()*14;
+    g.fillStyle="rgba(39,22,11,0.20)";
+    g.beginPath();g.ellipse(x+r*0.30,y+r*0.40,r*1.05,r*0.58,0,0,7);g.fill();
+    g.fillStyle="#BCB08B";
+    g.beginPath();g.ellipse(x,y,r,r*0.64,0,0,7);g.fill();
+    g.strokeStyle=ink;g.lineWidth=3;g.stroke();
+    g.beginPath();g.moveTo(x-r*0.5,y-r*0.1);g.quadraticCurveTo(x,y-r*0.45,x+r*0.55,y-r*0.15);g.stroke();
+  }
+  // houses
+  [[W-160,50],[W-84,86]].forEach(h=>{
+    const [x,y]=h;
+    g.fillStyle="rgba(39,22,11,0.20)";g.beginPath();g.ellipse(x+22,y+34,30,9,0,0,7);g.fill();
+    g.fillStyle="#C98A5E";g.fillRect(x,y,46,32);g.strokeStyle=ink;g.lineWidth=3.2;g.strokeRect(x,y,46,32);
+    g.fillStyle="#8E4A44";
+    g.beginPath();g.moveTo(x-6,y);g.lineTo(x+23,y-20);g.lineTo(x+52,y);g.closePath();g.fill();g.stroke();
+    g.fillStyle="#2A1A10";g.fillRect(x+18,y+13,11,13);
+  });
+  // foreground arm + fist holding the spear
+  g.save();
+  // sleeve / cuff
+  g.fillStyle="#27160B";
+  g.beginPath();g.moveTo(-10,H+6);g.lineTo(-10,H-58);g.lineTo(54,H-78);g.lineTo(58,H+6);g.closePath();g.fill();
+  // forearm
+  g.fillStyle=skin;g.strokeStyle=ink;g.lineWidth=3.4;
+  g.beginPath();g.moveTo(34,H+6);g.lineTo(40,H-52);g.quadraticCurveTo(78,H-84,116,H-60);
+  g.lineTo(120,H+6);g.closePath();g.fill();g.stroke();
+  // shaft
+  g.strokeStyle=ink;g.lineWidth=5;g.lineCap="round";
+  g.beginPath();g.moveTo(78,H-52);g.lineTo(300,H-236);g.stroke();
+  // blade
+  g.fillStyle="#DCD3C4";g.strokeStyle=ink;g.lineWidth=3.4;
+  g.beginPath();
+  g.moveTo(300,H-236);
+  g.quadraticCurveTo(330,H-262,352,H-300);
+  g.quadraticCurveTo(344,H-258,316,H-224);
+  g.closePath();g.fill();g.stroke();
+  g.lineWidth=2.4;g.beginPath();g.moveTo(300,H-236);g.lineTo(318,H-222);g.stroke();
+  // fist
+  g.fillStyle=skin;g.strokeStyle=ink;g.lineWidth=3.4;
+  g.beginPath();g.ellipse(92,H-66,36,32,-0.18,0,7);g.fill();g.stroke();
+  g.lineWidth=2.6;
+  g.beginPath();g.moveTo(64,H-78);g.quadraticCurveTo(92,H-96,124,H-80);g.stroke();
+  g.beginPath();g.moveTo(62,H-64);g.quadraticCurveTo(90,H-80,122,H-66);g.stroke();
+  g.beginPath();g.moveTo(66,H-50);g.quadraticCurveTo(92,H-62,120,H-52);g.stroke();
+  // thumb over the shaft
+  g.fillStyle=skin;g.strokeStyle=ink;g.lineWidth=3.2;
+  g.beginPath();g.ellipse(104,H-88,13,9,-0.5,0,7);g.fill();g.stroke();
+  g.restore();
+  // motion arcs
+  g.strokeStyle=ink;g.lineWidth=2.6;
+  for(let k=0;k<3;k++){g.beginPath();g.arc(206,H-248,26+k*14,-1.15,-0.15);g.stroke()}
 }const grid=document.getElementById("grid");
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
