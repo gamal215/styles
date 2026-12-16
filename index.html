@@ -230,6 +230,14 @@
 .s79 h2{color:#F5E9D2}.s79 .src,.s79 .meta{color:#C9A87E}
 .s80{padding:0;background:#0E1019;border:1px solid #00DEB7;border-radius:10px}
 .s80 h2{color:#FCF4DD}.s80 .src,.s80 .meta{color:#9FA6B5}.s80 .sw{padding-top:0}
+.s81{padding:0;background:#EBE3CF;border:3px solid #161514;border-radius:0}
+.s81 h2{color:#161514}.s81 .src,.s81 .meta{color:#4A463E}.s81 .sw{padding-top:0}
+.s82{padding:0;background:#1D4FB8;border:4px solid #F2ECDF;border-radius:2px}
+.s82 h2{color:#F2ECDF}.s82 .src,.s82 .meta{color:#BFD4F2}.s82 .sw{padding-top:0}
+.s83{padding:0;background:#0C0F18;border:1px solid #204B3D;border-radius:8px}
+.s83 h2{color:#FCF4DD}.s83 .src,.s83 .meta{color:#9FA6B5}.s83 .sw{padding-top:0}
+.s84{padding:0;background:#0B151F;border:1px solid #393C4F;border-radius:4px}
+.s84 h2{color:#E8EDF5}.s84 .src,.s84 .meta{color:#8E97A8}.s84 .sw{padding-top:0}
 </style>
 </head>
 <body>
@@ -675,6 +683,12 @@ const EXTRA=[
  {id:"pastel-palace",name:"قصر باستيل (High-Key 3D)",src:"من فيديو DS Phong: مشهد 3D بإضاءة مسطحة عالية وظل رمادي فاتح — دراسة ستايل، مش فن الفيديو الأصلي",meta:"باستيل: #ECEDEE و#D9DBDF و#CDD1DC و#CBCFDB و#AFACA1 + وردي #E7A7C4 وبنفسجي #B9AEE0 وسما #BFD9EE — إضاءة مسطحة عالية، ظل رمادي فاتح مش أسود، ضباب أبيض على المسافات، جزيئات بيضاء، صفر أسود، ولون مشبع واحد لكل عنصر تفاعلي. أخف على موبايل ضعيف من أي ستايل سينمائي غامق.",sw:["#ECEDEE","#D9DBDF","#CDD1DC","#CBCFDB","#AFACA1","#E7A7C4","#B9AEE0"],draw:drawPastelPalace,shell:"s78"},
  {id:"anime-hud",name:"HUD لعبة أنمي 3D موبايل",src:"من منشور جيمي في جروب Mobile Gamers: HUD موبايل — ليفل 60، HP 1276، 6 مهارات، بوكس مهمة فوق شمال، جويستيك شمال، ويل مهارات يمين، وكروت تحت. المصغّرة هي المرجع — دراسة ستايل، مش أصول اللعبة",meta:"HUD: مشهد دافي #7A4B2A و#A9703C و#4E2F1B، بانل #18100A بشفافية 82%، أكسنت برتقالي-ذهبي #E8A33D و#B4761F، HP #D8482F على #4A2418، نص كريمي #F5E9D2، مهارات #3E7FBF و#8E4BB0 و#2E9E7A و#D8543A — كل عنصر على دايرة أو شريط، الـHUD هو الموضوع مش المشهد، أرقام لاتينية صريحة (LV 60 / HP 1276)، والمهارات على قوس واحد مش شبكة.",sw:["#7A4B2A","#A9703C","#4E2F1B","#E8A33D","#D8482F","#F5E9D2","#3E7FBF","#8E4BB0"],draw:drawAnimeHud,shell:"s79"},
  {id:"beadline",name:"خط الخرز النيون (فيديو شرحي)",src:"من فيديو مرجعي (1:06، 720×1280، بدون كلام): مشاهد شرح بكحلي نجوم + خرز نيون مترقّم معلّق على خط + كارت زجاجي لنص عربي + سطر إنجليزي رمادي تحت كل مشهد. دراسة ستايل بس — المحتوى الأصلي محتوى ديني ومفيش أي نص أو صورة أو صوت منه هنا.",meta:"خط الخرز: كحلي \u2066#10121E\u2069 وطبقة \u2066#161A2B\u2069، نيون \u2066#00DEB7\u2069 (تباين 10.8:1)، كريمي \u2066#FCF4DD\u2069 (17:1)، أبيض \u2066#F9FBFF\u2069، رمادي \u2066#A3A6B3\u2069 (7.7:1)، بيل أخضر \u2066#204B3D\u2069 — الخرز 26px بمسافة 8px على خط 3px عرض 121px، الكارت الزجاجي 330×42 نصف قطر 12 وحد 1px كريمي 55% وتعبئة أبيض 10%، العنوان 21px، السطر الإنجليزي 13px بمسافة 14px. أرقام لاتينية جوه الدواير (المصدر بأرقام عربية-هندية، إحنا بنلتزم باللاتيني).",sw:["#10121E","#161A2B","#00DEB7","#FCF4DD","#F9FBFF","#A3A6B3","#204B3D"],draw:drawBeadLine,shell:"s80"},
+
+ {id:"bauhaus",name:"باوهاوس 1923 (بوستر هندسي)",src:"من ملف ستايل 12_bauhaus في مكتبة huashu-art-motion (MIT، للمؤلف alchaincyf): بوستر 1923 على ورق عتيق — أشرطة سودا وحمرا، شبكة موندريان، دايرة حمرا، قوسات متحدة المركز، وعروسة شليمّر الهندسية. الفكرة والأرقام من الملف، والرسم من الصفر.",meta:"باوهاوس: ورق \u2066#EBE3CF\u2069، أسود \u2066#161514\u2069، أحمر \u2066#D3262B\u2069، أزرق \u2066#2A58B4\u2069، أصفر \u2066#EFC12F\u2069، أزرق فاتح \u2066#B9CEE0\u2069، رمادي \u2066#C6C3BB\u2069 — دوائر ومربعات ومثلثات وأعمدة بس، صفر خطوط منحنية، الشكل الهندسي هو الرسم، والأسود هو الحد الوحيد. الشبكة 4×4 بفاصل 4px، والحجم بيتقاس من الداخل لأقرب فاصل.",sw:["#EBE3CF","#161514","#D3262B","#2A58B4","#EFC12F","#B9CEE0","#C6C3BB"],draw:drawBauhaus,shell:"s81"},
+ {id:"matisse",name:"ماتيس — قصاصات ورق (1947)",src:"من ملف ستايل 30_matisse في مكتبة huashu-art-motion (MIT، للمؤلف alchaincyf): كولاج قصاصات على خلفية كوبالت متقلّبة، حافة مقص متعرّجة، ظل ورق مثبّت، وأشكال مسطّحة مشبعة. الفكرة من الملف، والرسم من الصفر.",meta:"ماتيس: كوبالت \u2066#1D4FB8\u2069 وأزرق فاتح \u2066#4F95DC\u2069، أخضر \u2066#1F9A5A\u2069، أحمر \u2066#D3262B\u2069، أصفر \u2066#EFC12F\u2069، أسود \u2066#161514\u2069، ورق كريمي \u2066#F2ECDF\u2069 — كل شكل مقصوص: نقطة كل 14–24px مع رجفة ±2px ووصل مستقيم، والظل مزحزح 5×6 بـ30% من غير blur. ممنوع تدرّج جوه الشكل، وممنوع «تغيير العرض على طول المحور» — الأصابع كبسولات منفصلة تتجمع في مسار واحد.",sw:["#1D4FB8","#4F95DC","#1F9A5A","#D3262B","#EFC12F","#F2ECDF"],draw:drawMatisseCut,shell:"s82"},
+ {id:"quran-word",name:"كارت مفردات القرآن (قالب)",src:"قالب لكارت الكلمة في سلسلة مفردات القرآن: كلمة واحدة كبيرة، معناها في شيب نيون، وخرز تقدّم تحت. القالب فاضي من أي نص قرآني — الكلمة والمعنى لازم يتأكدوا من مصدرهم ويتعرضوا على جيمي قبل النشر. الشكل مبني على ستايل #90 خط الخرز النيون.",meta:"كارت الكلمة: نفس لوحة #90 (كحلي \u2066#10121E\u2069، نيون \u2066#00DEB7\u2069، كريمي \u2066#FCF4DD\u2069، رمادي \u2066#A3A6B3\u2069) بس بتكوين تاني: الكلمة في النص على 96px، المعنى في شيب نيون تحتها، وخرز التقدّم 5 حبات تحت على خط أفقي. الكلمة أكبر حاجة على الشاشة، والمعنى مش أكتر من سطر واحد.",sw:["#10121E","#00DEB7","#FCF4DD","#A3A6B3","#204B3D"],draw:drawWordCard,shell:"s83"},
+
+ {id:"neonnr",name:"Neon Night Racing (سباق ليلي في المطر)",src:"من لينك فيسبوك رقم 13: لعبة سباق 3D في شوارع طوكيو وقت المطر. الباليت والقواعد من صاحب الطلب — الرسم من الصفر: أسفلت مبلول، نيون هو مصدر النور الوحيد، وضباب على المسافة.",meta:"سباق ليلي: \u2066#0B151F\u2069 سما وأسفلت، مبانٍ \u2066#121C29\u2069 و\u2066#182031\u2069 و\u2066#212935\u2069، حافة \u2066#252B3E\u2069 و\u2066#393C4F\u2069، لمسة \u2066#572836\u2069 — والنيون هو مصدر النور الوحيد: كل لمعة على الأسفلت انعكاس عمودي لعلامة، مفيش ضوء سماوي. الضباب بيبلع المباني البعيدة في نفس لون السما. الـHUD بلون واحد صارخ بس (كهرماني \u2066#F2A93B\u2069) — السرعة والعدّاد بس، مفيش أيقونات ملونة تانية.",sw:["#0B151F","#121C29","#182031","#212935","#252B3E","#393C4F","#572836","#F2A93B"],draw:drawNeonNR,shell:"s84"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -4866,6 +4880,219 @@ function drawBeadLine(cv){
   g.fillText("Three steps, one card, one line of English under every scene.",W/2,300);
   g.fillText("The neon is for what matters, never for the frame.",W/2,314);
   g.direction="ltr";g.textAlign="left";
+}
+
+function drawBauhaus(cv){
+  const g=cv.getContext("2d");
+  const paper="#EBE3CF",ink="#161514",red="#D3262B",blue="#2A58B4",yel="#EFC12F",lblue="#B9CEE0",grey="#C6C3BB";
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  let sd=23;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648;};
+  for(let i=0;i<220;i++){g.fillStyle="rgba(22,21,20,"+(0.02+rnd()*0.05).toFixed(2)+")";g.fillRect(rnd()*W,rnd()*H,1.5,1.5);}
+  // black bar + red column + grey blocks
+  g.fillStyle=ink;g.fillRect(24,24,196,9);
+  g.fillStyle=red;g.fillRect(148,46,10,152);
+  g.fillStyle=grey;g.fillRect(24,46,60,10);
+  // mondrian grid 4x4
+  const gx=252,gy=46,cell=40,gap=4;
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    g.fillStyle=paper;g.strokeStyle=ink;g.lineWidth=2;
+    g.fillRect(gx+c*(cell+gap),gy+r*(cell+gap),cell,cell);
+    g.strokeRect(gx+c*(cell+gap),gy+r*(cell+gap),cell,cell);
+  }
+  [[red,0,0],[yel,2,1],[blue,1,3],[lblue,3,2],[ink,0,3]].forEach(function(f){
+    g.fillStyle=f[0];g.fillRect(gx+f[1]*(cell+gap)+2,gy+f[2]*(cell+gap)+2,cell-4,cell-4);
+  });
+  // red circle + concentric arcs
+  g.fillStyle=red;g.beginPath();g.arc(112,232,60,0,7);g.fill();
+  g.strokeStyle=ink;g.lineWidth=2.2;
+  for(let i=0;i<5;i++){g.beginPath();g.arc(112,232,72+i*13,-0.75,0.95);g.stroke();}
+  // yellow triangle
+  g.fillStyle=yel;g.beginPath();g.moveTo(W-26,H-26);g.lineTo(W-128,H-26);g.lineTo(W-26,H-118);g.closePath();g.fill();
+  // black rod (pointer) rotated
+  g.save();g.translate(W-150,150);g.rotate(0.42);
+  g.fillStyle=ink;g.fillRect(-5,-96,10,150);g.restore();
+  // Schlemmer figure
+  g.save();g.translate(330,232);
+  g.fillStyle=ink;g.fillRect(-2,44,4,44);g.fillRect(-16,86,14,4);g.fillRect(4,86,14,4);
+  g.fillStyle=blue;g.beginPath();g.moveTo(-20,44);g.lineTo(20,44);g.lineTo(14,-6);g.lineTo(-14,-6);g.closePath();g.fill();
+  g.fillStyle=ink;g.fillRect(-24,-14,8,52);g.fillRect(16,-14,8,52);
+  g.fillStyle=paper;g.strokeStyle=ink;g.lineWidth=2.4;g.beginPath();g.arc(0,-28,17,0,7);g.fill();g.stroke();
+  g.fillStyle=ink;g.fillRect(-6,-32,3,8);g.fillRect(3,-32,3,8);g.fillRect(-4,-18,8,2.5);
+  g.restore();
+  // lettering
+  g.fillStyle=ink;g.font="700 13px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
+  g.fillText("BAUHAUS 1923",24,52+0);
+  g.fillStyle=red;g.font="700 22px 'Courier New',monospace";
+  g.fillText("WEIMAR",24,72);
+}
+
+function drawMatisseCut(cv){
+  const g=cv.getContext("2d");
+  const cob="#1D4FB8",lblue="#4F95DC",green="#1F9A5A",red="#D3262B",yel="#EFC12F",ink="#161514",cream="#F2ECDF";
+  const T=62;
+  for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T){
+    g.fillStyle=((x/T+y/T)%2===0)?cob:lblue;g.fillRect(x,y,T,T);
+  }
+  g.fillStyle=green;g.fillRect(0,H-76,W,76);
+  g.fillStyle=ink;g.fillRect(0,H-76,W,7);
+  function cutPts(cx,cy,r,n,seed,jit){
+    const out=[];let s=seed;
+    for(let i=0;i<n;i++){
+      s=(s*1103515245+12345)%2147483648;
+      const rr=r+(s/2147483648-0.5)*jit;
+      const a=i/n*Math.PI*2;
+      out.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]);
+    }
+    return out;
+  }
+  function poly(pts,color){
+    g.fillStyle="rgba(10,20,40,0.30)";g.beginPath();g.moveTo(pts[0][0]+5,pts[0][1]+6);
+    for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0]+5,pts[i][1]+6);
+    g.closePath();g.fill();
+    g.fillStyle=color;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);
+    g.closePath();g.fill();
+  }
+  function frond(x,y,h,w,color,seed){
+    g.save();g.fillStyle=color;g.strokeStyle=color;g.lineCap="round";
+    g.lineWidth=Math.max(6,w*0.26);
+    g.beginPath();g.moveTo(x,y);
+    g.bezierCurveTo(x+w*0.45,y-h*0.4,x-w*0.2,y-h*0.7,x+w*0.1,y-h);g.stroke();
+    let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};
+    for(let i=0;i<8;i++){
+      const u=(i+0.6)/8;
+      const px=x+w*0.45*Math.sin(u*Math.PI*0.9)-w*0.12*Math.sin(u*2.4)+w*0.1*u;
+      const py=y-h*u;
+      const dir=i%2?1:-1;
+      const len=w*(1-0.42*u)*(0.8+rnd()*0.25);
+      g.save();g.translate(px,py);g.rotate(dir*(0.95-0.5*u));
+      g.beginPath();g.ellipse(dir*len*0.55,0,len*0.55,w*(0.3-0.11*u),0,0,7);g.fill();
+      g.restore();
+    }
+    g.restore();
+  }
+  // shadow pass then colour pass for the fronds
+  g.save();g.translate(6,7);frond(96,H-92,196,52,"rgba(10,20,40,0.30)",77);g.restore();
+  frond(96,H-92,196,52,cream,77);
+  // yellow stars
+  for(let i=0;i<5;i++){
+    poly(cutPts(300+i*46,60+((i%2)?26:0),16+(i%3)*4,9,41+i*13,6),yel);
+  }
+  // red heart
+  g.fillStyle=red;g.beginPath();
+  g.moveTo(300,232);g.bezierCurveTo(268,204,254,236,300,268);g.bezierCurveTo(346,236,332,204,300,232);
+  g.fill();
+  // black figure (simple cut silhouette)
+  poly([[452,120],[470,120],[466,178],[478,232],[456,232],[452,196],[448,232],[426,232],[438,178]],ink);
+  // white birds
+  poly([[380,300],[404,286],[398,306]],cream);
+  poly([[420,318],[444,304],[438,324]],cream);
+  // paper label
+  g.fillStyle=cream;g.fillRect(20,20,150,26);
+  g.fillStyle=ink;g.font="700 12px 'Courier New',monospace";g.textAlign="left";g.direction="ltr";
+  g.fillText("JAZZ / CUT-OUTS",30,37);
+}
+
+function drawWordCard(cv){
+  const g=cv.getContext("2d");
+  const navy="#10121E",mint="#00DEB7",cream="#FCF4DD",grey="#A3A6B3",pill="#204B3D";
+  g.fillStyle=navy;g.fillRect(0,0,W,H);
+  g.save();g.globalAlpha=.28;g.fillStyle="#191E2E";g.font="700 300px Tahoma,sans-serif";
+  g.textAlign="center";g.direction="rtl";g.fillText("م ف ر د",W/2,H-4);g.restore();
+  let sd=31;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648;};
+  for(let i=0;i<80;i++){const x=rnd()*W,y=rnd()*H*0.9;g.fillStyle="rgba(249,251,255,"+(0.2+rnd()*0.45).toFixed(2)+")";g.beginPath();g.arc(x,y,rnd()<0.85?0.9:1.6,0,7);g.fill();}
+  // top label
+  g.fillStyle=pill;g.beginPath();g.roundRect(24,22,132,30,15);g.fill();
+  g.fillStyle=cream;g.font="400 13px Tahoma,sans-serif";g.textAlign="center";g.direction="rtl";
+  g.fillText("كلمة 01",90,43);
+  // the word
+  g.direction="rtl";g.textAlign="center";g.fillStyle=cream;g.font="700 92px Tahoma,sans-serif";
+  g.fillText("الحمد",W/2,158);
+  // meaning chip
+  g.font="700 20px Tahoma,sans-serif";
+  const mt="الثناء والشكر", mw=g.measureText(mt).width+44;
+  g.fillStyle=mint;g.beginPath();g.roundRect(W/2-mw/2,182,mw,44,22);g.fill();
+  g.fillStyle=navy;g.textAlign="center";g.direction="rtl";g.fillText(mt,W/2,212);
+  // progress beads
+  const n=5,bx0=W/2-((n-1)*30)/2;
+  g.strokeStyle="rgba(252,244,221,0.35)";g.lineWidth=2;
+  g.beginPath();g.moveTo(bx0-18,262);g.lineTo(bx0+(n-1)*30+18,262);g.stroke();
+  for(let i=0;i<n;i++){
+    const x=bx0+i*30;
+    if(i<2){g.fillStyle="rgba(0,222,183,0.20)";g.beginPath();g.arc(x,262,14,0,7);g.fill();}
+    g.fillStyle=i<2?mint:"rgba(252,244,221,0.22)";
+    g.beginPath();g.arc(x,262,9,0,7);g.fill();
+    if(i<2){g.fillStyle=navy;g.font="700 10px 'Courier New',monospace";g.direction="ltr";g.fillText(String(i+1),x,266);}
+  }
+  g.direction="ltr";g.textAlign="center";g.fillStyle=grey;g.font="400 10px 'Courier New',monospace";
+  g.fillText("One word, one meaning, one line of English.",W/2,300);
+  g.fillStyle="rgba(252,244,221,0.6)";g.font="400 9px Tahoma,sans-serif";g.direction="rtl";
+  g.fillText("قالب — الكلمة والمعنى يتأكدوا قبل النشر",W/2,318);
+  g.direction="ltr";g.textAlign="left";
+}
+
+function drawNeonNR(cv){
+  const g=cv.getContext("2d");
+  const sky="#0B151F",b1="#121C29",b2="#182031",b3="#212935",edge1="#252B3E",edge2="#393C4F",
+        wine="#572836",amber="#F2A93B";
+  // sky
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  // distant fog band
+  g.fillStyle="rgba(18,28,41,0.85)";g.fillRect(0,96,W,70);
+  // buildings left/right in perspective
+  const vpx=W/2, vpy=150;
+  function tower(x,w,h,col){
+    g.fillStyle=col;
+    g.beginPath();g.moveTo(x,H);g.lineTo(x,h);g.lineTo(x+w,h);g.lineTo(x+w,H);g.closePath();g.fill();
+    g.fillStyle=edge1;g.fillRect(x,h,w,3);
+  }
+  tower(0,120,120,b1); tower(96,86,86,b2); tower(300,70,104,b1); tower(390,90,74,b3); tower(468,92,110,b2);
+  // neon signs (the only light)
+  function sign(x,y,w,h){
+    g.fillStyle=wine;g.fillRect(x,y,w,h);
+    g.fillStyle="rgba(87,40,54,0.35)";g.fillRect(x-6,y-6,w+12,h+12);
+  }
+  sign(24,140,54,10); sign(96,110,40,8); sign(432,128,52,9); sign(360,96,34,8);
+  // road: wet asphalt with perspective
+  g.fillStyle="#0F1A26";g.beginPath();g.moveTo(0,H);g.lineTo(vpx-70,vpy);g.lineTo(vpx+70,vpy);g.lineTo(W,H);g.closePath();g.fill();
+  // reflections: vertical streaks under each sign
+  const refl=[[50,140,54],[116,110,40],[458,128,52],[377,96,34]];
+  refl.forEach(function(r){
+    const x=r[0],y=r[1],w=r[2];
+    const grad=g.createLinearGradient(0,y,0,H);
+    grad.addColorStop(0,"rgba(87,40,54,0.30)");
+    grad.addColorStop(1,"rgba(87,40,54,0)");
+    g.fillStyle=grad;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.lineTo(x+w*1.5,H);g.lineTo(x-w*0.1,H);g.closePath();g.fill();
+  });
+  // lane dashes
+  g.fillStyle="rgba(37,43,62,0.9)";
+  for(let i=0;i<7;i++){const yy=vpy+18+i*i*5.4;const w=2+i*1.6;g.fillRect(vpx-w/2,yy,w,6+i*2);}
+  // rain
+  let sd=53;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648;};
+  g.strokeStyle="rgba(210,225,245,0.20)";g.lineWidth=1;
+  for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+11);g.stroke();}
+  // road edges
+  g.strokeStyle=edge2;g.lineWidth=2;
+  g.beginPath();g.moveTo(0,H);g.lineTo(vpx-70,vpy);g.moveTo(W,H);g.lineTo(vpx+70,vpy);g.stroke();
+  // building windows
+  g.fillStyle=b3;
+  for(let i=0;i<26;i++){const x=8+((i*37)%470),y=126+((i*53)%120);if(Math.abs(x-vpx)>90||y>190)g.fillRect(x,y,5,7);}
+  // car: low-poly rear
+  g.fillStyle="#0A1119";
+  g.beginPath();g.moveTo(206,H-34);g.lineTo(210,H-66);g.lineTo(232,H-80);g.lineTo(292,H-80);g.lineTo(314,H-64);g.lineTo(318,H-34);g.closePath();g.fill();
+  g.fillStyle=edge1;g.beginPath();g.moveTo(232,H-80);g.lineTo(240,H-62);g.lineTo(284,H-62);g.lineTo(292,H-80);g.closePath();g.fill();
+  g.fillStyle=wine;g.fillRect(210,H-44,20,7);g.fillRect(294,H-44,20,7);
+  g.fillStyle="rgba(87,40,54,0.5)";g.fillRect(208,H-30,108,6);
+  // HUD: one loud colour
+  g.fillStyle=amber;g.font="700 44px 'Courier New',monospace";g.textAlign="right";g.direction="ltr";
+  g.fillText("248",W-22,58);
+  g.font="700 11px 'Courier New',monospace";g.fillText("KM/H",W-22,74);
+  g.fillStyle="rgba(242,169,59,0.35)";g.fillRect(W-150,82,128,3);
+  g.fillStyle=amber;g.fillRect(W-150,82,96,3);
+  g.font="700 12px 'Courier New',monospace";g.textAlign="left";
+  g.fillText("LAP 2/3",22,42);
+  g.fillText("NEON NIGHT",22,26);
 }
 
 function drawTilemap(cv){
