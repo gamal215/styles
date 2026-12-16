@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجملة الاسمية والفعلية · كتاب حيّ — نسخة بالستايل</title>
+<style>
+  :root{
+    --navy:#10121E; --layer:#161A2B; --mint:#00DEB7; --cream:#FCF4DD;
+    --white:#F9FBFF; --grey:#A3A6B3; --pill:#204B3D; --glass:rgba(249,251,255,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--navy);color:var(--cream);
+    font-family:"Noto Sans Arabic",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+  body{padding:0 0 40px}
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:18px 16px 0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .brand{font-size:13px;color:var(--grey)}
+  .pill{background:var(--pill);color:var(--cream);font-size:12px;padding:6px 12px;border-radius:999px}
+  h1{font-size:26px;line-height:1.35;margin:6px 0 6px;color:var(--white);font-weight:700}
+  .crumb{font-size:13px;color:var(--grey);margin-bottom:16px}
+  .card{background:var(--glass);border:1px solid rgba(252,244,221,.45);border-radius:14px;padding:16px}
+  .lead{font-size:15px;line-height:1.9;color:var(--cream);margin:0 0 18px}
+  h2{font-size:18px;margin:22px 0 8px;color:var(--white)}
+  .hint{font-size:14px;line-height:1.8;color:var(--grey);margin:0 0 12px}
+  .sentence{font-size:24px;line-height:1.7;text-align:center;color:var(--cream);margin:6px 0 0}
+  .counter{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);margin-bottom:8px}
+  .ask{font-size:13px;color:var(--grey);text-align:center;margin:10px 0 0}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .answers button{min-height:48px;border-radius:12px;border:1.5px solid rgba(0,222,183,.7);
+    background:rgba(0,222,183,.08);color:var(--cream);font-size:16px;font-family:inherit;
+    padding:12px 10px;cursor:pointer}
+  .answers button:active{background:rgba(0,222,183,.22)}
+  .answers button[aria-pressed="true"]{background:var(--mint);color:var(--navy);font-weight:700;border-color:var(--mint)}
+  .rules{list-style:none;padding:0;margin:10px 0 0}
+  .rules li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(252,244,221,.12)}
+  .rules li:last-child{border-bottom:0}
+  .num{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--navy);
+    font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;
+    font-family:"DejaVu Sans Mono",monospace}
+  .rule-t{font-size:15px;color:var(--white);font-weight:700;display:block;margin-bottom:2px}
+  .rule-b{font-size:14px;line-height:1.8;color:var(--cream)}
+  .ex{color:var(--mint)}
+  footer{margin:26px 0 0;padding-top:14px;border-top:1px solid rgba(252,244,221,.15);
+    font-size:12px;color:rgba(252,244,221,.7);display:flex;gap:6px;direction:ltr;justify-content:flex-start}
+  .note{margin-top:10px;font-size:12px;color:var(--grey);line-height:1.7}
+</style>
+</head>
+<body>
+<canvas class="stars" id="sky"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand">كتاب حيّ</div>
+    <div class="pill">درس تجريبي</div>
+  </header>
+
+  <h1>الجملة الاسمية والفعلية</h1>
+  <div class="crumb">عربي · الصف الثالث الابتدائي · الترم الثاني</div>
+
+  <p class="lead">الجملة التي تبدأ باسم جملة اسمية، والتي تبدأ بفعل — ماضٍ أو مضارع أو أمر — جملة فعلية. وأول كلمة في الجملة هي التي تدلك.</p>
+
+  <h2>حدّد نوع الجملة</h2>
+  <p class="hint">اقرأ الجملة، وانظر إلى أول كلمة فيها، ثم اختر نوعها.</p>
+
+  <div class="card">
+    <div class="counter"><span>جملة 1 من 10</span><span>صح: 0</span></div>
+    <p class="sentence">الْمَدْرَسَةُ نَظِيفَةٌ.</p>
+    <p class="ask">اختر الإجابة</p>
+    <div class="answers">
+      <button type="button" data-ok="1">اسمية</button>
+      <button type="button" data-ok="0">فعلية</button>
+    </div>
+    <p class="ask">انظر إلى أول كلمة في الجملة: اسم أم فعل؟</p>
+    <p class="ask" id="fb" style="min-height:20px;color:var(--mint)"></p>
+  </div>
+
+  <h2>القواعد</h2>
+  <ul class="rules">
+    <li><span class="num">1</span><span><span class="rule-t">الجملة الاسمية</span><span class="rule-b">هي التي تبدأ باسم — <span class="ex">التِّلْمِيذُ مُجْتَهِدٌ</span> / الْمَدْرَسَةُ جَمِيلَةٌ / الْكِتَابُ مُفِيدٌ.</span></span></li>
+    <li><span class="num">2</span><span><span class="rule-t">الجملة الفعلية</span><span class="rule-b">هي التي تبدأ بفعل (ماضٍ أو مضارع أو أمر) — <span class="ex">كَتَبَ التِّلْمِيذُ الدَّرْسَ</span> / تَلْعَبُ الطِّفْلَةُ / اقْرَأِ الْقِصَّةَ.</span></span></li>
+    <li><span class="num">3</span><span><span class="rule-t">كيف نعرف؟</span><span class="rule-b">انظر إلى أول كلمة في الجملة: اسمًا كانت فهي اسمية، وفعلًا كانت فهي فعلية.</span></span></li>
+    <li><span class="num">4</span><span><span class="rule-t">خد بالك</span><span class="rule-b">«الْقَلَمُ فِي الْحَقِيبَةِ» اسمية لأنها بدأت باسم، و«وَضَعَ خَالِدٌ الْقَلَمَ» فعلية لأنها بدأت بفعل.</span></span></li>
+  </ul>
+
+  <p class="note">نسخة بالستايل من درس <a href="https://gamal215.github.io/livebook/jumla.html" style="color:var(--mint)">الجملة الاسمية والفعلية</a> في «كتاب حيّ». المحتوى نفسه — الشكل بس هو الجديد. الأصل ما اتلمسش.</p>
+
+  <footer><span>©</span><span>جمال أيمن</span><span>2026</span></footer>
+</div>
+<script>
+  (function(){
+    var c=document.getElementById('sky'),g=c.getContext('2d');
+    function draw(){
+      var dpr=Math.min(2,window.devicePixelRatio||1);
+      c.width=innerWidth*dpr;c.height=innerHeight*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+      g.clearRect(0,0,innerWidth,innerHeight);
+      var s=7;
+      for(var i=0;i<90;i++){
+        s=(s*1103515245+12345)%2147483648;var x=(s/2147483648)*innerWidth;
+        s=(s*1103515245+12345)%2147483648;var y=(s/2147483648)*innerHeight;
+        s=(s*1103515245+12345)%2147483648;var r=0.7+(s/2147483648)*1.4;
+        s=(s*1103515245+12345)%2147483648;var a=0.15+(s/2147483648)*0.4;
+        g.fillStyle='rgba(249,251,255,'+a.toFixed(2)+')';
+        g.beginPath();g.arc(x,y,r,0,7);g.fill();
+      }
+    }
+    draw();addEventListener('resize',draw);
+    document.querySelectorAll('.answers button').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll('.answers button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');
+        document.getElementById('fb').textContent = b.dataset.ok==='1' ? 'صح — أول كلمة «الْمَدْرَسَةُ» اسم.' : 'لأ — أول كلمة اسم، يبقى الجملة اسمية.';
+      });
+    });
+  })();
+</script>
+</body>
+</html>
