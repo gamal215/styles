@@ -726,6 +726,10 @@ const EXTRA=[
  {id:"inkhand",name:"حبر وخط إيد (عالم من فوق) — #104",src:"من فريم فيديو بعته جيمي: عالم من فوق بزاوية مايلة، ألوان مسطحة (أصفر زيتي + وردي + أخضر باهت)، خط أسود تقيل حوالين كل شكل، إيد البطل قدام الكاميرا. **ينفع** لمشهد/كارت/غلاف تحكي فيه حكاية بإيد مرسومة. **ماينفعش** لصفحة درس طويلة أو نص كتير أو موبايل ضعيف — كل خط وكل تفصيلة محتاجة رسم حقيقي مش كود. دراسة، مش فن صاحب الفيديو.",meta:"حبر وإيد: أصفر زيتي \u2066#E4C060\u2069 65% + أخضر \u2066#A2A83C\u2069 23% + بنّي \u2066#907848\u2069 6% + وردي \u2066#C16C7A\u2069 + حبر \u2066#27160B\u2069 + بشرة \u2066#E4D8D2\u2069 — لومَا p50 = 205، تشبّع 0.52. القاعدة: سطح واحد فاتح ياخد الكادر، خط أسود 3–5px حوالين كل شكل، صفر تدرّج وصفر ظل ناعم، الظل بقعة مسطحة رمادية-بنّي، والكاميرا مايلة ٣٠–٤٠° من فوق. دراسة، مش فن صاحب الفيديو.",sw:["#E4C060","#A2A83C","#907848","#C16C7A","#27160B","#E4D8D2"],draw:drawInkHand,shell:"s94"},
  {id:"gameground",name:"أرض وحيطان لعبة (أيزومترك) — #105",src:"مشهد لعبة من فوق بأيزومترك ٢:١: أرضية بلاط حجر كامل الكادر + حيطة خلفية بمداميك + برج بوابة. **ينفع** كأساس (base layer) لأي لعبة موبايل — مرة واحدة وقت التحميل وبعدها نسخ. **ماينفعش** لصفحة نص أو كارت عنوان. نفس لوحة ستايل #104.",meta:"أرض وحيطان: بلاط حجر ⁦#CBBA98⁩/⁦#C4B28F⁩/⁦#BCA986⁩/⁦#B4A07C⁩/⁦#AB9773⁩ + رمل ⁦#E4C060⁩ + حبر ⁦#27160B⁩ + أخضر ⁦#A2A83C⁩ + وردي ⁦#C16C7A⁩. الحجر لوحده ٦٢٪ من الكادر. إسقاط ٢:١ (TW ٦٤ / TH ٣٢)، كل بلاطة بدرجة من ٦ + شطف منوّر فوق-شمال + حد حبر 1px + حبيبات وشقوق وحواف مكسورة. سماء ٣ شرايط مسطحة + سيلويت جبال وأبراج بعيد (طبقتين). حيطة خلفية ٤ مداميك بعرض الكادر + برج بوابة ١٤٢×٩٢ بـ٧ شرفات وقوس نص داير. الظل بقعة مسطحة، صفر تدرّج، والرسم كله بيتحرق مرة واحدة (bake ٢٢ms) وبعدها صورة واحدة كل فريم.",sw:["#CBBA98","#B4A07C","#AB9773","#E4C060","#A2A83C","#27160B"],draw:drawGameGround,shell:"s95"},
   {id:"blueprint",name:"بلو برنت (رسم فني) — #106",src:"ورقة رسم هندسي: شبكة مليّمة، خط أبيض رفيع، قياسات بأسهم، وبلوك عنوان — موضوعها قلم رصاص بمقياس ١:٢. **ينفع** لصفحة شرح أو مخطط أو مقارنة مقاسات، وأي حاجة عايزة تبان «مرسومة بمقياس». **ماينفعش** لمشهد فيه عاطفة أو لون — البلوب رنت بارد ومقصود. أصلي ١٠٠٪، مش من صورة.",meta:"بلو برنت: كحلي ⁦#0F3358⁩ ٧٨٪ + شبكة ⁦#17436C⁩/⁦#1E4F7D⁩ + خط أبيض-لبني ⁦#DCE9F2⁩ + غسيل ⁦#8FB6D4⁩ + ذهبي ⁦#E8C778⁩ (سطرين بس). شبكة ٨px خفيفة و٤٠px تقيلة، إطار ١.٦px، خط الجسم ١.٦px وخط القياس ٠.٨px، صفر تدرّج وصفر ظل. بلوك عنوان ٣ سطور تحت-يمين. © جمال أيمن 2026",sw:["#0F3358","#17436C","#1E4F7D","#DCE9F2","#8FB6D4","#E8C778"],draw:drawBlueprint,shell:"s95"},
+ {id:"readme",name:"كينيتيك نص متحرّك (README) — #107",src:"عمود نص بيتزحلق: صفوف تايب مائلة، سطر واحد لايم هو البطل، مؤشر كيرت، وأرقام أسطر مونو. موضوعها نص مش صورة — عشان كده تنفع لصفحة شرح أو README أو عرض فكرة، وماينفعش لمشهد فيه شخصية.",meta:"كينيتيك نص: خلفية #0B0D10 ٦٨٪ + صفوف #14181E ١٤٪ + نص #E6E9EF ٩٪ + رمادي #6C7686 ٥٪ + لايم #C8FF4D ٣٪ + كورال #FF5C7A ١٪. مصدر ضوء واحد: بلوم لايم ناعم ورا العمود (١٠٪). كثافة تفاصيل: متوسطة (١٣ صف + جتر ٤ سطور). كاميرا: مسطّحة، العمود مايل ‎-4.9°‎. على موبايل ضعيف: شيل البلوم والستريكس، سيب الصفوف + السطر اللايم بس.",sw:["#0B0D10", "#14181E", "#E6E9EF", "#6C7686", "#C8FF4D", "#FF5C7A"],draw:drawReadmeScroll,shell:"s95"},
+ {id:"neon-arena",name:"نيون أرينا (قتال ستيك) — #108",src:"أرينا لعبة: أرضية شبكة بمنظور، جمهور نقط، اتنين ستيك مان بإضاءة حدّية متعاكسة، وHUD بأشرطة صحة مايلة. ستايل واجهة لعبة — ينفع لشاشة قتال أو نتيجة، مش لمشهد هادي.",meta:"نيون أرينا: أسود #06070A ٦٢٪ + بنفسجي #2A0F45 ١٨٪ + ماجنتا #FF2E88 ٩٪ + سيان #21E6C1 ٨٪ + أبيض #EAF6FF ٣٪. إضاءة: حدّية متعاكسة (ماجنتا من الشمال، سيان من اليمين) + توهّج ١٤px. كثافة: عالية (شبكة + جمهور + HUD). كاميرا: أفق منخفض عند ٦٠٪. على موبايل ضعيف: شيل التوهّج وخلي الخط ٣px، والجمهور ٣٠ نقطة بدل ٩٠.",sw:["#06070A", "#2A0F45", "#FF2E88", "#21E6C1", "#EAF6FF"],draw:drawNeonArena,shell:"s95"},
+ {id:"warm-sepia",name:"سيبيا دافية (صورة قديمة) — #109",src:"صورة مطبوعة سيبيا: أوضة بشباك وشعاع نور، طربيزة وفنجان وكرسي كتل غامقة، فينييت وحبيبات فيلم وحافة مطبوعة مزحزحة. ستايل ذكريات/وثائقي دافي — مش للعروض التقنية.",meta:"سيبيا: ورق #F2E4CC ٢٨٪ + فاتح #E3CBA8 ٢٦٪ + وسط #C89B6A ٢٠٪ + غامق #8A5A32 ١٥٪ + أغمق #3B2416 ١١٪. مصدر الضوء: الشباك من فوق-يمين + شعاع على الأرضية؛ الفينييت ٥٥٪. كثافة: منخفضة (٥ كتل بس). كاميرا: مسطّحة أمامية. على موبايل ضعيف: الحبيبات ٤٠٠ نقطة بدل ١٥٠٠، وشيل شعاع الأرضية.",sw:["#F2E4CC", "#E3CBA8", "#C89B6A", "#8A5A32", "#3B2416"],draw:drawWarmSepia,shell:"s95"},
+ {id:"slate",name:"واجهة أدوات سليت غامقة (Tool UI) — #110",src:"نافذة أداة: شريط عنوان بثلاث نقط، ريل أيقونات على الشمال، لستة صفوف واحد محدّد بشريط أزرق، وبلوك إحصائية. ستايل واجهة/لوحة تحكم — ينفع لسكرين شوت أداة أو ديمو، مش لصورة.",meta:"سليت: خلفية #14171C ٥٥٪ + بانل #1B1F26 ٣٠٪ + خطوط #2A303A ٦٪ + نص #D7DEE8 ٥٪ + رمادي #7C8798 ٣٪ + أزرق #4C9AFF ١٪ (أخضر #37D67A للسهم بس). إضاءة: مسطّحة، صفر ظل — العمق من حدود ١px بس. كثافة: عالية منظّمة. كاميرا: مسطّحة. على موبايل ضعيف: شيل الريل وخلي ٣ صفوف، الخط ميتنزلش تحت ١px.",sw:["#14171C", "#1B1F26", "#2A303A", "#D7DEE8", "#7C8798", "#4C9AFF"],draw:drawDarkSlate,shell:"s95"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -6043,6 +6047,223 @@ function drawBlueprint(cv){
   g.font="bold 11.5px system-ui,sans-serif"; g.fillText("© جمال أيمن",tbx+tbw-8,tby+44.5);
   g.textAlign="left"; g.font="11px ui-monospace,monospace"; g.fillText("2026",tbx+8,tby+44.5); g.textAlign="right";
   g.direction="ltr"; g.textAlign="left";
+}
+
+
+/* ===== #107 readme-scroll: kinetic type column, one lime line ===== */
+function drawReadmeScroll(cv){
+  const g=cv.getContext("2d");
+  const BG="#0B0D10",INK="#14181E",TX="#E6E9EF",DM="#6C7686",AC="#C8FF4D",AC2="#FF5C7A";
+  g.fillStyle=BG;g.fillRect(0,0,W,H);
+  // one soft bloom behind the column (the only gradient in this style)
+  const bl=g.createRadialGradient(W*0.72,H*0.42,10,W*0.72,H*0.42,230);
+  bl.addColorStop(0,"rgba(200,255,77,.10)");bl.addColorStop(1,"rgba(200,255,77,0)");
+  g.fillStyle=bl;g.fillRect(0,0,W,H);
+  // the scrolling column, right half only
+  g.save();g.beginPath();g.rect(214,0,W-214,H-26);g.clip();
+  g.translate(W*0.75,H*0.44);g.rotate(-0.085);
+  const rows=11,y0=-160,step=29,wcol=300;
+  const wid=[0.92,0.55,0.78,0.40,0.86,0.62,0.95,0.34,0.70,0.50,0.88];
+  for(let i=0;i<rows;i++){
+    const y=y0+i*step;
+    g.fillStyle=DM;g.font="9px ui-monospace,monospace";g.textAlign="left";
+    g.fillText(("0"+(i+1)).slice(-2),-wcol/2-22,y+7);
+    if(i===4){
+      g.fillStyle=AC;g.fillRect(-wcol/2,y-9,wcol,19);
+      g.fillStyle="#0B0D10";g.font="bold 12px ui-monospace,monospace";
+      g.fillText("SCROLL KINETIC — 60fps",-wcol/2+7,y+5);
+      g.fillStyle=AC2;g.fillRect(-wcol/2+7,y+11,26,2);
+      continue;
+    }
+    g.fillStyle=(i%3===0)?INK:"rgba(230,233,239,.16)";
+    g.fillRect(-wcol/2,y-7,wcol*wid[i],11);
+    g.fillStyle="rgba(230,233,239,.30)";g.fillRect(-wcol/2,y+6,wcol*wid[i]*0.42,3);
+  }
+  g.fillStyle=AC;g.fillRect(-wcol/2+2,y0+4*step+16,7,14);
+  g.restore();
+  // headline block, left, never touching the column
+  g.textAlign="left";
+  g.fillStyle=TX;g.font="bold 42px system-ui,sans-serif";g.fillText("README",18,112);
+  g.fillStyle=AC;g.font="bold 42px system-ui,sans-serif";g.fillText("SCROLL",18,156);
+  g.fillStyle=AC2;g.fillRect(18,176,120,2);
+  g.fillStyle=DM;g.font="9.5px ui-monospace,monospace";
+  ["ease  cubic-bezier(.2,0,0,1)","dur   600ms","step  28px","loop  infinite"].forEach((t,i)=>{
+    g.fillText(t,18,202+i*15)});
+  // credit: three runs
+  g.fillStyle=DM;g.font="10px ui-monospace,monospace";g.textAlign="right";
+  g.fillText("© جمال أيمن",W-14,H-8);g.textAlign="left";g.fillText("2026",18,H-8);
+}
+
+/* ===== #108 neon-arena: two fighters, grid floor, HUD ===== */
+function drawNeonArena(cv){
+  const g=cv.getContext("2d");
+  const BG="#06070A",PD="#2A0F45",MG="#FF2E88",CY="#21E6C1",WH="#EAF6FF";
+  g.fillStyle=BG;g.fillRect(0,0,W,H);
+  const HZ=H*0.60;
+  // back wall haze
+  const hz=g.createLinearGradient(0,0,0,HZ);
+  hz.addColorStop(0,"rgba(42,15,69,.95)");hz.addColorStop(1,"rgba(6,7,10,1)");
+  g.fillStyle=hz;g.fillRect(0,0,W,HZ);
+  // crowd: dots above the horizon
+  for(let i=0;i<90;i++){
+    const x=(i*61.7)%W,y=H*0.30+((i*37)%60);
+    g.fillStyle=i%3?"rgba(234,246,255,.10)":"rgba(255,46,136,.22)";
+    g.fillRect(x,y,2,2);
+  }
+  // floor grid in perspective
+  g.lineWidth=1;
+  for(let i=-8;i<=8;i++){
+    g.strokeStyle="rgba(255,46,136,.30)";
+    g.beginPath();g.moveTo(W/2+i*22,HZ);g.lineTo(W/2+i*118,H);g.stroke();
+  }
+  for(let k=1;k<=6;k++){
+    const t=k/6,y=HZ+(H-HZ)*t*t;
+    g.strokeStyle="rgba(33,230,193,"+(0.10+0.16*t).toFixed(2)+")";
+    g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();
+  }
+  // horizon line
+  g.strokeStyle="rgba(234,246,255,.55)";g.lineWidth=1.6;
+  g.beginPath();g.moveTo(0,HZ);g.lineTo(W,HZ);g.stroke();
+  // two stick fighters, rim-lit from opposite sides
+  const fight=(cx,sc,rim,dir)=>{
+    g.save();g.translate(cx,HZ+34);g.scale(sc*dir,sc);
+    g.lineCap="round";g.lineWidth=4.2;
+    g.shadowColor=rim;g.shadowBlur=14;g.strokeStyle=rim;
+    const seg=[[0,-52,0,-16],[0,-16,-10,10],[0,-16,12,12],[0,-44,-18,-30],[0,-44,16,-34],[0,-70,0,-58]];
+    seg.forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.stroke()});
+    g.beginPath();g.arc(0,-78,9,0,7);g.stroke();
+    g.shadowBlur=0;g.strokeStyle=BG;g.lineWidth=1.6;
+    seg.forEach(p=>{g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.stroke()});
+    g.restore();
+  };
+  fight(W*0.34,1.0,MG,1);fight(W*0.66,1.0,CY,-1);
+  // HUD: two angled health bars + round label
+  const bar=(x,y,w,fill,col,flip)=>{
+    g.save();g.translate(x,y);g.transform(1,0,flip?-0.22:0.22,1,0,0);
+    g.fillStyle="rgba(234,246,255,.14)";g.fillRect(0,0,w,9);
+    g.fillStyle=col;g.fillRect(flip?w-w*fill:0,0,w*fill,9);
+    g.strokeStyle=col;g.lineWidth=1.2;g.strokeRect(0,0,w,9);
+    g.restore();
+  };
+  bar(16,16,168,0.78,MG,false);bar(W-16-168,16,168,0.62,CY,true);
+  g.fillStyle=WH;g.font="bold 9px ui-monospace,monospace";g.textAlign="center";
+  g.fillText("ROUND 1",W/2,26);
+  g.fillStyle="rgba(234,246,255,.55)";g.font="9px ui-monospace,monospace";
+  g.fillText("P1",30,40);g.fillText("P2",W-30,40);
+  // credit
+  g.textAlign="right";g.fillStyle="rgba(234,246,255,.60)";g.font="10px ui-monospace,monospace";
+  g.fillText("© جمال أيمن",W-14,H-12);g.textAlign="left";g.fillText("2026",14,H-12);
+}
+
+/* ===== #109 warm-sepia: sepia photograph, grain, halation ===== */
+function drawWarmSepia(cv){
+  const g=cv.getContext("2d");
+  const PA="#F2E4CC",L1="#E3CBA8",MD="#C89B6A",DK="#8A5A32",DP="#3B2416";
+  g.fillStyle=PA;g.fillRect(0,0,W,H);
+  // the print, inset with a warm border
+  const px=26,py=22,pw=W-52,ph=H-52;
+  g.fillStyle=DP;g.fillRect(px-3,py-3,pw+6,ph+6);
+  g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();
+  // room: wall, floor, window with a light shaft
+  g.fillStyle=L1;g.fillRect(px,py,pw,ph);
+  g.fillStyle=MD;g.fillRect(px,py+ph*0.68,pw,ph*0.32);
+  g.fillStyle=L1;g.fillRect(px,py+ph*0.66,pw,4);
+  // window
+  const wx=px+pw*0.56,wy=py+ph*0.12,ww=pw*0.30,wh=ph*0.40;
+  g.fillStyle=PA;g.fillRect(wx,wy,ww,wh);
+  g.fillStyle=MD;g.fillRect(wx+ww/2-1.5,wy,3,wh);g.fillRect(wx,wy+wh/2-1.5,ww,3);
+  g.strokeStyle=DP;g.lineWidth=2.4;g.strokeRect(wx,wy,ww,wh);
+  // halation: soft bloom from the window
+  const hl=g.createRadialGradient(wx+ww/2,wy+wh/2,6,wx+ww/2,wy+wh/2,150);
+  hl.addColorStop(0,"rgba(255,247,228,.55)");hl.addColorStop(1,"rgba(255,247,228,0)");
+  g.fillStyle=hl;g.fillRect(px,py,pw,ph);
+  // light shaft on the floor
+  g.fillStyle="rgba(255,247,228,.30)";
+  g.beginPath();g.moveTo(wx+8,py+ph*0.66);g.lineTo(wx+ww-8,py+ph*0.66);
+  g.lineTo(wx+ww+40,py+ph);g.lineTo(wx-30,py+ph);g.closePath();g.fill();
+  // table + cup, chair: dark masses against the light
+  g.fillStyle=DK;g.fillRect(px+pw*0.10,py+ph*0.56,pw*0.34,7);
+  g.fillRect(px+pw*0.12,py+ph*0.56,6,ph*0.22);g.fillRect(px+pw*0.40,py+ph*0.56,6,ph*0.22);
+  // cup: body + handle + saucer, sitting on the table
+  const cx0=px+pw*0.26,cy0=py+ph*0.56;
+  g.fillStyle=DP;g.fillRect(cx0-8,cy0-14,16,14);
+  g.strokeStyle=DP;g.lineWidth=2.2;g.beginPath();g.arc(cx0+11,cy0-8,5,-1.1,1.1);g.stroke();
+  g.fillStyle=MD;g.beginPath();g.ellipse(cx0,cy0,13,3.4,0,0,7);g.fill();
+  // chair: back, seat, two legs
+  const chx=px+pw*0.46;
+  g.fillStyle=DP;g.fillRect(chx,py+ph*0.40,5,ph*0.26);
+  g.fillRect(chx,py+ph*0.64,pw*0.11,5);
+  g.fillRect(chx+2,py+ph*0.66,4,ph*0.10);
+  g.fillRect(chx+pw*0.09,py+ph*0.66,4,ph*0.10);
+  // vignette
+  const vg=g.createRadialGradient(px+pw/2,py+ph/2,ph*0.32,px+pw/2,py+ph/2,ph*0.95);
+  vg.addColorStop(0,"rgba(59,36,22,0)");vg.addColorStop(1,"rgba(59,36,22,.55)");
+  g.fillStyle=vg;g.fillRect(px,py,pw,ph);
+  // grain: hashed, so no lattice
+  let hsh=20260221;
+  for(let i=0;i<1500;i++){
+    hsh=(hsh*1103515245+12345)&0x7fffffff;
+    const x=px+(hsh%pw);hsh=(hsh*1103515245+12345)&0x7fffffff;
+    const y=py+(hsh%ph);
+    g.fillStyle=(i%2)?"rgba(59,36,22,.07)":"rgba(255,247,228,.09)";
+    g.fillRect(x,y,1,1);
+  }
+  g.restore();
+  // misregistered edge: the print's own frame, offset
+  g.globalAlpha=.35;g.strokeStyle=DK;g.lineWidth=1;
+  g.strokeRect(px-1.5,py-1.5,pw+3,ph+3);g.globalAlpha=1;
+  // caption: small caps serif + rule
+  g.fillStyle=DP;g.font="9.5px Georgia,serif";g.textAlign="right";
+  g.fillText("© جمال أيمن",W-26,H-8);g.textAlign="left";g.fillText("2026",26,H-8);
+}
+
+/* ===== #110 dark-slate: tool window UI ===== */
+function drawDarkSlate(cv){
+  const g=cv.getContext("2d");
+  const BG="#14171C",PN="#1B1F26",LN="#2A303A",TX="#D7DEE8",MU="#7C8798",AC="#4C9AFF",GN="#37D67A";
+  g.fillStyle=BG;g.fillRect(0,0,W,H);
+  // window shell
+  const x=20,y=18,w=W-40,h=H-36;
+  g.fillStyle=PN;g.fillRect(x,y,w,h);
+  g.strokeStyle=LN;g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,h-1);
+  // title bar
+  g.fillStyle="#171B21";g.fillRect(x+1,y+1,w-2,26);
+  g.strokeStyle=LN;g.beginPath();g.moveTo(x,y+27.5);g.lineTo(x+w,y+27.5);g.stroke();
+  ["#FF5F57","#FEBC2E","#28C840"].forEach((c,i)=>{g.fillStyle=c;g.beginPath();g.arc(x+14+i*13,y+14,3.6,0,7);g.fill()});
+  g.fillStyle=MU;g.font="9.5px ui-monospace,monospace";g.textAlign="left";
+  g.fillText("styles / index.html",x+56,y+17.5);
+  // left rail
+  g.fillStyle="#171B21";g.fillRect(x+1,y+28,42,h-29);
+  g.strokeStyle=LN;g.beginPath();g.moveTo(x+43.5,y+28);g.lineTo(x+43.5,y+h);g.stroke();
+  for(let i=0;i<4;i++){
+    const iy=y+42+i*34;
+    if(i===0){g.fillStyle=AC;g.fillRect(x+10,iy,22,22);g.fillStyle="#0B0D10";g.fillRect(x+16,iy+6,10,2);g.fillRect(x+16,iy+11,10,2);g.fillRect(x+16,iy+16,7,2)}
+    else{g.fillStyle="rgba(215,222,232,.10)";g.fillRect(x+10,iy,22,22);
+      g.fillStyle=MU;g.fillRect(x+15,iy+7,12,2);g.fillRect(x+15,iy+12,9,2)}
+  }
+  // list rows
+  const rx=x+54,rw=w-54-14;
+  for(let i=0;i<5;i++){
+    const ry=y+40+i*32,sel=(i===1);
+    g.fillStyle=sel?"#232936":"rgba(215,222,232,.03)";g.fillRect(rx,ry,rw,26);
+    if(sel){g.fillStyle=AC;g.fillRect(rx,ry,2.5,26)}
+    g.fillStyle=sel?TX:"rgba(215,222,232,.55)";g.font="10px ui-monospace,monospace";g.textAlign="left";
+    g.fillText(("0"+(i+1)).slice(-2),rx+10,ry+16.5);
+    g.fillStyle=sel?"rgba(215,222,232,.85)":"rgba(215,222,232,.30)";
+    g.fillRect(rx+30,ry+10,70+(i*23)%90,6);
+    // toggle
+    g.fillStyle=sel?AC:"rgba(215,222,232,.16)";
+    g.beginPath();g.arc(rx+rw-30,ry+13,7,0,7);g.fill();
+    g.fillStyle=PN;g.beginPath();g.arc(rx+rw-(sel?24:36),ry+13,5,0,7);g.fill();
+  }
+  // stat block
+  g.textAlign="left";g.fillStyle=MU;g.font="9px ui-monospace,monospace";
+  g.fillText("total cards",rx,y+h-42);
+  g.fillStyle=TX;g.font="bold 26px ui-monospace,monospace";g.fillText("107",rx,y+h-14);
+  g.fillStyle=GN;g.font="bold 10px ui-monospace,monospace";g.direction="ltr";g.fillText("+4",rx+62,y+h-14);g.direction="rtl";
+  // credit
+  g.fillStyle=MU;g.font="9.5px ui-monospace,monospace";g.textAlign="right";
+  g.fillText("© جمال أيمن",x+w-10,H-6);g.textAlign="left";g.fillText("2026",x+8,H-6);
 }
 
 const grid=document.getElementById("grid");
