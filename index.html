@@ -730,6 +730,7 @@ const EXTRA=[
  {id:"neon-arena",name:"نيون أرينا (قتال ستيك) — #108",src:"أرينا لعبة: أرضية شبكة بمنظور، جمهور نقط، اتنين ستيك مان بإضاءة حدّية متعاكسة، وHUD بأشرطة صحة مايلة. ستايل واجهة لعبة — ينفع لشاشة قتال أو نتيجة، مش لمشهد هادي.",meta:"نيون أرينا: أسود ⁦#06070A⁩ ٦٢٪ + بنفسجي ⁦#2A0F45⁩ ١٨٪ + ماجنتا ⁦#FF2E88⁩ ٩٪ + سيان ⁦#21E6C1⁩ ٨٪ + أبيض ⁦#EAF6FF⁩ ٣٪. إضاءة: حدّية متعاكسة (ماجنتا من الشمال، سيان من اليمين) + توهّج ١٤px. كثافة: عالية (شبكة + جمهور + HUD). كاميرا: أفق منخفض عند ٦٠٪. على موبايل ضعيف: شيل التوهّج وخلي الخط ٣px، والجمهور ٣٠ نقطة بدل ٩٠.",sw:["#06070A", "#2A0F45", "#FF2E88", "#21E6C1", "#EAF6FF"],draw:drawNeonArena,shell:"s95"},
  {id:"warm-sepia",name:"سيبيا دافية (صورة قديمة) — #109",src:"صورة مطبوعة سيبيا: أوضة بشباك وشعاع نور، طربيزة وفنجان وكرسي كتل غامقة، فينييت وحبيبات فيلم وحافة مطبوعة مزحزحة. ستايل ذكريات/وثائقي دافي — مش للعروض التقنية.",meta:"سيبيا: ورق ⁦#F2E4CC⁩ ٢٨٪ + فاتح ⁦#E3CBA8⁩ ٢٦٪ + وسط ⁦#C89B6A⁩ ٢٠٪ + غامق ⁦#8A5A32⁩ ١٥٪ + أغمق ⁦#3B2416⁩ ١١٪. مصدر الضوء: الشباك من فوق-يمين + شعاع على الأرضية؛ الفينييت ٥٥٪. كثافة: منخفضة (٥ كتل بس). كاميرا: مسطّحة أمامية. على موبايل ضعيف: الحبيبات ٤٠٠ نقطة بدل ١٥٠٠، وشيل شعاع الأرضية.",sw:["#F2E4CC", "#E3CBA8", "#C89B6A", "#8A5A32", "#3B2416"],draw:drawWarmSepia,shell:"s95"},
  {id:"slate",name:"واجهة أدوات سليت غامقة (Tool UI) — #110",src:"نافذة أداة: شريط عنوان بثلاث نقط، ريل أيقونات على الشمال، لستة صفوف واحد محدّد بشريط أزرق، وبلوك إحصائية. ستايل واجهة/لوحة تحكم — ينفع لسكرين شوت أداة أو ديمو، مش لصورة.",meta:"سليت: خلفية ⁦#14171C⁩ ٥٥٪ + بانل ⁦#1B1F26⁩ ٣٠٪ + خطوط ⁦#2A303A⁩ ٦٪ + نص ⁦#D7DEE8⁩ ٥٪ + رمادي ⁦#7C8798⁩ ٣٪ + أزرق ⁦#4C9AFF⁩ ١٪ (أخضر ⁦#37D67A⁩ للسهم بس). إضاءة: مسطّحة، صفر ظل — العمق من حدود ١px بس. كثافة: عالية منظّمة. كاميرا: مسطّحة. على موبايل ضعيف: شيل الريل وخلي ٣ صفوف، الخط ميتنزلش تحت ١px.",sw:["#14171C", "#1B1F26", "#2A303A", "#D7DEE8", "#7C8798", "#4C9AFF"],draw:drawDarkSlate,shell:"s95"},
+ {id:"neon-rain",name:"NEON RAIN (شارع مبلول) — #111",src:"من ريل لعبة NTE: شارع مبلول تحت ليل أزرق، شريط بلاط دافي بيقود العين، ووميض ماجنتا واحد — دراسة، مش فن اللعبة الأصلية.",meta:"NEON RAIN: ⁦#050201⁩/⁦#0B191D⁩ أسود دافي، أسفلت ⁦#283E44⁩، سما ⁦#07253F⁩/⁦#184864⁩، بلاط دافي ⁦#D69F6B⁩/⁦#B17337⁩/⁦#905425⁩ (الشريط الدافي الوحيد)، ماجنتا اللاعب ⁦#F85080⁩ وهايلايت ⁦#F81858⁩، أبيض ⁦#FAF9FB⁩، كريمي ⁦#ECE8C6⁩، أصفر كهربي ⁦#F2FA3D⁩ للـUI — قاعدة: قاعدة باردة غامقة + شريط دافي واحد + أكسنت ساخن واحد. مفيش أخضر ولا بنفسجي فاتح ولا لون تالت. خطوط sans عريضة مايلة بحواف حادة وأوتل أسود، صفر ظل ناعم. إضاءة من اللافتات مش الشمس، كل حاجة مبلولة بانعكاسات طولية، وظلال مضغوطة للسواد. كاميرا من ورا الكتف بدفع بطيء.",sw:["#050201","#0B191D","#283E44","#184864","#07253F","#D69F6B","#905425","#F85080","#F81858","#F2FA3D"],draw:drawNeonRain},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -6364,6 +6365,114 @@ function drawDarkSlate(cv){
 }
 
 const grid=document.getElementById("grid");
+
+/* ---------- NEON RAIN (#111): wet night street, one warm tile band, one magenta accent ---------- */
+function drawNeonRain(cv){
+  const g=cv.getContext("2d");
+  const bg0="#050201",bg1="#07253F",asph="#283E44",cool="#184864",
+        tileA="#D69F6B",tileB="#B17337",tileC="#905425",
+        mag="#F85080",mag2="#F81858",white="#FAF9FB",cream="#ECE8C6",yel="#F2FA3D";
+  const glow=(x,y,w,h,col,blur)=>{g.save();g.shadowColor=col;g.shadowBlur=blur;g.fillStyle=col;g.fillRect(x,y,w,h);g.restore()};
+  // night sky: crushed black into deep blue, never purple
+  const sky=g.createLinearGradient(0,0,0,192);
+  sky.addColorStop(0,bg0);sky.addColorStop(0.55,"#03101A");sky.addColorStop(1,bg1);
+  g.fillStyle=sky;g.fillRect(0,0,W,192);
+  // far blocks: flat silhouettes, detail only as small cool windows
+  const far=[[0,84,60,108],[56,54,50,138],[104,92,54,100],[156,40,44,152],[198,70,62,122],
+             [258,88,50,104],[306,44,56,148],[360,74,48,118],[406,56,64,136],[468,86,46,106],[512,62,48,130]];
+  far.forEach(([x,y,w,h],i)=>{
+    g.fillStyle=(i%3===0)?"#050201":(i%3===1?"#07141A":"#0A181E");
+    g.fillRect(x,y,w,h);
+    g.fillStyle=cool;
+    for(let r=0;r<Math.floor(h/26);r++)for(let c=0;c<Math.floor(w/22);c++)
+      if((i*5+r*3+c*7)%4===0)g.fillRect(x+7+c*22,y+10+r*26,5,7);
+  });
+  // wet asphalt
+  const gr=g.createLinearGradient(0,186,0,H);
+  gr.addColorStop(0,"#08141A");gr.addColorStop(0.4,"#122630");gr.addColorStop(1,asph);
+  g.fillStyle=gr;g.fillRect(0,186,W,H-186);
+  // the tiled pavement: one warm band in perspective, it leads the eye
+  const top=188,bot=H;
+  const at=t=>({l:172+(266-172)*t, r:392+(298-392)*t, y:bot-(bot-top)*t});
+  const quad=(t0,t1,l0,l1,c)=>{const a=at(t0),b=at(t1);
+    g.fillStyle=c;g.beginPath();
+    g.moveTo(a.l+(a.r-a.l)*l0,a.y);g.lineTo(a.l+(a.r-a.l)*l1,a.y);
+    g.lineTo(b.l+(b.r-b.l)*l1,b.y);g.lineTo(b.l+(b.r-b.l)*l0,b.y);g.closePath();g.fill()};
+  quad(0,1,0,1,tileC);
+  for(let r=0;r<12;r++){
+    const t0=r/12,t1=(r+1)/12;
+    for(let c=0;c<3;c++){
+      const l0=c/3,l1=(c+1)/3;
+      quad(t0+0.010,t1-0.010,l0+0.014,l1-0.014,((r*3+c)%4===0)?tileA:tileB);
+    }
+  }
+  // wet sheen along the band: brighter toward the far end
+  const sh=g.createLinearGradient(0,top,0,bot);
+  sh.addColorStop(0,"rgba(214,159,107,0.42)");sh.addColorStop(0.45,"rgba(214,159,107,0.06)");sh.addColorStop(1,"rgba(5,2,1,0.22)");
+  g.fillStyle=sh;g.beginPath();g.moveTo(266,top);g.lineTo(298,top);g.lineTo(392,bot);g.lineTo(172,bot);g.closePath();g.fill();
+  // shop windows at street level, warm focals only (no wide warm field)
+  const shop=(x,w)=>{g.save();g.shadowColor=tileA;g.shadowBlur=16;
+    const wg=g.createLinearGradient(0,146,0,178);
+    wg.addColorStop(0,tileA);wg.addColorStop(1,tileC);
+    g.fillStyle=wg;g.fillRect(x,146,w,32);g.restore();
+    g.fillStyle="#050201";g.fillRect(x-3,143,w+6,4);g.fillRect(x-3,175,w+6,4);
+    g.fillRect(x+w*0.46,146,2.5,32);
+    g.save();g.globalAlpha=0.25;g.fillStyle=white;g.fillRect(x,150,w*0.4,3);g.restore()};
+  shop(56,52);shop(452,54);
+  // signs: magenta and electric yellow, small, high on the blocks
+  glow(126,116,28,6,mag,16);glow(196,92,20,5,yel,13);glow(372,106,32,6,yel,15);glow(486,88,24,5,mag,13);
+  // reflections: short, narrow, only under the bright signs (mirror, 25%)
+  const smear=(x,w,h,col,a)=>{const sg=g.createLinearGradient(0,190,0,190+h);
+    sg.addColorStop(0,"rgba(5,2,1,0)");sg.addColorStop(0.18,col);sg.addColorStop(1,"rgba(5,2,1,0)");
+    g.save();g.globalAlpha=a;g.fillStyle=sg;g.fillRect(x,190,w,h);g.restore()};
+  smear(132,12,58,mag,0.22);smear(492,11,50,mag,0.20);
+  smear(202,9,44,yel,0.14);smear(380,13,56,yel,0.15);
+  smear(74,26,52,tileA,0.14);smear(466,27,54,tileA,0.14);
+  // thin specular streaks on the wet ground
+  g.save();g.globalAlpha=0.07;g.fillStyle=white;
+  for(let i=0;i<18;i++){const y=194+i*7.5;g.fillRect(0,y,W,1)}
+  g.restore();
+  // rain
+  g.strokeStyle="rgba(250,249,251,0.12)";g.lineWidth=1;
+  for(let i=0;i<90;i++){const x=(i*97)%W,y=(i*53)%H;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x-4,y+15);g.stroke()}
+  // the player: back to camera, the only magenta body, still, rim on one side
+  const px=282,py=302;
+  g.save();g.globalAlpha=0.22;g.fillStyle=mag;
+  g.beginPath();g.ellipse(px,py+4,30,8,0,0,7);g.fill();g.restore();
+  g.save();g.shadowColor=mag2;g.shadowBlur=12;
+  g.fillStyle=mag;
+  g.beginPath();g.arc(px,238,7.5,0,7);g.fill();
+  g.beginPath();g.moveTo(px-14,255);g.quadraticCurveTo(px,247,px+14,255);
+  g.lineTo(px+12,288);g.lineTo(px-12,288);g.closePath();g.fill();
+  g.fillRect(px-11,288,8,30);g.fillRect(px+3,288,8,30);
+  g.fillRect(px-18,257,5,26);g.fillRect(px+13,257,5,26);
+  g.restore();
+  g.save();g.globalAlpha=0.22;g.fillStyle="#050201";
+  g.beginPath();g.moveTo(px,247);g.quadraticCurveTo(px+14,255,px+12,288);g.lineTo(px,288);g.closePath();g.fill();
+  g.fillRect(px+3,288,8,30);g.fillRect(px+13,257,5,26);g.restore();
+  g.save();g.globalAlpha=0.95;g.strokeStyle=mag2;g.lineWidth=1.8;
+  g.beginPath();g.moveTo(px-14,257);g.quadraticCurveTo(px-17,272,px-12,288);g.stroke();
+  g.beginPath();g.arc(px,238,7.5,Math.PI*0.65,Math.PI*1.35);g.stroke();g.restore();
+  // HUD: thin geometric sans, small caps, icon before the number, 70%
+  g.save();g.globalAlpha=0.7;
+  g.fillStyle=yel;g.fillRect(24,22,7,7);
+  g.fillStyle=white;g.font="700 9px Tahoma,sans-serif";g.textAlign="left";g.direction="ltr";
+  g.fillText("84",36,30);
+  g.fillStyle=cream;g.font="600 6px Tahoma,sans-serif";g.fillText("HP",56,30);
+  g.restore();
+  g.save();g.globalAlpha=0.8;g.fillStyle=yel;g.font="700 8px Tahoma,sans-serif";
+  g.textAlign="right";g.direction="rtl";g.fillText("الفصل ٣",W-24,30);g.restore();
+  // type rule: heavy italic sans, hard edges, black outline, no soft shadow
+  g.save();g.textAlign="left";g.direction="ltr";
+  g.font="italic 900 19px Arial,Helvetica,sans-serif";
+  g.lineWidth=4;g.strokeStyle="#050201";g.strokeText("NEON RAIN",24,H-16);
+  g.fillStyle=cream;g.fillText("NEON RAIN",24,H-16);g.restore();
+  // crushed edges
+  const vg=g.createRadialGradient(W/2,H*0.6,120,W/2,H*0.6,400);
+  vg.addColorStop(0,"rgba(5,2,1,0)");vg.addColorStop(1,"rgba(5,2,1,0.6)");
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
