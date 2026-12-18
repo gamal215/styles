@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#000}canvas{display:block}</style></head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+/* one file -> horizontal + vertical cover from the same frame.
+   query: size=h|v  src=... ar=... en=... accent=... hair=... vig=... lift=...
+          zoom= cx= cy=   (horizontal)   pz= pcx= pcy=   (vertical) */
+const GAMES={
+  nr:{src:'raw-nr.png', zoom:1.04, cx:616, cy:372, ar:'شارع النيون', en:'NEON RAIN', accent:'#ff2e88', hair:'rgba(255,120,190,0.35)', vig:0.62},
+  zill:{src:'raw-zill11.png', zoom:1.90, cx:645, cy:400, ar:'ظل التنين', en:'SHADOW OF THE DRAGON', accent:'#c8762f', hair:'rgba(255,200,130,0.30)', vig:0.55},
+  hisn:{src:'raw-hisn3.png', zoom:1.95, cx:640, cy:520, pz:2.45, lift:0.42, ar:'حصن الرمل', en:'FORT OF SAND', accent:'#a8322a', hair:'rgba(240,210,170,0.30)', vig:0.55},
+  nizal:{src:'raw-nizal.png', zoom:1.10, cx:640, cy:360, ar:'نزال', en:'DUEL', accent:'#ffcf5c', hair:'rgba(255,210,140,0.32)', vig:0.58},
+  hitta:{src:'raw-hitta.png', zoom:5.20, cx:700, cy:325, ar:'حِتّة', en:'A PLOT', accent:'#7fb069', hair:'rgba(200,220,190,0.32)', vig:0.50},
+  tarab:{src:'raw-tarab.png', zoom:1.16, cx:660, cy:330, ar:'طرب', en:'SONG', accent:'#f2c14e', hair:'rgba(255,220,150,0.30)', vig:0.52},
+  thonis:{src:'raw-thonis.png', zoom:2.00, cx:620, cy:362, ar:'ثونيس', en:'THONIS', accent:'#e0a34a', hair:'rgba(255,225,170,0.30)', vig:0.50},
+  blaleil:{src:'raw-bla-leil.png', zoom:1.42, cx:470, cy:405, ar:'بلا ليل', en:'SLEEPLESS', accent:'#c9a227', hair:'rgba(230,210,170,0.28)', vig:0.55}
+};
+const P=new URLSearchParams(location.search);
+const size=P.get('size')||'h';
+const W=size==='v'?630:1280, H=size==='v'?1120:720;
+const cv=document.getElementById('cv'); cv.width=W; cv.height=H;
+const ctx=cv.getContext('2d');
+const CREAM='#F7F3E6';
+const base=GAMES[P.get('c')||'nr']||GAMES.nr;
+const g=Object.assign({},base);
+['src','ar','en','accent','hair'].forEach(k=>{ if(P.get(k)!==null) g[k]=P.get(k); });
+['zoom','cx','cy','pz','lift','vig'].forEach(k=>{ if(P.get(k)!==null) g[k]=+P.get(k); });
+const pz=g.pz||1.62, pcx=(P.get('pcx')!==null?+P.get('pcx'):g.cx), pcy=(P.get('pcy')!==null?+P.get('pcy'):g.cy);
+
+function horizontal(){
+  ctx.strokeStyle=g.hair; ctx.lineWidth=2; ctx.strokeRect(30,30,W-60,H-60);
+  let vg=ctx.createRadialGradient(W*0.5,H*0.42,230,W*0.5,H*0.5,800);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,'+g.vig+')');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  let sc=ctx.createLinearGradient(0,360,0,H);
+  sc.addColorStop(0,'rgba(4,4,6,0)'); sc.addColorStop(0.55,'rgba(4,4,6,0.30)'); sc.addColorStop(1,'rgba(4,4,6,0.62)');
+  ctx.fillStyle=sc; ctx.fillRect(0,360,W,H-360);
+  let lv=ctx.createRadialGradient(300,628,40,300,628,540);
+  lv.addColorStop(0,'rgba(3,3,5,0.62)'); lv.addColorStop(0.55,'rgba(3,3,5,0.34)'); lv.addColorStop(1,'rgba(3,3,5,0)');
+  ctx.fillStyle=lv; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=g.accent; ctx.fillRect(74,506,7,124);
+  ctx.save(); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.font='900 84px "Noto Kufi Arabic", sans-serif';
+  ctx.fillStyle='rgba(0,0,0,0.55)'; ctx.fillText(g.ar,115,603);
+  ctx.fillStyle=CREAM; ctx.fillText(g.ar,112,600);
+  ctx.font='600 22px "Noto Sans Arabic", sans-serif';
+  try{ctx.letterSpacing='6px'}catch(e){}
+  ctx.fillStyle='rgba(247,243,230,0.62)'; ctx.fillText(g.en,116,642);
+  try{ctx.letterSpacing='0px'}catch(e){}
+  ctx.restore();
+  ctx.save(); ctx.font='500 20px "Noto Sans Arabic", sans-serif';
+  ctx.fillStyle='rgba(247,243,230,0.55)';
+  ctx.textAlign='right'; ctx.direction='rtl'; ctx.fillText('© جمال أيمن',W-118,672);
+  ctx.textAlign='left';  ctx.direction='ltr'; ctx.fillText('2026',W-76,672);
+  ctx.restore();
+}
+
+function vertical(){
+  ctx.strokeStyle=g.hair; ctx.lineWidth=2; ctx.strokeRect(24,24,W-48,H-48);
+  let vg=ctx.createRadialGradient(W*0.5,H*0.34,200,W*0.5,H*0.45,900);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,'+(g.vig*0.95)+')');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  let sc=ctx.createLinearGradient(0,600,0,H);
+  sc.addColorStop(0,'rgba(4,4,6,0)'); sc.addColorStop(0.5,'rgba(4,4,6,0.34)'); sc.addColorStop(1,'rgba(4,4,6,0.78)');
+  ctx.fillStyle=sc; ctx.fillRect(0,600,W,H-600);
+  let lv=ctx.createRadialGradient(250,960,60,250,960,600);
+  lv.addColorStop(0,'rgba(3,3,5,0.62)'); lv.addColorStop(0.55,'rgba(3,3,5,0.32)'); lv.addColorStop(1,'rgba(3,3,5,0)');
+  ctx.fillStyle=lv; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=g.accent; ctx.fillRect(56,838,7,146);
+  ctx.save(); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  let sz=86; ctx.font='900 '+sz+'px "Noto Kufi Arabic", sans-serif';
+  while(ctx.measureText(g.ar).width>W-150 && sz>46){ sz-=2; ctx.font='900 '+sz+'px "Noto Kufi Arabic", sans-serif'; }
+  ctx.fillStyle='rgba(0,0,0,0.55)'; ctx.fillText(g.ar,81,944);
+  ctx.fillStyle=CREAM; ctx.fillText(g.ar,78,941);
+  ctx.font='600 21px "Noto Sans Arabic", sans-serif';
+  try{ctx.letterSpacing='5px'}catch(e){}
+  ctx.fillStyle='rgba(247,243,230,0.62)'; ctx.fillText(g.en,80,986);
+  try{ctx.letterSpacing='0px'}catch(e){}
+  ctx.restore();
+  ctx.save(); ctx.font='500 19px "Noto Sans Arabic", sans-serif';
+  ctx.fillStyle='rgba(247,243,230,0.55)';
+  ctx.textAlign='right'; ctx.direction='rtl'; ctx.fillText('© جمال أيمن',W-92,1058);
+  ctx.textAlign='left';  ctx.direction='ltr'; ctx.fillText('2026',W-52,1058);
+  ctx.restore();
+}
+
+const img=new Image();
+img.onload=()=>{
+  const plate=document.createElement('canvas'); plate.width=1280; plate.height=720;
+  const pc=plate.getContext('2d');
+  pc.filter='contrast(1.10) saturate(1.06) brightness(0.97)';
+  pc.drawImage(img,0,0,1280,720);
+  if(g.lift){
+    const lp=document.createElement('canvas'); lp.width=1280; lp.height=720;
+    const lc=lp.getContext('2d'); lc.filter='brightness(1.9) saturate(0.55)';
+    lc.drawImage(img,0,0,1280,720);
+    pc.globalAlpha=g.lift; pc.drawImage(lp,0,0); pc.globalAlpha=1;
+  }
+  ctx.imageSmoothingQuality='high';
+  if(size==='v'){
+    const sw=W/pz, sh=H/pz;
+    const sx=Math.min(Math.max(pcx-sw/2,0),1280-sw), sy=Math.min(Math.max(pcy-sh/2,0),720-sh);
+    ctx.drawImage(plate,sx,sy,sw,sh,0,0,W,H);
+    vertical();
+  } else {
+    ctx.drawImage(plate, W/2-g.cx*g.zoom, H/2-g.cy*g.zoom, W*g.zoom, H*g.zoom);
+    horizontal();
+  }
+  window.__ready=true;
+};
+img.src=g.src;
+</script></body></html>
