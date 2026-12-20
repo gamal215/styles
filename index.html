@@ -267,6 +267,11 @@
 <div class="sub">نفس المشهد بالظبط — سما، تلال، بيت، شجرة، أرضية، شخص، ومصدر نور واحد — مرسوم بنفس الهندسة في كل ستايل. الستايلات خيارات متساوية للمقارنة والاختيار، مفيش ستايل افتراضي مفروض.</div>
 <div style="margin-top:14px"><a href="./display-rules.html" style="display:inline-block;background:#D3FD37;color:#121114;font-weight:700;font-size:13px;padding:8px 16px;border-radius:99px;text-decoration:none">قواعد العرض — اقرأها قبل أول شاشة ↗</a></div>
 <div class="grid" id="grid"></div>
+<section class="deep" id="uisec">
+  <h2>واجهات / UI — مش ستايلات رسم</h2>
+  <div class="lead">دي مش مشاهد مرسومة زي اللي فوق؛ دي <b>لغة واجهات</b>: الزجاج الشفاف والداشبورد الكثيف. بتتقرا كقواعد (شفافية، حدود، مسافات، ترتيب، أكسنت واحد) وتتطبّق على أي شاشة عندنا — مش نسخ لشاشة حد.</div>
+</section>
+<div class="grid" id="uigrid"></div>
 <section class="deep" id="popdeep">
   <h2>Prince of Persia: The Lost Crown — دراسة عميقة (2.5D)</h2>
   <div class="lead">مبنية على 5 لقطات رسمية من صفحة اللعبة على ستيم (1920×1080)، وكل لون تحت مقيس بالبكسل من اللقطات نفسها، مش من الوصف. الستايل نفسه مش منسوخ: القواعد هي اللي بتتاخد، والمشاهد هنا مرسومة من الصفر.</div>
@@ -730,7 +735,9 @@ const EXTRA=[
  {id:"neon-arena",name:"نيون أرينا (قتال ستيك) — #108",src:"أرينا لعبة: أرضية شبكة بمنظور، جمهور نقط، اتنين ستيك مان بإضاءة حدّية متعاكسة، وHUD بأشرطة صحة مايلة. ستايل واجهة لعبة — ينفع لشاشة قتال أو نتيجة، مش لمشهد هادي.",meta:"نيون أرينا: أسود ⁦#06070A⁩ ٦٢٪ + بنفسجي ⁦#2A0F45⁩ ١٨٪ + ماجنتا ⁦#FF2E88⁩ ٩٪ + سيان ⁦#21E6C1⁩ ٨٪ + أبيض ⁦#EAF6FF⁩ ٣٪. إضاءة: حدّية متعاكسة (ماجنتا من الشمال، سيان من اليمين) + توهّج ١٤px. كثافة: عالية (شبكة + جمهور + HUD). كاميرا: أفق منخفض عند ٦٠٪. على موبايل ضعيف: شيل التوهّج وخلي الخط ٣px، والجمهور ٣٠ نقطة بدل ٩٠.",sw:["#06070A", "#2A0F45", "#FF2E88", "#21E6C1", "#EAF6FF"],draw:drawNeonArena,shell:"s95"},
  {id:"warm-sepia",name:"سيبيا دافية (صورة قديمة) — #109",src:"صورة مطبوعة سيبيا: أوضة بشباك وشعاع نور، طربيزة وفنجان وكرسي كتل غامقة، فينييت وحبيبات فيلم وحافة مطبوعة مزحزحة. ستايل ذكريات/وثائقي دافي — مش للعروض التقنية.",meta:"سيبيا: ورق ⁦#F2E4CC⁩ ٢٨٪ + فاتح ⁦#E3CBA8⁩ ٢٦٪ + وسط ⁦#C89B6A⁩ ٢٠٪ + غامق ⁦#8A5A32⁩ ١٥٪ + أغمق ⁦#3B2416⁩ ١١٪. مصدر الضوء: الشباك من فوق-يمين + شعاع على الأرضية؛ الفينييت ٥٥٪. كثافة: منخفضة (٥ كتل بس). كاميرا: مسطّحة أمامية. على موبايل ضعيف: الحبيبات ٤٠٠ نقطة بدل ١٥٠٠، وشيل شعاع الأرضية.",sw:["#F2E4CC", "#E3CBA8", "#C89B6A", "#8A5A32", "#3B2416"],draw:drawWarmSepia,shell:"s95"},
  {id:"slate",name:"واجهة أدوات سليت غامقة (Tool UI) — #110",src:"نافذة أداة: شريط عنوان بثلاث نقط، ريل أيقونات على الشمال، لستة صفوف واحد محدّد بشريط أزرق، وبلوك إحصائية. ستايل واجهة/لوحة تحكم — ينفع لسكرين شوت أداة أو ديمو، مش لصورة.",meta:"سليت: خلفية ⁦#14171C⁩ ٥٥٪ + بانل ⁦#1B1F26⁩ ٣٠٪ + خطوط ⁦#2A303A⁩ ٦٪ + نص ⁦#D7DEE8⁩ ٥٪ + رمادي ⁦#7C8798⁩ ٣٪ + أزرق ⁦#4C9AFF⁩ ١٪ (أخضر ⁦#37D67A⁩ للسهم بس). إضاءة: مسطّحة، صفر ظل — العمق من حدود ١px بس. كثافة: عالية منظّمة. كاميرا: مسطّحة. على موبايل ضعيف: شيل الريل وخلي ٣ صفوف، الخط ميتنزلش تحت ١px.",sw:["#14171C", "#1B1F26", "#2A303A", "#D7DEE8", "#7C8798", "#4C9AFF"],draw:drawDarkSlate,shell:"s95"},
- {id:"neon-rain",name:"NEON RAIN (شارع مبلول) — #111",src:"من ريل لعبة NTE: شارع مبلول تحت ليل أزرق، شريط بلاط دافي بيقود العين، ووميض ماجنتا واحد — دراسة، مش فن اللعبة الأصلية.",meta:"NEON RAIN: ⁦#050201⁩/⁦#0B191D⁩ أسود دافي، أسفلت ⁦#283E44⁩، سما ⁦#07253F⁩/⁦#184864⁩، بلاط دافي ⁦#D69F6B⁩/⁦#B17337⁩/⁦#905425⁩ (الشريط الدافي الوحيد)، ماجنتا اللاعب ⁦#F85080⁩ وهايلايت ⁦#F81858⁩، أبيض ⁦#FAF9FB⁩، كريمي ⁦#ECE8C6⁩، أصفر كهربي ⁦#F2FA3D⁩ للـUI — قاعدة: قاعدة باردة غامقة + شريط دافي واحد + أكسنت ساخن واحد. مفيش أخضر ولا بنفسجي فاتح ولا لون تالت. خطوط sans عريضة مايلة بحواف حادة وأوتل أسود، صفر ظل ناعم. إضاءة من اللافتات مش الشمس، كل حاجة مبلولة بانعكاسات طولية، وظلال مضغوطة للسواد. كاميرا من ورا الكتف بدفع بطيء.",sw:["#050201","#0B191D","#283E44","#184864","#07253F","#D69F6B","#905425","#F85080","#F81858","#F2FA3D"],draw:drawNeonRain},
+ {id:"neon-rain",name:"NEON RAIN (شارع مبلول) — #111",src:"من ريل لعبة NTE: شارع مبلول تحت ليل أزرق، شريط بلاط دافي بيقود العين، ووميض ماجنتا واحد — دراسة، مش فن اللعبة الأصلية.",meta:"NEON RAIN: ⁦#050201⁩/⁦#0B191D⁩ أسود دافي، أسفلت ⁦#283E44⁩، سما ⁦#07253F⁩/⁦#184864⁩، بلاط دافي ⁦#D69F6B⁩/⁦#B17337⁩/⁦#905425⁩ (الشريط الدافي الوحيد)، ماجنتا اللاعب ⁦#F85080⁩ وهايلايت ⁦#F81858⁩، أبيض ⁦#FAF9FB⁩، كريمي ⁦#ECE8C6⁩، أصفر كهربي ⁦#F2FA3D⁩ للـUI — قاعدة: قاعدة باردة غامقة + شريط دافي واحد + أكسنت ساخن واحد. مفيش أخضر ولا بنفسجي فاتح ولا لون تالت. خطوط sans عريضة مايلة بحواف حادة وأوتل أسود، صفر ظل ناعم. إضاءة من اللافتات مش الشمس، كل حاجة مبلولة بانعكاسات طولية، وظلال مضغوطة للسواد. كاميرا من ورا الكتف بدفع بطيء.",sw:["#050201","#0B191D","#283E44","#184864","#07253F","#D69F6B","#905425","#F85080","#F81858","#F2FA3D"],draw:drawNeonRain}, {id:"yellowpatch",name:"THE YELLOW PATCH (فيلم قصير) — #114",src:"مرجع إخراجي من فيلم قصير على higgsfield.ai/@alialtawil: خياط عجوز في قرية يابانية — الكادر والإيقاع والضوء بس، مفيش فريم منسوخ",meta:"إخراج: كادر عريض 2.39:1 (بارات سودة فوق وتحت)، الشخص صغير في الفراغ، مصدر ضوء واحد من الشباك ⁦#E8B44A⁩، جدران ⁦#2B1D13⁩، أقمشة خردلية ⁦#C8912F⁩/صدئية ⁦#8C4A2F⁩/كريمي ⁦#D9C7A3⁩، غبار معلّق في الشعاع، حبيبات فيلم وفينييت ٦٢٪. إيقاع بطيء: كاميرا ثابتة، صفر قطع سريع. ينفع في: حكايات (نسخة الكبار)، والشورتس الأنمي القصيرة الهادية.",sw:["#2B1D13","#E8B44A","#C8912F","#8C4A2F","#D9C7A3","#1C120C"],draw:drawYellowPatch,shell:"s79"},
+ {id:"motion-tools",name:"أدوات موشن عربي (موشن جرافيك) — #115",src:"من ريل «أهم الأدوات» (Remotion، Wispr Flow، Hyperframes، FFmpeg) — الستايل البصري بس",meta:"موشن جرافيك: خلفية ⁦#0A0A0B⁩، شبكة نقط ٧٪، كروت سودة ⁦#111113⁩ بحد ناعم أبيض ١٠٪، أرقام حمرا صغيرة ⁦#FF3B30⁩ (أكسنت واحد)، عنوان أبيض، خط ربط منقّط، وشريط تايم لاين تحت. حركة: الكارت بيظهر واحد ورا التاني على الشبكة. ينفع في: شورتس الأدوات، فيديوهات يوتيوب، صفحات شرح الأدوات.",sw:["#0A0A0B","#111113","#FF3B30","#F2F2F4"],draw:drawMotionTools,shell:"s84"},
+
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -6508,6 +6515,270 @@ function drawNeonRain(cv){
   vg.addColorStop(0,"rgba(5,2,1,0)");vg.addColorStop(1,"rgba(5,2,1,0.5)");
   g.fillStyle=vg;g.fillRect(0,0,W,H);
 }
+/* ---------- #112–#115: two UI languages + a film-direction reference + a motion-graphics reference ---------- */
+function uiRR(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function uiBar(g,x,y,w,h,c,a){g.save();g.globalAlpha=(a==null?1:a);g.fillStyle=c;uiRR(g,x,y,w,h,h/2);g.fill();g.restore()}
+function uiDot(g,x,y,r,c,a){g.save();g.globalAlpha=(a==null?1:a);g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()}
+function uiTxt(g,t,x,y,size,c,align,weight){g.save();g.fillStyle=c;g.font=(weight||"400")+" "+size+"px Tahoma,Arial,sans-serif";g.textAlign=align||"right";g.direction="rtl";g.fillText(t,x,y);g.restore()}
+
+/* #112 — glass UI */
+function drawGlassUI(cv){
+  const g=cv.getContext("2d");
+  // wallpaper: what the glass is sitting on
+  const off=document.createElement("canvas");off.width=W;off.height=H;
+  const o=off.getContext("2d");
+  const lin=o.createLinearGradient(0,0,W,H);lin.addColorStop(0,"#1A1036");lin.addColorStop(.55,"#120E24");lin.addColorStop(1,"#0B0A16");
+  o.fillStyle=lin;o.fillRect(0,0,W,H);
+  const blob=(x,y,r,c,a)=>{const rg=o.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,c);rg.addColorStop(1,"rgba(0,0,0,0)");o.globalAlpha=a;o.fillStyle=rg;o.beginPath();o.arc(x,y,r,0,7);o.fill();o.globalAlpha=1};
+  blob(96,80,150,"#6E4BFF",.95);blob(220,255,130,"#2FD3C6",.5);blob(420,52,120,"#FF7AB6",.45);blob(486,252,150,"#4B3BFF",.6);
+  o.strokeStyle="rgba(255,255,255,0.045)";o.lineWidth=22;o.beginPath();o.arc(300,340,200,Math.PI*1.05,Math.PI*1.78);o.stroke();
+  g.drawImage(off,0,0);
+
+  // one glass recipe used by every panel: blur the wallpaper, tint it, 1px light border
+  const panel=(x,y,w,h,r,tint)=>{
+    g.save();uiRR(g,x,y,w,h,r);g.clip();
+    g.filter="blur(11px)";g.drawImage(off,0,0);g.filter="none";
+    g.fillStyle="rgba(255,255,255,"+(tint||.12)+")";g.fillRect(x,y,w,h);
+    const hl=g.createLinearGradient(0,y,0,y+h);
+    hl.addColorStop(0,"rgba(255,255,255,0.18)");hl.addColorStop(.4,"rgba(255,255,255,0.02)");hl.addColorStop(1,"rgba(255,255,255,0.05)");
+    g.fillStyle=hl;g.fillRect(x,y,w,h);g.restore();
+    g.save();uiRR(g,x+.5,y+.5,w-1,h-1,r);g.strokeStyle="rgba(255,255,255,0.30)";g.lineWidth=1;g.stroke();g.restore();
+  };
+
+  // left: a player widget in glass
+  panel(24,58,238,196,20,.13);
+  uiTxt(g,"الآن يُشغَّل",244,80,10.5,"rgba(255,255,255,.62)","right");
+  const art=g.createLinearGradient(42,100,102,160);art.addColorStop(0,"#9BF3E4");art.addColorStop(1,"#6E4BFF");
+  g.save();uiRR(g,42,100,60,60,16);g.fillStyle=art;g.fill();g.restore();
+  g.save();g.strokeStyle="rgba(10,8,20,.45)";g.lineWidth=2.4;g.beginPath();g.arc(72,130,13,0,7);g.stroke();g.restore();
+  uiBar(g,112,110,120,9,"rgba(255,255,255,.82)");
+  uiBar(g,112,128,84,7,"rgba(255,255,255,.42)");
+  uiBar(g,42,178,200,5,"rgba(255,255,255,.18)");
+  uiBar(g,42,178,118,5,"#9BF3E4");
+  uiDot(g,72,214,17,"#9BF3E4");g.save();g.fillStyle="#101024";g.beginPath();g.moveTo(68,207);g.lineTo(79,214);g.lineTo(68,221);g.closePath();g.fill();g.restore();
+  uiDot(g,120,214,12,"rgba(255,255,255,.18)");uiDot(g,164,214,12,"rgba(255,255,255,.18)");uiDot(g,208,214,12,"rgba(255,255,255,.18)");
+
+  // right: phone with a frosted chat list, circular icons, bottom tab bar
+  g.save();uiRR(g,316,14,214,302,30);g.strokeStyle="rgba(255,255,255,0.22)";g.lineWidth=1.6;g.stroke();g.restore();
+  panel(323,21,200,288,24,.10);
+  uiTxt(g,"9:41",336,40,9,"rgba(255,255,255,.75)","left","700");
+  for(let i=0;i<3;i++)uiBar(g,486+i*7,34,5,7,"rgba(255,255,255,.55)",1);
+  panel(334,50,178,32,16,.10);
+  g.save();g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=1.4;g.beginPath();g.arc(496,66,5,0,7);g.stroke();
+  g.beginPath();g.moveTo(500,70);g.lineTo(504,74);g.stroke();g.restore();
+  uiTxt(g,"بحث",484,70,10,"rgba(255,255,255,.62)","right");
+  const rows=[["#FF9EC4","#8A5CFF"],["#9BF3E4","#3C8CFF"],["#FFD37A","#FF7A59"]];
+  for(let i=0;i<3;i++){
+    const y=92+i*56;
+    panel(334,y,178,48,14,.09);
+    const av=g.createLinearGradient(486,y+8,510,y+32);av.addColorStop(0,rows[i][0]);av.addColorStop(1,rows[i][1]);
+    g.save();g.fillStyle=av;g.beginPath();g.arc(498,y+24,13,0,7);g.fill();g.restore();
+    uiBar(g,414,y+13,70,7,"rgba(255,255,255,.80)");
+    uiBar(g,398,y+28,86,6,"rgba(255,255,255,.36)");
+    uiTxt(g,i===0?"٩:٤١":"٨:٢٠",350,y+24,7.5,"rgba(255,255,255,.45)","left");
+  }
+  panel(334,258,178,44,22,.15);
+  for(let i=0;i<4;i++){
+    const x=356+i*42;
+    if(i===0){uiDot(g,x,280,11,"#9BF3E4");uiDot(g,x,280,5,"#0F0E1C");}
+    else{uiDot(g,x,280,9,"rgba(255,255,255,.22)");}
+  }
+}
+
+/* #113 — travel dashboard */
+function drawTravelDash(cv){
+  const g=cv.getContext("2d");
+  const PAPER="#F7F8F7",INK="#1D2A33",MUT="#6F7F84",SAGE="#7C9A92",SAND="#E7DFD2",ACC="#2E7D6E";
+  g.fillStyle=PAPER;g.fillRect(0,0,W,H);
+  // top bar
+  g.fillStyle="#FFFFFF";g.fillRect(0,0,W,34);
+  g.fillStyle="#E3E7E5";g.fillRect(0,33,W,1);
+  uiDot(g,530,17,6,ACC);uiTxt(g,"سفر",518,21,11,INK,"right","700");
+  for(let i=0;i<3;i++)uiBar(g,368+i*34,15,22,5,"#DDE3E1");
+  uiBar(g,240,11,104,12,"#EFF2F1");
+  uiDot(g,34,17,11,SAND);uiDot(g,34,17,5,SAGE);
+  // left filter rail
+  g.fillStyle="#FAFBFA";g.fillRect(0,34,120,H-34);
+  g.fillStyle="#E3E7E5";g.fillRect(119,34,1,H-34);
+  uiTxt(g,"فلترة",104,58,10,MUT,"right","700");
+  const chips=["الكل","مباشر","٣ نجوم","رخيص"];
+  chips.forEach((t,i)=>{
+    const y=70+i*26;
+    uiRR(g,14,y,92,20,10);
+    g.fillStyle=i===0?ACC:"#EDF1EF";g.fill();
+    uiTxt(g,t,100,y+14,9,i===0?"#FFFFFF":MUT,"right","700");
+  });
+  uiTxt(g,"السعر",104,196,9.5,MUT,"right");
+  uiBar(g,18,204,86,4,"#DDE3E1");uiBar(g,18,204,54,4,SAGE);uiDot(g,72,206,5,ACC);
+  uiTxt(g,"٤ أيام",104,232,9.5,MUT,"right");
+  for(let r=0;r<2;r++)for(let c=0;c<4;c++){uiDot(g,32+c*22,244+r*14,3.4,"#DDE3E1")}
+  // map panel
+  g.save();uiRR(g,132,46,206,272,10);g.fillStyle="#E9F0EE";g.fill();g.clip();
+  g.fillStyle="#D6E7E4";g.beginPath();g.moveTo(132,46);g.lineTo(338,46);g.lineTo(338,120);g.bezierCurveTo(300,140,250,110,210,140);g.bezierCurveTo(180,160,150,140,132,150);g.closePath();g.fill();
+  g.fillStyle="#DCE7E1";g.beginPath();g.moveTo(150,318);g.bezierCurveTo(170,250,230,260,250,220);g.bezierCurveTo(270,180,320,190,338,170);g.lineTo(338,318);g.closePath();g.fill();
+  g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=1.2;
+  for(let i=0;i<6;i++){g.beginPath();g.moveTo(132,80+i*42);g.bezierCurveTo(200,70+i*42,260,100+i*42,338,82+i*42);g.stroke()}
+  for(let i=0;i<4;i++){g.beginPath();g.moveTo(160+i*44,46);g.bezierCurveTo(150+i*44,140,180+i*44,220,168+i*44,318);g.stroke()}
+  // the route
+  g.strokeStyle=ACC;g.lineWidth=2;g.setLineDash([5,4]);
+  g.beginPath();g.moveTo(178,250);g.quadraticCurveTo(232,152,292,118);g.stroke();g.setLineDash([]);
+  const pin=(x,y)=>{g.fillStyle=ACC;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.fillStyle="#FFFFFF";g.beginPath();g.arc(x,y,2.4,0,7);g.fill();};
+  pin(178,250);pin(292,118);
+  g.restore();
+  uiBar(g,142,56,64,20,"#FFFFFF",.92);uiTxt(g,"٣ رحلات",198,70,9,INK,"right","700");
+  // trip cards
+  const trips=[["إسطنبول","١٢–١٨ مارس","٤٬٢٠٠","#9BB8AE","#5E8F84"],["أثينا","٢–٧ أبريل","٣٬٦٥٠","#D9C6A5","#B08F5C"],["مراكش","٩–١٤ مايو","٥٬١٠٠","#D7A98F","#9E6A4E"]];
+  trips.forEach((t,i)=>{
+    const x=350,y=46+i*92,w=196,h=82;
+    g.save();uiRR(g,x,y,w,h,10);g.fillStyle="#FFFFFF";g.fill();g.shadowColor="rgba(29,42,51,.06)";g.shadowBlur=8;g.shadowOffsetY=2;g.fill();g.restore();
+    g.save();uiRR(g,x+10,y+10,62,62,8);g.clip();
+    const th=g.createLinearGradient(x+10,y+10,x+72,y+72);th.addColorStop(0,t[3]);th.addColorStop(1,t[4]);g.fillStyle=th;g.fillRect(x+10,y+10,62,62);
+    g.fillStyle="rgba(255,255,255,.35)";g.beginPath();g.moveTo(x+10,y+60);g.lineTo(x+40,y+38);g.lineTo(x+72,y+66);g.lineTo(x+72,y+72);g.lineTo(x+10,y+72);g.closePath();g.fill();
+    g.restore();
+    uiTxt(g,t[0],x+w-12,y+26,11.5,INK,"right","700");
+    uiTxt(g,t[1],x+w-12,y+42,9,MUT,"right");
+    uiTxt(g,t[2]+" ج.م",x+w-12,y+66,11,ACC,"right","700");
+  });
+}
+
+/* #114 — THE YELLOW PATCH: a wide, quiet film frame */
+function drawYellowPatch(cv){
+  const g=cv.getContext("2d");
+  const BAR=48, top=BAR, bh=H-BAR*2;
+  g.fillStyle="#000000";g.fillRect(0,0,W,H);
+  g.save();g.beginPath();g.rect(0,top,W,bh);g.clip();
+  // back wall + floor line
+  const wall=g.createLinearGradient(0,top,0,top+bh);
+  wall.addColorStop(0,"#3C2819");wall.addColorStop(.6,"#2B1D13");wall.addColorStop(1,"#1B110B");
+  g.fillStyle=wall;g.fillRect(0,top,W,bh);
+  g.strokeStyle="rgba(0,0,0,.30)";g.lineWidth=1;
+  for(let i=0;i<6;i++){const y=top+24+i*26;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  g.fillStyle="#170F09";g.fillRect(0,top+178,W,bh-178);
+  // the window: the only light in the room
+  g.fillStyle="#120C08";g.fillRect(48,top+20,126,128);
+  const sky=g.createLinearGradient(0,top+26,0,top+142);
+  sky.addColorStop(0,"#FBDF9C");sky.addColorStop(.5,"#EDBB57");sky.addColorStop(1,"#C98A34");
+  g.fillStyle=sky;g.fillRect(54,top+26,114,116);
+  g.fillStyle="#8A5A2B";g.beginPath();g.moveTo(54,top+112);g.lineTo(78,top+88);g.lineTo(104,top+104);g.lineTo(130,top+80);g.lineTo(168,top+108);g.lineTo(168,top+142);g.lineTo(54,top+142);g.closePath();g.fill();
+  g.fillStyle="rgba(60,38,20,.5)";g.fillRect(54,top+26,114,9);
+  g.fillStyle="#120C08";g.fillRect(107,top+26,7,116);g.fillRect(54,top+80,114,6);
+  // light spilling across the floor
+  const shaft=g.createLinearGradient(174,top+40,420,top+bh);
+  shaft.addColorStop(0,"rgba(246,206,132,.22)");shaft.addColorStop(.55,"rgba(246,206,132,.08)");shaft.addColorStop(1,"rgba(246,206,132,0)");
+  g.fillStyle=shaft;g.beginPath();g.moveTo(174,top+24);g.lineTo(174,top+146);g.lineTo(430,top+bh);g.lineTo(250,top+bh);g.closePath();g.fill();
+  g.fillStyle="rgba(246,206,132,.13)";g.beginPath();g.moveTo(176,top+178);g.lineTo(452,top+178);g.lineTo(400,top+bh);g.lineTo(150,top+bh);g.closePath();g.fill();
+  // a coat on a hook, and folded cloth on a shelf: the shop tells the story without a word
+  g.fillStyle="#0B0704";
+  g.fillRect(492,top+52,4,10);
+  g.beginPath();
+  g.moveTo(478,top+62);g.lineTo(510,top+62);
+  g.bezierCurveTo(516,top+92,514,top+124,508,top+142);
+  g.lineTo(482,top+142);
+  g.bezierCurveTo(476,top+120,472,top+92,478,top+62);
+  g.closePath();g.fill();
+  g.save();g.globalAlpha=.35;g.strokeStyle="#F4C77C";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(478,top+64);g.bezierCurveTo(473,top+92,476,top+120,482,top+140);g.stroke();g.restore();
+  g.fillStyle="#0F0A06";g.fillRect(432,top+150,110,4);
+  const cloth=[["#C8912F",126],["#8C4A2F",112],["#D9C7A3",98]];
+  cloth.forEach((c)=>{g.fillStyle=c[0];g.fillRect(440,top+c[1],94,14);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(440,top+c[1]+10,94,4);g.fillStyle="rgba(255,255,255,.09)";g.fillRect(440,top+c[1]+1,94,2)});
+  // the tailor: small in the frame, seated in profile at the table, rim-lit from the window
+  const ty=top+178;                       // floor line
+  g.fillStyle="#0E0906";
+  g.fillRect(196,ty-4,44,5);              // stool
+  g.fillRect(200,ty-1,4,22);g.fillRect(232,ty-1,4,22);
+  g.beginPath();                          // torso, leaning in to the work
+  g.moveTo(202,ty-4);
+  g.bezierCurveTo(198,ty-34,204,ty-52,214,ty-58);
+  g.bezierCurveTo(226,ty-64,236,ty-58,236,ty-46);
+  g.bezierCurveTo(236,ty-30,230,ty-10,228,ty-4);
+  g.closePath();g.fill();
+  g.beginPath();g.arc(220,ty-69,11,0,7);g.fill();            // head
+  g.fillRect(216,ty-60,8,6);                                 // neck
+  g.beginPath();g.moveTo(209,ty-76);g.quadraticCurveTo(220,ty-88,232,ty-76);g.lineTo(229,ty-74);g.quadraticCurveTo(220,ty-82,212,ty-74);g.closePath();g.fill();  // cap
+  g.save();g.lineWidth=8;g.strokeStyle="#0E0906";g.lineCap="round";g.lineJoin="round";   // arm to the work
+  g.beginPath();g.moveTo(230,ty-56);g.lineTo(246,ty-50);g.lineTo(258,ty-44);g.stroke();g.restore();
+  g.fillStyle="#0E0906";g.beginPath();g.arc(261,ty-43,3.4,0,7);g.fill();   // hand
+  g.fillRect(238,ty-26,5,26);                                 // shin
+  g.fillRect(238,ty-4,18,5);                                  // foot
+  g.save();g.globalAlpha=.6;g.strokeStyle="#F4C77C";g.lineWidth=1.8;g.lineCap="round";
+  g.beginPath();g.arc(220,ty-69,11,Math.PI*.70,Math.PI*1.42);g.stroke();
+  g.beginPath();g.moveTo(203,ty-30);g.bezierCurveTo(199,ty-48,206,ty-58,214,ty-61);g.stroke();
+  g.beginPath();g.moveTo(228,ty-58);g.lineTo(247,ty-50);g.stroke();g.restore();
+  // work table, sewing machine, spools, cup
+  g.fillStyle="#0D0805";g.fillRect(252,ty-40,180,7);g.fillRect(260,ty-33,6,33);g.fillRect(420,ty-33,6,33);
+  g.fillStyle="#160F08";g.fillRect(288,ty-70,52,30);g.fillRect(340,ty-62,26,6);g.fillRect(300,ty-78,12,8);
+  g.fillStyle="#F4C77C";g.globalAlpha=.35;g.fillRect(340,ty-56,3,3);g.globalAlpha=1;
+  ["#C8912F","#8C4A2F","#D9C7A3"].forEach((c,i)=>{g.fillStyle=c;g.fillRect(378+i*13,ty-52,8,12)});
+  g.fillStyle="#2A1A0E";g.fillRect(268,ty-52,11,12);g.fillStyle="#5A3A20";g.fillRect(266,ty-54,15,3);
+  // dust in the beam
+  for(let i=0;i<80;i++){
+    const f1=Math.abs(Math.sin(i*12.9898)*43758.5453)%1, f2=Math.abs(Math.sin(i*78.233)*43758.5453)%1;
+    const x=174+f1*250, y=top+26+f2*180;
+    const a=0.03+0.15*(1-Math.abs(x-290)/170);
+    g.fillStyle="rgba(246,214,158,"+Math.max(0.015,a).toFixed(3)+")";
+    g.fillRect(x,y,1.5,1.5);
+  }
+  // grain + vignette
+  for(let i=0;i<800;i++){
+    const f1=Math.abs(Math.sin(i*78.233)*43758.5453)%1, f2=Math.abs(Math.sin(i*12.9898)*43758.5453)%1;
+    g.fillStyle="rgba(255,235,200,"+(f1*0.05).toFixed(3)+")";
+    g.fillRect(f2*W,top+f1*bh,1,1);
+  }
+  const vg=g.createRadialGradient(W*.42,top+bh*.52,80,W*.42,top+bh*.52,340);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,0.60)");
+  g.fillStyle=vg;g.fillRect(0,top,W,bh);
+  g.restore();
+}
+
+/* #115 — Arabic motion-graphics tools reel */
+function drawMotionTools(cv){
+  const g=cv.getContext("2d");
+  g.fillStyle="#0A0A0B";g.fillRect(0,0,W,H);
+  for(let x=10;x<W;x+=18)for(let y=10;y<H;y+=18){g.fillStyle="rgba(255,255,255,.07)";g.fillRect(x,y,1.3,1.3)}
+  uiTxt(g,"أدوات الموشن",548,44,20,"#FFFFFF","right","700");
+  uiTxt(g,"٤ أدوات بتوفر ساعات كل شهر",548,62,10.5,"rgba(255,255,255,.45)","right");
+  uiBar(g,20,30,44,16,"#FF3B30");uiTxt(g,"جديد",40,41,9,"#0A0A0B","right","700");
+  const cards=[["01","Remotion","كود يطلّع فيديو"],["02","FFmpeg","قص وضغط سريع"],["03","Hyperframes","كروت متحركة"]];
+  const cw=150,ch=152,gap=16,y0=96;
+  const xs=cards.map((c,i)=>548-cw-i*(cw+gap));
+  // sequence line, drawn behind the cards
+  g.strokeStyle="rgba(255,59,48,.40)";g.lineWidth=1;g.setLineDash([3,4]);
+  g.beginPath();g.moveTo(548-cw,y0+ch/2);g.lineTo(548-3*cw-2*gap,y0+ch/2);g.stroke();g.setLineDash([]);
+  cards.forEach((c,i)=>{
+    const x=xs[i];
+    g.save();uiRR(g,x,y0,cw,ch,12);
+    g.fillStyle="#111113";g.fill();g.strokeStyle="rgba(255,255,255,.10)";g.lineWidth=1;g.stroke();g.restore();
+    g.save();g.fillStyle="#FF3B30";g.font="700 22px ui-monospace,Menlo,monospace";g.textAlign="left";g.direction="ltr";g.fillText(c[0],x+14,y0+38);g.restore();
+    uiTxt(g,c[1],x+cw-14,y0+38,13.5,"#F2F2F4","right","700");
+    uiTxt(g,c[2],x+cw-14,y0+66,10,"rgba(255,255,255,.52)","right");
+    uiBar(g,x+14,y0+ch-30,cw-28,1,"rgba(255,255,255,.08)");
+    for(let f=0;f<3;f++){
+      const fx=x+cw-14-22-f*26;
+      g.save();uiRR(g,fx,y0+80,22,22,5);
+      g.fillStyle=(f===0)?"rgba(255,59,48,.18)":"rgba(255,255,255,.05)";
+      g.fill();g.strokeStyle=(f===0)?"rgba(255,59,48,.55)":"rgba(255,255,255,.12)";g.lineWidth=1;g.stroke();g.restore();
+      g.save();g.fillStyle=(f===0)?"#FF3B30":"rgba(255,255,255,.28)";
+      if(f===0){g.beginPath();g.moveTo(fx+8,y0+86);g.lineTo(fx+15,y0+91);g.lineTo(fx+8,y0+96);g.closePath();g.fill();}
+      else{g.fillRect(fx+7,y0+88,8,2);g.fillRect(fx+7,y0+92,8,2);}
+      g.restore();
+    }
+    uiBar(g,x+14,y0+ch-16,46,13,"rgba(255,59,48,.16)");
+    uiTxt(g,"مجاني",x+54,y0+ch-7,8,"#FF8A80","right","700");
+    uiDot(g,x+cw-20,y0+ch-10,3.6,"rgba(255,255,255,.28)");
+  });
+  // bottom timeline
+  g.strokeStyle="rgba(255,255,255,.14)";g.lineWidth=1;g.beginPath();g.moveTo(30,290);g.lineTo(530,290);g.stroke();
+  for(let i=0;i<11;i++){const x=30+i*50;g.strokeStyle="rgba(255,255,255,.20)";g.beginPath();g.moveTo(x,285);g.lineTo(x,295);g.stroke()}
+  g.fillStyle="#FF3B30";g.beginPath();g.moveTo(230,279);g.lineTo(238,279);g.lineTo(234,288);g.closePath();g.fill();
+  g.save();g.fillStyle="rgba(255,255,255,.35)";g.font="400 9px ui-monospace,Menlo,monospace";g.textAlign="right";g.direction="ltr";g.fillText("00:12 / 00:38",530,314);g.restore();
+}
+
+/* ---------- UI cards: a separate section, they are interface languages, not scenes ---------- */
+const UI=[
+ {id:"glass-ui",name:"زجاج / Glass (واجهة) — #112",src:"من ريل Zeepalm Labs (إعادة تصميم تليجرام بـFlutter) — القواعد بس، مفيش أي أصل منسوخ",meta:"زجاج: خلفية بنفسجي عميق ⁦#1A1036⁩ + بقع لون ⁦#6E4BFF⁩/⁦#2FD3C6⁩/⁦#FF7AB6⁩، لوح أبيض شفاف ١٠–١٣٪ بحد 1px أبيض ٣٠٪، blur خلفي 11px، أيقونات دايرية، شريط تبويب سفلي، أكسنت واحد ⁦#9BF3E4⁩. مفيش ظل ناعم تقيل ولا خطوط سودة. ينفع في: مشغل الموسيقى بتاع جيمي، أي شاشة تطبيق، HUD في الألعاب.",sw:["#1A1036","#6E4BFF","#2FD3C6","#FF7AB6","#9BF3E4"],draw:drawGlassUI,shell:"s84"},
+ {id:"travel-dash",name:"داشبورد سفر (واجهة) — #113",src:"من ريل تخطيط داشبورد حجز سفر — التخطيط والترتيب بس، مش نسخ شاشة حد",meta:"داشبورد: ورق ⁦#F7F8F7⁩، حبر ⁦#1D2A33⁩، رمادي ⁦#6F7F84⁩، مريمية ⁦#7C9A92⁩، رمل ⁦#E7DFD2⁩، أكسنت واحد ⁦#2E7D6E⁩. شريط علوي + فلتر جانبي + خريطة في النص + كروت رحلات على اليمين، مسافات واسعة وألوان هادية، صفر تدرّج. ينفع في: أي شاشة كثيفة المعلومات — لوحة إدارة نور، صفحات «دَفْتَر»، حجز/لوحة تحكم.",sw:["#F7F8F7","#1D2A33","#7C9A92","#E7DFD2","#2E7D6E"],draw:drawTravelDash,shell:"s78"},
+];
+
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
@@ -6518,6 +6789,18 @@ STYLES.forEach(s=>{
   d.appendChild(h);d.appendChild(m);d.appendChild(sd);
   if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
   d.appendChild(cv);grid.appendChild(d);
+  try{const ctx0=cv.getContext("2d");ctx0.setTransform(2,0,0,2,0,0);s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
+});
+
+UI.forEach(s=>{
+  const d=document.createElement("div");d.className="cell "+(s.shell||"v0");
+  const h=document.createElement("h2");h.textContent=s.name;
+  const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
+  const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
+  const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;cv.style.imageRendering="auto";
+  d.appendChild(h);d.appendChild(m);d.appendChild(sd);
+  if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
+  d.appendChild(cv);document.getElementById("uigrid").appendChild(d);
   try{const ctx0=cv.getContext("2d");ctx0.setTransform(2,0,0,2,0,0);s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
 });
 
