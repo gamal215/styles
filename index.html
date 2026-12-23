@@ -23,6 +23,13 @@
   .sw{display:flex;gap:5px;padding:0 14px 12px;flex-wrap:wrap;direction:ltr;justify-content:flex-end}
   .sw i{width:22px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.14);display:block}
 
+/* #116 / #117: static title + meta + swatches, never overlapping the canvas */
+.cell.s116,.cell.s117{background:#151619;border:1px solid #2E2D2C;border-radius:14px;padding:0;position:relative}
+.cell.s116 h2,.cell.s117 h2{position:static;background:none;color:#fff;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none !important;font-variant:normal;white-space:normal;padding:12px 14px 0;margin:0;display:block;line-height:1.5}
+.cell.s116 .src,.cell.s117 .src{color:#8b8b96;padding:0 14px}
+.cell.s116 .meta,.cell.s117 .meta{color:#9A9AA6;padding:6px 14px 10px}
+.cell.s116 .sw,.cell.s117 .sw{padding:0 14px 12px}
+.cell.s116 canvas,.cell.s117 canvas{border-top:1px solid #2E2D2C;border-bottom:0}
 /* card presentation variants: framed / borderless overlay / floating chip / underline */
 .cell.v0{border:1px solid #2A2A34;padding:10px;border-radius:10px}
 .cell.v1{border:0;padding:0;border-radius:0;background:transparent}
@@ -626,6 +633,225 @@ function styleDraw(cv,o){
   if(o.extra)o.extra(g,S,P,o);
   if(o.vignette){const vg=g.createRadialGradient(W/2,H*0.55,H*0.35,W/2,H*0.55,H*0.95);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,o.vignette);g.fillStyle=vg;g.fillRect(0,0,W,H);}
 }
+/* ===== new styles: cozy-melancholy + ghibli-food-asmr ===== */
+
+function drawCozyMelancholy(cv){            // حنين داكن: غرفة خشب داكنة، فانوس واحد، شخص لوحده في مركب
+  const g=cv.getContext("2d");
+  // base
+  g.fillStyle="#0B0703";g.fillRect(0,0,W,H);
+  // ---- back wall: vertical planks with warm variation
+  const wallTop=H*0.12, wallBot=H*0.60;
+  for(let i=0;i<14;i++){
+    const x=i*W/14, w=W/14+0.6;
+    const t=i/13;
+    const c=["#1A130B","#170F08","#1D150C","#150E07"][i%4];
+    g.fillStyle=c;g.fillRect(x,wallTop,w,wallBot-wallTop);
+  }
+  g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=1;
+  for(let i=0;i<=14;i++){const x=i*W/14;g.beginPath();g.moveTo(x,wallTop);g.lineTo(x,wallBot);g.stroke()}
+  // horizontal rail
+  g.fillStyle="#221913";g.fillRect(0,H*0.40,W,H*0.022);
+  g.fillStyle="rgba(232,163,60,.06)";g.fillRect(0,H*0.40,W,2);
+  // ---- ceiling: dark beams
+  g.fillStyle="#0E0904";g.beginPath();g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W,H*0.10);g.lineTo(0,H*0.155);g.closePath();g.fill();
+  g.strokeStyle="#241A10";g.lineWidth=3;
+  for(let i=0;i<5;i++){const x=W*0.08+i*W*0.21;g.beginPath();g.moveTo(x,-2);g.lineTo(x+W*0.05,H*0.145);g.stroke()}
+  // ---- two portholes, dim teal glass
+  [[W*0.735,H*0.255],[W*0.875,H*0.275]].forEach(([px,py])=>{
+    const pr=H*0.082;
+    g.fillStyle="#241B12";g.beginPath();g.arc(px,py,pr*1.16,0,7);g.fill();
+    g.fillStyle="#2E2318";g.beginPath();g.arc(px,py,pr*1.06,0,7);g.fill();
+    const gl=g.createRadialGradient(px-pr*0.35,py-pr*0.4,pr*0.12,px,py,pr);
+    gl.addColorStop(0,"#3E6F79");gl.addColorStop(0.6,"#22434C");gl.addColorStop(1,"#12262E");
+    g.fillStyle=gl;g.beginPath();g.arc(px,py,pr*0.92,0,7);g.fill();
+    // faint bubbles / distant light
+    g.fillStyle="rgba(150,210,215,.25)";
+    for(let k=0;k<5;k++){const a=k*1.3,rr=pr*(0.25+0.12*k);
+      g.beginPath();g.arc(px+Math.cos(a)*rr,py+Math.sin(a)*rr,1.6,0,7);g.fill()}
+    // cross bars
+    g.strokeStyle="#1C140C";g.lineWidth=3;
+    g.beginPath();g.moveTo(px-pr*0.92,py);g.lineTo(px+pr*0.92,py);g.moveTo(px,py-pr*0.92);g.lineTo(px,py+pr*0.92);g.stroke();
+    // rim highlight
+    g.strokeStyle="rgba(232,163,60,.18)";g.lineWidth=1.6;
+    g.beginPath();g.arc(px,py,pr*1.10,Math.PI*0.9,Math.PI*1.75);g.stroke();
+  });
+  // ---- lantern (the only warm light)
+  const lx=W*0.215,ly=H*0.285;
+  g.strokeStyle="#2A2118";g.lineWidth=1.6;g.beginPath();g.moveTo(lx,H*0.09);g.lineTo(lx,ly-H*0.05);g.stroke();
+  const halo=g.createRadialGradient(lx,ly,2,lx,ly,H*0.34);
+  halo.addColorStop(0,"rgba(255,190,105,.55)");halo.addColorStop(0.25,"rgba(232,163,60,.20)");halo.addColorStop(1,"rgba(232,163,60,0)");
+  g.fillStyle=halo;g.beginPath();g.arc(lx,ly,H*0.34,0,7);g.fill();
+  g.fillStyle="#2C1F10";g.beginPath();g.moveTo(lx-7,ly-H*0.052);g.lineTo(lx+7,ly-H*0.052);g.lineTo(lx+10,ly+H*0.022);g.lineTo(lx-10,ly+H*0.022);g.closePath();g.fill();
+  g.fillStyle="#FFC46B";g.beginPath();g.moveTo(lx-4.5,ly-H*0.043);g.lineTo(lx+4.5,ly-H*0.043);g.lineTo(lx+6.5,ly+H*0.014);g.lineTo(lx-6.5,ly+H*0.014);g.closePath();g.fill();
+  // ---- clock
+  const ckx=W*0.365,cky=H*0.175,ckr=H*0.038;
+  g.fillStyle="#B9A98F";g.beginPath();g.arc(ckx,cky,ckr,0,7);g.fill();
+  g.strokeStyle="#1C140C";g.lineWidth=2.2;g.beginPath();g.arc(ckx,cky,ckr,0,7);g.stroke();
+  g.strokeStyle="#2A2118";g.lineWidth=1.5;
+  g.beginPath();g.moveTo(ckx,cky);g.lineTo(ckx,cky-ckr*0.62);g.moveTo(ckx,cky);g.lineTo(ckx+ckr*0.40,cky+ckr*0.20);g.stroke();
+  // ---- empty tables in the depth
+  [[W*0.06,H*0.545,W*0.115],[W*0.245,H*0.525,W*0.085],[W*0.395,H*0.515,W*0.062]].forEach(([x,y,w])=>{
+    g.fillStyle="#0F0A05";g.beginPath();g.ellipse(x,y,w,w*0.26,0,0,7);g.fill();
+    g.fillStyle="#120C06";g.fillRect(x-w*0.05,y,w*0.10,H*0.075);
+  });
+  // ---- floor
+  const fl=g.createLinearGradient(0,wallBot,0,H);
+  fl.addColorStop(0,"#1B2416");fl.addColorStop(1,"#080A06");
+  g.fillStyle=fl;g.fillRect(0,wallBot,W,H-wallBot);
+  g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=1;
+  for(let i=-4;i<13;i++){const x=W*0.5+i*W*0.09;g.beginPath();g.moveTo(x,wallBot);g.lineTo(W*0.5+(x-W*0.5)*2.4,H);g.stroke()}
+  for(let k=1;k<5;k++){const y=wallBot+(H-wallBot)*Math.pow(k/5,1.6);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+  // lantern pool on the floor
+  const pool=g.createRadialGradient(lx,H*0.86,4,lx,H*0.86,W*0.20);
+  pool.addColorStop(0,"rgba(232,163,60,.16)");pool.addColorStop(1,"rgba(232,163,60,0)");
+  g.fillStyle=pool;g.beginPath();g.ellipse(lx,H*0.86,W*0.22,H*0.06,0,0,7);g.fill();
+  // ---- the boat, pointed bow left, stern right
+  const bx=W*0.60,by=H*0.80,bw=W*0.32,bh=H*0.115;
+  g.fillStyle="#332F2C";
+  g.beginPath();
+  g.moveTo(bx-bw*0.54,by-bh*0.52);
+  g.quadraticCurveTo(bx-bw*0.30,by+bh*0.30,bx-bw*0.10,by+bh*0.50);
+  g.lineTo(bx+bw*0.28,by+bh*0.50);
+  g.quadraticCurveTo(bx+bw*0.48,by+bh*0.28,bx+bw*0.50,by-bh*0.52);
+  g.quadraticCurveTo(bx+bw*0.20,by-bh*0.30,bx-bw*0.54,by-bh*0.52);
+  g.closePath();g.fill();
+  g.fillStyle="#1F1C1A";
+  g.beginPath();
+  g.moveTo(bx-bw*0.50,by-bh*0.44);
+  g.quadraticCurveTo(bx-bw*0.30,by+bh*0.12,bx-bw*0.08,by+bh*0.28);
+  g.lineTo(bx+bw*0.24,by+bh*0.28);
+  g.quadraticCurveTo(bx+bw*0.42,by+bh*0.10,bx+bw*0.46,by-bh*0.44);
+  g.closePath();g.fill();
+  g.strokeStyle="rgba(255,196,107,.38)";g.lineWidth=1.8;
+  g.beginPath();g.moveTo(bx-bw*0.52,by-bh*0.50);
+  g.quadraticCurveTo(bx+bw*0.10,by-bh*0.34,bx+bw*0.48,by-bh*0.50);g.stroke();
+  // ---- figure: head + shoulders above the gunwale
+  const fx=bx-bw*0.16, fy=by-bh*0.50;
+  g.fillStyle="#0D0906";
+  g.beginPath();g.ellipse(fx+bw*0.02,fy-bh*0.02,bw*0.115,bh*0.46,0.16,0,7);g.fill();
+  g.beginPath();g.arc(fx-bw*0.01,fy-bh*0.40,bw*0.088,0,7);g.fill();
+  g.strokeStyle="rgba(255,196,107,.55)";g.lineWidth=2;
+  g.beginPath();g.arc(fx-bw*0.01,fy-bh*0.40,bw*0.088,Math.PI*0.72,Math.PI*1.42);g.stroke();
+  g.strokeStyle="rgba(255,196,107,.30)";g.lineWidth=1.6;
+  g.beginPath();g.ellipse(fx+bw*0.02,fy-bh*0.02,bw*0.115,bh*0.46,0.16,Math.PI*0.80,Math.PI*1.30);g.stroke();
+  g.fillStyle="rgba(255,214,150,.55)";
+  g.beginPath();g.arc(fx-bw*0.045,fy-bh*0.40,bw*0.012,0,7);g.fill();
+  // ---- vignette (soft)
+  const vg=g.createRadialGradient(W*0.42,H*0.50,H*0.22,W*0.5,H*0.5,H*1.02);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.62)");
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+
+function drawGhibliFoodAsmr(cv){            // مطبخ جيبلي: ماكرو أكل أنمي، خشب دافي وبخار
+  const g=cv.getContext("2d");
+  // ---- wooden counter
+  const wood=g.createLinearGradient(0,0,0,H);
+  wood.addColorStop(0,"#9A8564");wood.addColorStop(0.5,"#7E7350");wood.addColorStop(1,"#5C3F31");
+  g.fillStyle=wood;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(58,38,22,.42)";g.lineWidth=1.6;
+  for(let i=1;i<7;i++){const y=i*H/7;g.beginPath();g.moveTo(0,y);g.lineTo(W,y+4);g.stroke()}
+  for(let i=0;i<30;i++){
+    const x=(i*97)%W,y=(i*53)%H;
+    g.strokeStyle="rgba(52,34,20,.14)";g.beginPath();g.moveTo(x,y);g.lineTo(x+22+((i*13)%20),y+1.2);g.stroke();
+  }
+  // ---- warm key light from the top-left
+  const key=g.createRadialGradient(W*0.16,H*0.08,10,W*0.34,H*0.30,H*1.0);
+  key.addColorStop(0,"rgba(255,228,175,.34)");key.addColorStop(1,"rgba(255,228,175,0)");
+  g.fillStyle=key;g.fillRect(0,0,W,H);
+  // ---- 1. stone mortar with pestle, garlic and chilli (top left)
+  const mx=W*0.19,my=H*0.315,mr=H*0.185;
+  g.fillStyle="rgba(30,18,10,.35)";g.beginPath();g.ellipse(mx+6,my+mr*0.60,mr*1.06,mr*0.26,0,0,7);g.fill();
+  g.fillStyle="#4A4844";g.beginPath();g.ellipse(mx,my,mr,mr*0.62,0,0,7);g.fill();
+  g.fillStyle="#565450";g.beginPath();g.ellipse(mx,my-mr*0.06,mr*1.0,mr*0.60,0,0,7);g.fill();
+  g.fillStyle="#26241F";g.beginPath();g.ellipse(mx,my-mr*0.12,mr*0.80,mr*0.42,0,0,7);g.fill();
+  g.fillStyle="rgba(255,255,255,.07)";
+  for(let i=0;i<26;i++){const a=i*2.3,r=(i%6)/6*mr*0.95;
+    g.beginPath();g.arc(mx+Math.cos(a)*r,my+Math.sin(a)*r*0.6,1.4,0,7);g.fill()}
+  g.fillStyle="#EDE3CF";
+  [[-0.34,-0.02],[-0.12,-0.12],[0.10,-0.02],[-0.22,0.10],[0.22,0.08]].forEach(([dx,dy])=>{
+    g.beginPath();g.ellipse(mx+mr*dx,my+mr*dy,mr*0.145,mr*0.11,0.4,0,7);g.fill();
+  });
+  g.fillStyle="#C0392B";g.beginPath();g.ellipse(mx+mr*0.40,my+mr*0.02,mr*0.085,mr*0.21,-0.5,0,7);g.fill();
+  g.fillStyle="#2E7D4F";g.beginPath();g.ellipse(mx+mr*0.48,my-mr*0.14,mr*0.045,mr*0.08,-0.5,0,7);g.fill();
+  g.save();g.translate(mx+mr*0.06,my-mr*0.18);g.rotate(0.38);
+  g.fillStyle="#8B6A45";g.fillRect(-mr*0.085,-mr*0.95,mr*0.17,mr*1.05);
+  g.fillStyle="rgba(255,240,205,.22)";g.fillRect(-mr*0.085,-mr*0.95,mr*0.05,mr*1.05);
+  g.fillStyle="#A8855C";g.beginPath();g.ellipse(0,-mr*0.95,mr*0.085,mr*0.075,0,0,7);g.fill();
+  g.fillStyle="#6F5334";g.beginPath();g.ellipse(0,-mr*0.12,mr*0.085,mr*0.05,0,0,7);g.fill();
+  g.restore();
+  // ---- 2. cutting board, radish slices, knife (right)
+  const bxx=W*0.715,byy=H*0.325,bww=W*0.36,bhh=H*0.30;
+  g.fillStyle="rgba(30,18,10,.30)";g.fillRect(bxx-bww/2+7,byy-bhh/2+7,bww,bhh);
+  g.fillStyle="#B08F6A";g.fillRect(bxx-bww/2,byy-bhh/2,bww,bhh);
+  g.strokeStyle="rgba(70,45,25,.35)";g.lineWidth=1.4;g.strokeRect(bxx-bww/2,byy-bhh/2,bww,bhh);
+  g.fillStyle="rgba(255,240,205,.10)";g.fillRect(bxx-bww/2,byy-bhh/2,bww,bhh*0.18);
+  for(let i=0;i<6;i++){
+    const rx=bxx-bww*0.34+i*bww*0.105, ry=byy+bhh*0.06;
+    g.fillStyle="#E4D6C2";g.beginPath();g.ellipse(rx,ry,bww*0.072,bww*0.030,-0.32,0,7);g.fill();
+    g.strokeStyle="#C0392B";g.lineWidth=2.4;g.beginPath();g.ellipse(rx,ry,bww*0.072,bww*0.030,-0.32,0,7);g.stroke();
+    g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=1.2;
+    g.beginPath();g.ellipse(rx-2,ry-2,bww*0.045,bww*0.016,-0.32,0,7);g.stroke();
+  }
+  // knife
+  g.save();g.translate(bxx-bww*0.12,byy-bhh*0.34);g.rotate(-0.20);
+  g.fillStyle="#9AA0A6";
+  g.beginPath();g.moveTo(0,0);g.lineTo(bww*0.52,4);g.lineTo(bww*0.50,12);g.lineTo(0,14);g.closePath();g.fill();
+  g.fillStyle="rgba(255,255,255,.45)";g.beginPath();g.moveTo(2,2);g.lineTo(bww*0.50,6);g.lineTo(bww*0.50,8);g.lineTo(2,5);g.closePath();g.fill();
+  g.fillStyle="#5B3C25";g.fillRect(bww*0.52,-2,bww*0.22,18);
+  g.fillStyle="#3F2818";g.fillRect(bww*0.60,1,bww*0.04,12);
+  g.restore();
+  // ---- 3. pan with noodles + corn (bottom left)
+  const px=W*0.265,py=H*0.775,prx=W*0.235,pry=H*0.125;
+  g.fillStyle="rgba(30,18,10,.38)";g.beginPath();g.ellipse(px+6,py+pry*0.55,prx*1.02,pry*0.55,0,0,7);g.fill();
+  g.fillStyle="#242424";g.beginPath();g.ellipse(px,py,prx,pry,0,0,7);g.fill();
+  g.fillStyle="#333333";g.beginPath();g.ellipse(px,py-pry*0.10,prx*0.92,pry*0.82,0,0,7);g.fill();
+  g.fillStyle="rgba(255,240,205,.06)";g.beginPath();g.ellipse(px-prx*0.25,py-pry*0.35,prx*0.5,pry*0.35,0,0,7);g.fill();
+  g.lineCap="round";
+  for(let i=0;i<34;i++){
+    const a=(i*2.399), r=(i%7)/7*prx*0.80;
+    const x1=px+Math.cos(a)*r, y1=py+Math.sin(a)*r*(pry/prx)*0.9;
+    g.strokeStyle=(i%3===0)?"#F0CE84":"#E0B75E";g.lineWidth=3.4;
+    g.beginPath();g.moveTo(x1-9,y1);g.quadraticCurveTo(x1,y1-7,x1+11,y1+1);g.stroke();
+  }
+  for(let i=0;i<16;i++){
+    const a=(i*1.7), r=(i%4)/4*prx*0.75;
+    const x=px+Math.cos(a)*r, y=py+Math.sin(a)*r*(pry/prx);
+    g.fillStyle="#E8C24A";g.beginPath();g.arc(x,y,3.4,0,7);g.fill();
+    g.fillStyle="rgba(255,255,255,.45)";g.beginPath();g.arc(x-1,y-1,1.1,0,7);g.fill();
+  }
+  // spatula
+  g.save();g.translate(px+prx*0.52,py-pry*0.62);g.rotate(-0.75);
+  g.fillStyle="#8B6A45";g.fillRect(-5,0,10,H*0.24);
+  g.fillStyle="#A8855C";g.fillRect(-9,-14,18,16);
+  g.restore();
+  // ---- 4. bowl of rice + fried egg (bottom right)
+  const bwx=W*0.775,bwy=H*0.795;
+  g.fillStyle="rgba(30,18,10,.38)";g.beginPath();g.ellipse(bwx+6,bwy+H*0.045,W*0.175,H*0.06,0,0,7);g.fill();
+  g.fillStyle="#4E3021";g.beginPath();g.ellipse(bwx,bwy,W*0.175,H*0.105,0,0,7);g.fill();
+  g.fillStyle="#3B2217";g.beginPath();g.ellipse(bwx,bwy+H*0.018,W*0.152,H*0.082,0,0,7);g.fill();
+  g.fillStyle="#F2EAD9";g.beginPath();g.ellipse(bwx,bwy-H*0.008,W*0.148,H*0.074,0,0,7);g.fill();
+  g.fillStyle="rgba(210,190,160,.55)";
+  for(let i=0;i<26;i++){const a=i*2.1,r=(i%5)/5*W*0.13;
+    g.beginPath();g.arc(bwx+Math.cos(a)*r,bwy-H*0.008+Math.sin(a)*r*0.5,1.5,0,7);g.fill()}
+  g.fillStyle="#FBF6EC";g.beginPath();g.ellipse(bwx-W*0.012,bwy-H*0.026,W*0.088,H*0.046,0.08,0,7);g.fill();
+  g.fillStyle="#E8A33C";g.beginPath();g.ellipse(bwx-W*0.004,bwy-H*0.030,W*0.031,H*0.019,0.08,0,7);g.fill();
+  g.fillStyle="rgba(255,240,190,.75)";g.beginPath();g.ellipse(bwx-W*0.014,bwy-H*0.038,W*0.011,H*0.006,0.3,0,7);g.fill();
+  // ---- steam
+  g.strokeStyle="rgba(255,248,236,.26)";g.lineWidth=3.2;g.lineCap="round";
+  [[W*0.24,H*0.615],[W*0.75,H*0.625],[W*0.50,H*0.545]].forEach(([sx,sy],i)=>{
+    g.beginPath();g.moveTo(sx,sy);
+    g.bezierCurveTo(sx-12-i*4,sy-H*0.07,sx+14,sy-H*0.12,sx-2,sy-H*0.20);
+    g.stroke();
+  });
+  // ---- shade + vignette
+  const sh=g.createLinearGradient(0,H*0.66,0,H);
+  sh.addColorStop(0,"rgba(40,24,14,0)");sh.addColorStop(1,"rgba(40,24,14,.40)");
+  g.fillStyle=sh;g.fillRect(0,H*0.66,W,H*0.34);
+  const vg=g.createRadialGradient(W*0.40,H*0.40,H*0.24,W*0.5,H*0.5,H*1.0);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.40)");
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+
 const EXTRA=[
  {id:"anime-cel",name:"أنمي cel (بورتريه)",src:"بورتريه شخصية في قرية وقت الغروب: خطوط سرعة، rim light، ظل بحافة واحدة",meta:"أنمي cel: سما ⁦#FFD9A0⁩→⁦#E88E5A⁩، بشرة ⁦#F2C49B⁩ وظلّها ⁦#E0A87E⁩، شعر ⁦#3A3350⁩، عين ⁦#7EC8F0⁩، rim ⁦#FFE9B0⁩ 5px، خطوط سرعة 35%، تدرّج ممنوع جوه أي شكل.",sw:["#FFD9A0","#FFB877","#F2C49B","#E0A87E","#3A3350","#7EC8F0","#FFE9B0"],draw:drawAnimePortrait,shell:"s4"},
  {id:"manga",name:"مانجا / ويبتون (بانل)",src:"بانل أبيض وأسود: وش بتعبير، بالونة كلام، screentone وسرعة خطوط",meta:"بانل مانجا: حبر #111 على ورق ⁦#F7F4EC⁩، screentone 45°، خطوط سرعة، بالونة كلام، إطار 8px.",sw:["#F7F4EC","#111111"],draw:drawMangaPanel},
@@ -738,6 +964,8 @@ const EXTRA=[
  {id:"neon-rain",name:"NEON RAIN (شارع مبلول) — #111",src:"من ريل لعبة NTE: شارع مبلول تحت ليل أزرق، شريط بلاط دافي بيقود العين، ووميض ماجنتا واحد — دراسة، مش فن اللعبة الأصلية.",meta:"NEON RAIN: ⁦#050201⁩/⁦#0B191D⁩ أسود دافي، أسفلت ⁦#283E44⁩، سما ⁦#07253F⁩/⁦#184864⁩، بلاط دافي ⁦#D69F6B⁩/⁦#B17337⁩/⁦#905425⁩ (الشريط الدافي الوحيد)، ماجنتا اللاعب ⁦#F85080⁩ وهايلايت ⁦#F81858⁩، أبيض ⁦#FAF9FB⁩، كريمي ⁦#ECE8C6⁩، أصفر كهربي ⁦#F2FA3D⁩ للـUI — قاعدة: قاعدة باردة غامقة + شريط دافي واحد + أكسنت ساخن واحد. مفيش أخضر ولا بنفسجي فاتح ولا لون تالت. خطوط sans عريضة مايلة بحواف حادة وأوتل أسود، صفر ظل ناعم. إضاءة من اللافتات مش الشمس، كل حاجة مبلولة بانعكاسات طولية، وظلال مضغوطة للسواد. كاميرا من ورا الكتف بدفع بطيء.",sw:["#050201","#0B191D","#283E44","#184864","#07253F","#D69F6B","#905425","#F85080","#F81858","#F2FA3D"],draw:drawNeonRain}, {id:"yellowpatch",name:"THE YELLOW PATCH (فيلم قصير) — #114",src:"مرجع إخراجي من فيلم قصير على higgsfield.ai/@alialtawil: خياط عجوز في قرية يابانية — الكادر والإيقاع والضوء بس، مفيش فريم منسوخ",meta:"إخراج: كادر عريض 2.39:1 (بارات سودة فوق وتحت)، الشخص صغير في الفراغ، مصدر ضوء واحد من الشباك ⁦#E8B44A⁩، جدران ⁦#2B1D13⁩، أقمشة خردلية ⁦#C8912F⁩/صدئية ⁦#8C4A2F⁩/كريمي ⁦#D9C7A3⁩، غبار معلّق في الشعاع، حبيبات فيلم وفينييت ٦٢٪. إيقاع بطيء: كاميرا ثابتة، صفر قطع سريع. ينفع في: حكايات (نسخة الكبار)، والشورتس الأنمي القصيرة الهادية.",sw:["#2B1D13","#E8B44A","#C8912F","#8C4A2F","#D9C7A3","#1C120C"],draw:drawYellowPatch,shell:"s79"},
  {id:"motion-tools",name:"أدوات موشن عربي (موشن جرافيك) — #115",src:"من ريل «أهم الأدوات» (Remotion، Wispr Flow، Hyperframes، FFmpeg) — الستايل البصري بس",meta:"موشن جرافيك: خلفية ⁦#0A0A0B⁩، شبكة نقط ٧٪، كروت سودة ⁦#111113⁩ بحد ناعم أبيض ١٠٪، أرقام حمرا صغيرة ⁦#FF3B30⁩ (أكسنت واحد)، عنوان أبيض، خط ربط منقّط، وشريط تايم لاين تحت. حركة: الكارت بيظهر واحد ورا التاني على الشبكة. ينفع في: شورتس الأدوات، فيديوهات يوتيوب، صفحات شرح الأدوات.",sw:["#0A0A0B","#111113","#FF3B30","#F2F2F4"],draw:drawMotionTools,shell:"s84"},
 
+ {id:"cozy-melancholy",name:"حنين داكن (Cozy Melancholy) #116",src:"من ريل Digitalverseai (باتريك لوحده في مركب، ١.٩ مليون مشاهدة) — القواعد بس، مفيش أي أصل منسوخ",meta:"حنين داكن: أسود دافي ⁦#0C0604⁩، بنّي محروق ⁦#100902⁩، خشب مضاء ⁦#3D3536⁩، أرضية زيتوني ⁦#1E2719⁩، زجاج تركواز ⁦#2A4A52⁩، فانوس دافي واحد ⁦#E8A33C⁩، ضو بارد من نوافذ مدوّرة، صفر حدود، تظليل ناعم، ٨٥٪ من الكادر تحت ١٥٪ سطوع. ينفع في: حلقات «دِفء» الهادية وأي مشهد وحدة دافية.",sw:["#0C0604","#100902","#1E2719","#3D3536","#2A4A52","#E8A33C"],draw:drawCozyMelancholy,shell:"s116"},
+ {id:"ghibli-food-asmr",name:"مطبخ جيبلي (Ghibli Food ASMR) #117",src:"من ريل Slow Days Kitchen (بابيمباب كوري، ٢٠ قطعة في ١٥ ثانية، ٤٤٦ ألف مشاهدة) — القواعد بس، مفيش أي أصل منسوخ",meta:"مطبخ جيبلي: خشب دافي ⁦#897457⁩/⁦#614235⁩، أرز ⁦#D9CCBA⁩، زيتوني ⁦#989E57⁩/⁦#B6BC75⁩، فجل ⁦#C0392B⁩، ذرة ⁦#E0B93C⁩، خطوط أنمي رقيقة وتظليل خلوي، بخار، ماكرو على الإيد والأداة، ضو دافي واحد من شمال. الإيقاع: ١٢-١٦ قطعة قصيرة في ١٥ ثانية. ينفع في: «بطاطا» وأي حلقة أكل.",sw:["#897457","#614235","#D9CCBA","#989E57","#C6CC8A","#C0392B","#E0B93C"],draw:drawGhibliFoodAsmr,shell:"s117"},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -6779,7 +7007,8 @@ const UI=[
  {id:"travel-dash",name:"داشبورد سفر (واجهة) — #113",src:"من ريل تخطيط داشبورد حجز سفر — التخطيط والترتيب بس، مش نسخ شاشة حد",meta:"داشبورد: ورق ⁦#F7F8F7⁩، حبر ⁦#1D2A33⁩، رمادي ⁦#6F7F84⁩، مريمية ⁦#7C9A92⁩، رمل ⁦#E7DFD2⁩، أكسنت واحد ⁦#2E7D6E⁩. شريط علوي + فلتر جانبي + خريطة في النص + كروت رحلات على اليمين، مسافات واسعة وألوان هادية، صفر تدرّج. ينفع في: أي شاشة كثيفة المعلومات — لوحة إدارة نور، صفحات «دَفْتَر»، حجز/لوحة تحكم.",sw:["#F7F8F7","#1D2A33","#7C9A92","#E7DFD2","#2E7D6E"],draw:drawTravelDash,shell:"s78"},
 ];
 
-EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
+const NEW_SHELL={ "cozy-melancholy":1, "ghibli-food-asmr":1 };
+EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,shell:(NEW_SHELL[x.id]?x.shell:undefined),draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
