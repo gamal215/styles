@@ -852,6 +852,62 @@ function drawGhibliFoodAsmr(cv){            // مطبخ جيبلي: ماكرو �
   g.fillStyle=vg;g.fillRect(0,0,W,H);
 }
 
+/* ---------- غروب المدينة البنفسجي + مرج الليل الفيروزي: من ريلين مقيسين بالبكسل ---------- */
+function drawAnanDusk(cv){
+  const ctx=cv.getContext("2d"); ctx.setTransform(2,0,0,2,0,0);
+  const w=cv.width/2, h=cv.height/2;
+  var g=ctx.createLinearGradient(0,0,0,h*0.62);
+  g.addColorStop(0,'#150F21'); g.addColorStop(.45,'#2F1E40'); g.addColorStop(.8,'#4E3644'); g.addColorStop(1,'#74454E');
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h*0.62);
+  var m=ctx.createRadialGradient(w*.55,h*.5,2,w*.55,h*.5,w*.4);
+  m.addColorStop(0,'rgba(255,190,130,.75)'); m.addColorStop(1,'rgba(255,140,90,0)');
+  ctx.fillStyle=m; ctx.beginPath(); ctx.arc(w*.55,h*.5,w*.4,0,6.3); ctx.fill();
+  ctx.fillStyle='#1B1526';
+  for(var i=0;i<9;i++){var bw=w*(0.06+((i*37)%9)/90),bh=h*(0.12+((i*53)%11)/40),x=(i*w/9),y=h*0.62-bh;
+    ctx.fillRect(x,y,bw,bh); ctx.fillStyle='#2B2134'; ctx.fillRect(x,y,bw,2); ctx.fillStyle='#1B1526';}
+  ctx.fillStyle='#826452';
+  for(var k=0;k<26;k++){ctx.globalAlpha=.35+.5*((k*17)%7)/7;ctx.fillRect(w*(0.04+((k*29)%92)/100),h*(0.34+((k*41)%22)/100),2,3);}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#281F2F'; ctx.fillRect(0,h*0.62,w,h*0.38);
+  ctx.strokeStyle='#9DFF6A'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(w*.5,h*0.95); ctx.lineTo(w*.56,h*0.34); ctx.stroke();
+  ctx.fillStyle='#0C3C33'; ctx.beginPath(); ctx.ellipse(w*.5,h*0.9,w*.09,h*.06,0,0,6.3); ctx.fill();
+  ctx.strokeStyle='#7DE3FF'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(w*.44,h*.84,4,0,6.3); ctx.stroke();
+}
+
+function drawAuroraMeadow(cv){
+  const ctx=cv.getContext("2d"); ctx.setTransform(2,0,0,2,0,0);
+  const w=cv.width/2, h=cv.height/2;
+  var g=ctx.createLinearGradient(0,0,0,h*.55);
+  g.addColorStop(0,'#0A597C'); g.addColorStop(.55,'#095773'); g.addColorStop(1,'#123A46');
+  ctx.fillStyle=g; ctx.fillRect(0,0,w,h*.55);
+  var c=ctx.createRadialGradient(w*.45,h*.3,2,w*.45,h*.3,w*.45);
+  c.addColorStop(0,'#63E0F6'); c.addColorStop(.35,'rgba(44,174,213,.55)'); c.addColorStop(1,'rgba(10,89,124,0)');
+  ctx.fillStyle=c; ctx.beginPath(); ctx.arc(w*.45,h*.3,w*.45,0,6.3); ctx.fill();
+  ctx.fillStyle='#DDF6FF';
+  for(var i=0;i<40;i++){ctx.globalAlpha=.3+.7*((i*13)%9)/9;ctx.fillRect(w*((i*37)%97)/100,h*(((i*23)%50))/100,1.5,1.5);}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#095773'; ctx.beginPath(); ctx.moveTo(0,h*.58);
+  for(var x=0;x<=w;x+=w/14){ctx.lineTo(x,h*.58-5-((x*7)%9));} ctx.lineTo(w,h*.62); ctx.lineTo(0,h*.62); ctx.fill();
+  ctx.fillStyle='#22261A'; ctx.fillRect(0,h*.6,w,h*.4);
+  var dx=w*.46, dy=h*.80, ds=h*.42;
+  ctx.fillStyle='#302A28';
+  ctx.beginPath(); ctx.ellipse(dx,dy,ds*.30,ds*.15,0,0,6.3); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(dx-ds*.18,dy-ds*.04); ctx.lineTo(dx-ds*.30,dy-ds*.32); ctx.lineTo(dx-ds*.22,dy-ds*.35); ctx.lineTo(dx-ds*.10,dy-ds*.06); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(dx-ds*.28,dy-ds*.36,ds*.075,ds*.05,-.3,0,6.3); ctx.fill();
+  ctx.strokeStyle='#302A28'; ctx.lineWidth=ds*.045;
+  for(var L=0;L<4;L++){var lx=dx-ds*.18+L*ds*.13; ctx.beginPath(); ctx.moveTo(lx,dy+ds*.08); ctx.lineTo(lx+(L%2?ds*.03:-ds*.03),dy+ds*.38); ctx.stroke();}
+  ctx.lineWidth=ds*.022;
+  ctx.beginPath();
+  ctx.moveTo(dx-ds*.29,dy-ds*.40); ctx.lineTo(dx-ds*.38,dy-ds*.60);
+  ctx.moveTo(dx-ds*.35,dy-ds*.52); ctx.lineTo(dx-ds*.44,dy-ds*.56);
+  ctx.moveTo(dx-ds*.26,dy-ds*.41); ctx.lineTo(dx-ds*.17,dy-ds*.58);
+  ctx.moveTo(dx-ds*.20,dy-ds*.51); ctx.lineTo(dx-ds*.11,dy-ds*.55);
+  ctx.stroke();
+  ctx.fillStyle='#969173';
+  for(var k=0;k<18;k++){ctx.globalAlpha=.4+.6*((k*11)%5)/5;ctx.beginPath();ctx.arc(w*((k*31)%96)/100,h*(.66+((k*17)%30)/100),1.7,0,6.3);ctx.fill();}
+  ctx.globalAlpha=1;
+}
+
 const EXTRA=[
  {id:"anime-cel",name:"أنمي cel (بورتريه)",src:"بورتريه شخصية في قرية وقت الغروب: خطوط سرعة، rim light، ظل بحافة واحدة",meta:"أنمي cel: سما ⁦#FFD9A0⁩→⁦#E88E5A⁩، بشرة ⁦#F2C49B⁩ وظلّها ⁦#E0A87E⁩، شعر ⁦#3A3350⁩، عين ⁦#7EC8F0⁩، rim ⁦#FFE9B0⁩ 5px، خطوط سرعة ⁦35%⁩، تدرّج ممنوع جوه أي شكل.",sw:["#FFD9A0","#FFB877","#F2C49B","#E0A87E","#3A3350","#7EC8F0","#FFE9B0"],draw:drawAnimePortrait,shell:"s4"},
  {id:"manga",name:"مانجا / ويبتون (بانل)",src:"بانل أبيض وأسود: وش بتعبير، بالونة كلام، screentone وسرعة خطوط",meta:"بانل مانجا: حبر ⁦#111⁩ على ورق ⁦#F7F4EC⁩، screentone 45°، خطوط سرعة، بالونة كلام، إطار 8px.",sw:["#F7F4EC","#111111"],draw:drawMangaPanel},
@@ -966,6 +1022,8 @@ const EXTRA=[
 
  {id:"cozy-melancholy",name:"حنين داكن (Cozy Melancholy) #116",src:"من ريل Digitalverseai (باتريك لوحده في مركب، ١.٩ مليون مشاهدة) — القواعد بس، مفيش أي أصل منسوخ",meta:"حنين داكن: أسود دافي ⁦#0C0604⁩، بنّي محروق ⁦#100902⁩، خشب مضاء ⁦#3D3536⁩، أرضية زيتوني ⁦#1E2719⁩، زجاج تركواز ⁦#2A4A52⁩، فانوس دافي واحد ⁦#E8A33C⁩، ضو بارد من نوافذ مدوّرة، صفر حدود، تظليل ناعم، ٨٥٪ من الكادر تحت ١٥٪ سطوع. ينفع في: حلقات «دِفء» الهادية وأي مشهد وحدة دافية.",sw:["#0C0604","#100902","#1E2719","#3D3536","#2A4A52","#E8A33C"],draw:drawCozyMelancholy,shell:"s116"},
  {id:"ghibli-food-asmr",name:"مطبخ جيبلي (Ghibli Food ASMR) #117",src:"من ريل Slow Days Kitchen (بابيمباب كوري، ٢٠ قطعة في ١٥ ثانية، ٤٤٦ ألف مشاهدة) — القواعد بس، مفيش أي أصل منسوخ",meta:"مطبخ جيبلي: خشب دافي ⁦#897457⁩/⁦#614235⁩، أرز ⁦#D9CCBA⁩، زيتوني ⁦#989E57⁩/⁦#B6BC75⁩، فجل ⁦#C0392B⁩، ذرة ⁦#E0B93C⁩، خطوط أنمي رقيقة وتظليل خلوي، بخار، ماكرو على الإيد والأداة، ضو دافي واحد من شمال. الإيقاع: ١٢-١٦ قطعة قصيرة في ١٥ ثانية. ينفع في: «بطاطا» وأي حلقة أكل.",sw:["#897457","#614235","#D9CCBA","#989E57","#C6CC8A","#C0392B","#E0B93C"],draw:drawGhibliFoodAsmr,shell:"s117"},
+{id:"anan-dusk",name:"غروب المدينة البنفسجي (Anan Dusk) #118",src:"من ريل techbitesdaily، تسجيل شاشة لِلعبة Cinderglass، طيران فوق مدينة وقت الغروب (١٢٩ ألف مشاهدة)",meta:"سماء بنفسجي ⁦#150F21⁩/⁦#2F1E40⁩/⁦#4E3644⁩، وهج أفق برتقالي ⁦#74454E⁩، عمارات ⁦#2B2134⁩، نوافذ مضيئة ⁦#826452⁩، ليموني واحد ⁦#9DFF6A⁩، سماوي ⁦#7DE3FF⁩، وفي الكادر كمان عمارة غامقة ⁦#1B1526⁩ وشارع ⁦#281F2F⁩، ٩٠٪ من الكادر تحت ٢٠٪ سطوع، كاميرا خلف الشخصية، حركة عالية (PSNR ١٠.٤dB).",sw:["#150F21","#2F1E40","#4E3644","#74454E","#2B2134","#826452","#9DFF6A","#7DE3FF"],shell:"s116",draw:drawAnanDusk},
+{id:"aurora-meadow",name:"مرج الليل الفيروزي (Aurora Meadow) #119",src:"من ريل 1EJo7zToan، أيل في مرج تحت سديم فيروزي، لقطة واحدة ٩ ثواني",meta:"سما ⁦#0A597C⁩، حرف شجر ⁦#095773⁩، سديم ⁦#2CAED5⁩، قلب السديم ⁦#63E0F6⁩، حشيش ⁦#22261A⁩، أيل ⁦#302A28⁩، زهور ⁦#969173⁩، لقطة واحدة (١ قطع)، كاميرا dolly ناعمة (PSNR ١٧.٩dB)، مصدر ضو واحد.",sw:["#0A597C","#095773","#2CAED5","#63E0F6","#22261A","#302A28","#969173"],shell:"s116",draw:drawAuroraMeadow},
 ];
 
 /* ---------- Brushland, measured off its own reel (r5): painterly pastel isometric ---------- */
@@ -7007,7 +7065,7 @@ const UI=[
  {id:"travel-dash",name:"داشبورد سفر (واجهة) — ⁦#113⁩",src:"من ريل تخطيط داشبورد حجز سفر — التخطيط والترتيب بس، مش نسخ شاشة حد",meta:"داشبورد: ورق ⁦#F7F8F7⁩، حبر ⁦#1D2A33⁩، رمادي ⁦#6F7F84⁩، مريمية ⁦#7C9A92⁩، رمل ⁦#E7DFD2⁩، أكسنت واحد ⁦#2E7D6E⁩. شريط علوي + فلتر جانبي + خريطة في النص + كروت رحلات على اليمين، مسافات واسعة وألوان هادية، صفر تدرّج. ينفع في: أي شاشة كثيفة المعلومات — لوحة إدارة نور، صفحات «دَفْتَر»، حجز/لوحة تحكم.",sw:["#F7F8F7","#1D2A33","#7C9A92","#E7DFD2","#2E7D6E"],draw:drawTravelDash,shell:"s78"},
 ];
 
-const NEW_SHELL={ "cozy-melancholy":1, "ghibli-food-asmr":1 };
+const NEW_SHELL={ "cozy-melancholy":1, "ghibli-food-asmr":1, "anan-dusk":1, "aurora-meadow":1 };
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,shell:(NEW_SHELL[x.id]?x.shell:undefined),draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
