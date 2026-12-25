@@ -7327,7 +7327,143 @@ const UI=[
  src:"من ريل «Molecular Viral» (Maciek Majdecki): بيشر زجاج تحت ضوء بنفسجي، وقطرة فسفورية بتنوّر أصفر حمضي وتنتشر في السايل — دراسة، مش فن صاحب الفيديو.",
  meta:"UV Lab Glow: أسود بنفسجي ⁦#060413⁩/⁦#0B0914⁩ (أغمق 20% من الكادر)، وسط بنفسجي ⁦#1E1B29⁩، بنتش/حيطة ⁦#262631⁩، غلالة بنفسجي ⁦#211C51⁩، حرف الزجاج لافندر ⁦#4D427D⁩ وهايلايت ⁦#9D8AC8⁩، والأكسنت الوحيد أصفر-أخضر حمضي ⁦#C1C50F⁩→⁦#E6D315⁩ مع أبيض سبيكولار ⁦#F4F3F4⁩. قواعد: مصدر نور واحد (UV من فوق)؛ الزجاج بس هو اللي بياخد لون على حوافه والباقي أسود؛ الوهج بيبدأ من نقطة واحدة ويكبر لكتلة؛ مفيش لون تالت ومفيش رمادي محايد (الغامق متلوّن بنفسجي)؛ مفيش تدرّجات ناعمة في الواجهة — خط 1px وأكسنت واحد. الكاميرا ثابتة، فريم رأسي ضيق، والفوكس على السايل مش على الحيطة.",
  sw:["#060413","#0B0914","#1E1B29","#262631","#211C51","#4D427D","#9D8AC8","#C1C50F","#E6D315","#F4F3F4"],
- draw:drawUvLab},];
+ draw:drawUvLab},
+ {id:"dusk-keyart",name:"لوحة الغروب — كي-آرت (Dusk Key Art) ⁦#130⁩",
+ src:"من ريل Dragon Siege (إعلان لعبة 4X على فيسبوك): أربع لوحات مرسومة — مرج نهار، فارس وتنين غروب، تنين فوق مرج ليل — كلها شاشات تحميل «ENTER GAME»، مفيش جيم بلاي ولا واجهات. دراسة، مش فن اللعبة الأصلية.",
+ meta:"Dusk Key Art: سما واحدة تاخد ~٦٠٪ من الكادر، ومصدر نور واحد واطي على الأفق. الباليتات مقيسة من كادرات الريل نفسه: نهار — سما ⁦#1890D3⁩/⁦#52B9E0⁩، سحب ⁦#CED2D0⁩، جبال بعيدة ⁦#678FA3⁩، عشب ⁦#BCB985⁩، سيلويت ⁦#0F1B21⁩. غروب — دافي ⁦#E3926A⁩/⁦#F9B979⁩، ظل بنفسجي ⁦#553A47⁩، طوب ⁦#8D4B47⁩. ليل — بنفسجي ⁦#502F4B⁩، لافندر ⁦#696098⁩، نيلي ⁦#44457F⁩، وردة ⁦#914250⁩، وأغمق ⁦#110B13⁩. قواعد: البطل سيلويت صغير والعالم أكبر منه بكتير؛ ريم-لايت دافي على ناحية الشمس بس؛ الباقي كله أسود مزوّق بلون الوقت مش رمادي محايد؛ نفس المشهد يتكرر بتلات أوقات (نهار/غروب/ليل) بدل مشاهد جديدة؛ سحب قاعدة مسطحة ومضاءة من تحت؛ كاميرا ثابتة، مفيش حركة كاميرا.",
+ sw:["#1890D3","#BCB985","#E3926A","#F9B979","#553A47","#502F4B","#696098","#44457F","#0F1B21"],
+ draw:drawDuskKeyArt},];
+
+function drawDuskKeyArt(cv){
+  const g=cv.getContext("2d"), W=560, H=330;
+  const HOR=H*0.62, SUNX=W*0.72, SUNY=HOR-10;
+
+  // ---- sky: night-plum at the top burning to gold at the horizon
+  const sky=g.createLinearGradient(0,0,0,HOR+4);
+  sky.addColorStop(0,"#221931"); sky.addColorStop(0.28,"#452F42");
+  sky.addColorStop(0.52,"#79424A"); sky.addColorStop(0.76,"#BC6C56");
+  sky.addColorStop(0.92,"#E3926A"); sky.addColorStop(1,"#F9B979");
+  g.fillStyle=sky; g.fillRect(0,0,W,HOR+4);
+
+  // ---- one light source, low and soft
+  let sg=g.createRadialGradient(SUNX,SUNY,2,SUNX,SUNY,W*0.40);
+  sg.addColorStop(0,"rgba(255,240,200,0.95)"); sg.addColorStop(0.12,"rgba(249,185,121,0.60)");
+  sg.addColorStop(0.40,"rgba(227,146,106,0.24)"); sg.addColorStop(1,"rgba(227,146,106,0)");
+  g.fillStyle=sg; g.fillRect(0,0,W,HOR+4);
+  g.fillStyle="#FFEDC9"; g.beginPath(); g.arc(SUNX,SUNY,11,0,Math.PI*2); g.fill();
+
+  // ---- clouds: flat-bottomed bands, sun-lit from below, dark on top
+  function band(cx,cy,w,h,alpha,lit){
+    g.save(); g.globalAlpha=alpha;
+    g.beginPath();
+    g.moveTo(cx-w/2, cy);
+    g.bezierCurveTo(cx-w*0.34, cy-h*0.85, cx-w*0.12, cy-h*1.15, cx-w*0.02, cy-h*0.55);
+    g.bezierCurveTo(cx+w*0.10, cy-h*1.30, cx+w*0.34, cy-h*0.80, cx+w*0.50, cy);
+    g.bezierCurveTo(cx+w*0.20, cy+h*0.30, cx-w*0.24, cy+h*0.30, cx-w/2, cy);
+    g.closePath();
+    const cg=g.createLinearGradient(0,cy-h*1.1,0,cy+h*0.25);
+    if(lit){ cg.addColorStop(0,"#7C4A55"); cg.addColorStop(0.45,"#C97F6B"); cg.addColorStop(1,"#F9B979"); }
+    else   { cg.addColorStop(0,"#3B2A3C"); cg.addColorStop(0.55,"#5E3B4A"); cg.addColorStop(1,"#8E5555"); }
+    g.fillStyle=cg; g.fill();
+    g.restore();
+  }
+  band(W*0.20,H*0.15,W*0.46,H*0.13,0.62,false);
+  band(W*0.78,H*0.09,W*0.40,H*0.10,0.48,false);
+  band(W*0.62,H*0.28,W*0.62,H*0.11,0.72,true);
+  band(W*0.24,H*0.38,W*0.54,H*0.08,0.60,true);
+  band(W*0.86,H*0.44,W*0.40,H*0.06,0.55,true);
+  band(W*0.44,H*0.50,W*0.70,H*0.05,0.45,true);
+
+  // ---- far mountains, then the mid ridge with a castle on it
+  g.fillStyle="#4B3548";
+  g.beginPath(); g.moveTo(-10,HOR);
+  g.lineTo(W*0.06,HOR-40); g.lineTo(W*0.17,HOR-14); g.lineTo(W*0.31,HOR-50);
+  g.lineTo(W*0.45,HOR-18); g.lineTo(W*0.60,HOR-44); g.lineTo(W*0.75,HOR-12);
+  g.lineTo(W*0.88,HOR-32); g.lineTo(W+10,HOR); g.closePath(); g.fill();
+  g.fillStyle="#2C2231";
+  g.beginPath(); g.moveTo(-10,HOR);
+  g.lineTo(W*0.10,HOR-18); g.lineTo(W*0.24,HOR-4); g.lineTo(W*0.42,HOR-24);
+  g.lineTo(W*0.57,HOR-6); g.lineTo(W*0.72,HOR-20); g.lineTo(W+10,HOR-2);
+  g.lineTo(W+10,HOR); g.closePath(); g.fill();
+  g.fillStyle="#1B1420";
+  const cx0=W*0.845;
+  [[0,0,9,30],[13,5,7,21],[-12,7,6,18],[24,9,5,14]].forEach(([dx,dy,w,h])=>{
+    g.fillRect(cx0+dx, HOR-h+dy-4, w, h);
+    g.beginPath(); g.moveTo(cx0+dx-1,HOR-h+dy-4); g.lineTo(cx0+dx+w/2,HOR-h+dy-15);
+    g.lineTo(cx0+dx+w+1,HOR-h+dy-4); g.closePath(); g.fill();
+  });
+
+  // ---- foreground: near-black valley, warm rim on the grass, one path into it
+  const fg=g.createLinearGradient(0,HOR,0,H);
+  fg.addColorStop(0,"#2A1B27"); fg.addColorStop(0.22,"#180F19"); fg.addColorStop(1,"#0A070C");
+  g.fillStyle=fg; g.fillRect(0,HOR,W,H-HOR);
+  g.save(); g.globalAlpha=0.10; g.fillStyle="#F9B979";
+  g.beginPath(); g.moveTo(W*0.34,HOR); g.lineTo(W*0.46,HOR); g.lineTo(W*0.62,H); g.lineTo(W*0.30,H); g.closePath(); g.fill();
+  g.restore();
+  g.strokeStyle="rgba(214,138,92,0.55)"; g.lineWidth=1;
+  for(let i=0;i<120;i++){
+    const x=(i*137)%W, y=HOR+2+((i*71)%(H-HOR-8)), len=2+((i*11)%5);
+    g.globalAlpha=0.10+((i*17)%9)/45;
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+0.7,y-len); g.stroke();
+  }
+  g.globalAlpha=1;
+
+  // ---- the knight: back view, small against the sky, rim-lit from the sun side
+  const fx=W*0.455, fy=H*0.995, fh=H*0.335;
+  g.fillStyle="#08050A";
+  g.beginPath(); g.arc(fx, fy-fh*0.88, fh*0.085, 0, Math.PI*2); g.fill();      // head
+  g.beginPath();                                                               // cloak + body
+  g.moveTo(fx-fh*0.085, fy-fh*0.80);
+  g.bezierCurveTo(fx-fh*0.20, fy-fh*0.62, fx-fh*0.24, fy-fh*0.22, fx-fh*0.26, fy);
+  g.lineTo(fx+fh*0.24, fy);
+  g.bezierCurveTo(fx+fh*0.22, fy-fh*0.30, fx+fh*0.14, fy-fh*0.68, fx+fh*0.085, fy-fh*0.80);
+  g.closePath(); g.fill();
+  g.beginPath();                                                               // sword arm, held down
+  g.moveTo(fx+fh*0.09, fy-fh*0.72); g.lineTo(fx+fh*0.20, fy-fh*0.42);
+  g.lineTo(fx+fh*0.15, fy-fh*0.36); g.lineTo(fx+fh*0.03, fy-fh*0.66); g.closePath(); g.fill();
+  g.strokeStyle="#F9B979"; g.lineWidth=1.4; g.globalAlpha=0.8;                 // rim light
+  g.beginPath(); g.moveTo(fx+fh*0.085, fy-fh*0.80);
+  g.bezierCurveTo(fx+fh*0.14, fy-fh*0.68, fx+fh*0.22, fy-fh*0.30, fx+fh*0.24, fy); g.stroke();
+  g.beginPath(); g.arc(fx, fy-fh*0.88, fh*0.085, -1.15, 0.5); g.stroke();
+  g.globalAlpha=1;
+
+  // ---- the dragon: a silhouette crossing the sky, wings spread wide
+  const dx=W*0.585, dy=H*0.24, s=1.25;
+  g.save(); g.translate(dx,dy); g.scale(s,s);
+  g.fillStyle="#120C17";
+  g.beginPath(); g.moveTo(0,0);                                   // left wing
+  g.bezierCurveTo(-24,-30,-62,-46,-96,-32);
+  g.bezierCurveTo(-72,-26,-56,-13,-44,2);
+  g.bezierCurveTo(-28,-7,-13,-5,0,0); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(0,0);                                   // right wing
+  g.bezierCurveTo(26,-34,68,-52,102,-36);
+  g.bezierCurveTo(76,-27,58,-12,44,4);
+  g.bezierCurveTo(27,-5,12,-2,0,0); g.closePath(); g.fill();
+  g.beginPath(); g.ellipse(0,2,9,6.5,0,0,Math.PI*2); g.fill();     // body
+  g.beginPath(); g.moveTo(-3,-4); g.quadraticCurveTo(-18,6,-36,16);   // tail
+  g.quadraticCurveTo(-19,11,-4,6); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(7,-3); g.lineTo(21,-8); g.lineTo(19,1); g.closePath(); g.fill(); // head
+  g.strokeStyle="rgba(240,169,139,0.8)"; g.lineWidth=1.3;
+  g.beginPath(); g.moveTo(-96,-32); g.bezierCurveTo(-62,-46,-24,-30,0,0); g.stroke();
+  g.beginPath(); g.moveTo(0,0); g.bezierCurveTo(26,-34,68,-52,102,-36); g.stroke();
+  g.restore();
+
+  // ---- birds, and the warm haze sitting on the horizon
+  g.strokeStyle="rgba(24,16,26,0.9)"; g.lineWidth=1.2;
+  [[W*0.315,H*0.115],[W*0.35,H*0.145],[W*0.285,H*0.165],[W*0.375,H*0.10]].forEach(([bx,by])=>{
+    g.beginPath(); g.moveTo(bx-4,by); g.quadraticCurveTo(bx-1,by-3,bx,by);
+    g.quadraticCurveTo(bx+1,by-3,bx+4,by); g.stroke();
+  });
+  const haze=g.createLinearGradient(0,HOR-14,0,HOR+14);
+  haze.addColorStop(0,"rgba(249,185,121,0)"); haze.addColorStop(0.5,"rgba(249,185,121,0.34)");
+  haze.addColorStop(1,"rgba(249,185,121,0)");
+  g.fillStyle=haze; g.fillRect(0,HOR-14,W,28);
+
+  // ---- vignette
+  const vg=g.createRadialGradient(W*0.5,H*0.48,H*0.32,W*0.5,H*0.48,W*0.80);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.52)");
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
 
 function drawUvLab(cv){
   const g=cv.getContext("2d"), W=560, H=330;
