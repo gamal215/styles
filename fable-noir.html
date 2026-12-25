@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حكايات الحيوانات — مشهد تجريبي (حكمة الليل)</title>
+<style>
+  :root{--bg:#0B0D10;--card:#14171C;--line:#232830;--txt:#F2EFE8;--dim:#9AA0A6;--acc:#35D0C0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,"Segoe UI",sans-serif}
+  .wrap{max-width:420px;margin:0 auto;padding:14px 12px 26px}
+  h1{font-size:17px;margin:0 0 4px}
+  .sub{color:var(--dim);font-size:12px;line-height:1.6;margin:0 0 12px}
+  .bar{display:flex;gap:8px;margin:0 0 10px}
+  button{flex:1;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 0;font-size:13px;font-family:inherit}
+  button.on{background:var(--acc);color:#06231F;border-color:var(--acc);font-weight:700}
+  canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  .cap{color:var(--dim);font-size:11.5px;line-height:1.7;margin:8px 0 0}
+  .foot{color:var(--dim);font-size:11px;margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>حكايات الحيوانات — مشهد تجريبي</h1>
+  <p class="sub">نفس المشهد بنسختين: اللي عندنا دلوقتي (الاستايل المرسوم الدافي)، والستايل الجديد «حكمة الليل» من ريل «حكمة ذئب». التجربة على مشروع «حكايات» — صفحة تجريبية، مش المنصة اللايف.</p>
+  <div class="bar">
+    <button id="b1" class="on">قبل — الاستايل الحالي</button>
+    <button id="b2">بعد — حكمة الليل</button>
+  </div>
+  <canvas id="cv" width="720" height="1280"></canvas>
+  <p class="cap" id="cap">المشهد: صغير بيقف قدام باب الدار، والليل بدأ. الاستايل الحالي بيدفّي المشهد ويخلّيه ودود.</p>
+  <div class="foot">© جمال أيمن</div>
+</div>
+<script>
+const cv=document.getElementById("cv"), g=cv.getContext("2d");
+const W=360, H=640;
+g.setTransform(2,0,0,2,0,0);
+const cap=document.getElementById("cap");
+
+function before(){
+  const sky=g.createLinearGradient(0,0,0,H*0.62);
+  sky.addColorStop(0,"#F7D9A8");sky.addColorStop(0.6,"#F0B57C");sky.addColorStop(1,"#E39A63");
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  const sun=g.createRadialGradient(W*0.78,H*0.20,10,W*0.78,H*0.20,150);
+  sun.addColorStop(0,"rgba(255,236,190,.95)");sun.addColorStop(1,"rgba(255,236,190,0)");
+  g.fillStyle=sun;g.fillRect(0,0,W,H*0.6);
+  g.fillStyle="#E7C48A";
+  g.beginPath();g.moveTo(0,H*0.62);g.quadraticCurveTo(W*0.3,H*0.50,W*0.62,H*0.62);g.lineTo(W,H*0.58);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  g.fillStyle="#C79A5E";g.fillRect(0,H*0.66,W,H);
+  g.fillStyle="#B4864C";g.fillRect(0,H*0.66,W,8);
+  g.fillStyle="#8FA86A";
+  g.beginPath();g.ellipse(W*0.18,H*0.66,58,16,0,0,6.3);g.fill();
+  g.fillStyle="#7C5A3A";g.fillRect(W*0.16,H*0.50,14,80);
+  g.fillStyle="#6E8B52";
+  g.beginPath();g.arc(W*0.18,H*0.46,44,0,6.3);g.fill();
+  g.beginPath();g.arc(W*0.27,H*0.50,30,0,6.3);g.fill();
+  g.fillStyle="#D9B98C";g.fillRect(W*0.52,H*0.46,120,120);
+  g.fillStyle="#B4864C";
+  g.beginPath();g.moveTo(W*0.52-10,H*0.46);g.lineTo(W*0.52+60,H*0.40);g.lineTo(W*0.52+130,H*0.46);g.closePath();g.fill();
+  g.fillStyle="#8A5F35";g.fillRect(W*0.60,H*0.50,44,70);
+  g.fillStyle="#F5D9A8";g.fillRect(W*0.66,H*0.53,20,22);
+  const x=W*0.34,y=H*0.80;
+  g.fillStyle="#EDE2CB";g.beginPath();g.moveTo(x-16,y-46);g.lineTo(x+16,y-46);g.lineTo(x+20,y);g.lineTo(x-20,y);g.closePath();g.fill();
+  g.fillStyle="#C9B79C";g.beginPath();g.arc(x,y-62,17,0,6.3);g.fill();
+  g.fillStyle="#4A3B2C";g.beginPath();g.arc(x,y-68,17,Math.PI,0);g.fill();
+  g.fillStyle="#2A2119";
+  g.beginPath();g.arc(x-6,y-62,2.2,0,6.3);g.fill();g.beginPath();g.arc(x+6,y-62,2.2,0,6.3);g.fill();
+  g.strokeStyle="#2A2119";g.lineWidth=2;g.beginPath();g.arc(x,y-57,5,0.2,Math.PI-0.2);g.stroke();
+  g.fillStyle="#EDE2CB";g.fillRect(x-14,y-44,8,30);g.fillRect(x+6,y-44,8,30);
+  g.fillStyle="rgba(60,40,20,.10)";g.beginPath();g.ellipse(x,y+2,26,8,0,0,6.3);g.fill();
+  cap.textContent="المشهد: صغير بيقف قدام باب الدار، والليل بدأ. الاستايل الحالي بيدفّي المشهد ويخلّيه ودود.";
+}
+
+function after(){
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,"#0B0D10");bg.addColorStop(1,"#14171C");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const halo=g.createRadialGradient(W*0.52,H*0.34,6,W*0.52,H*0.34,W*0.55);
+  halo.addColorStop(0,"rgba(53,208,192,.13)");halo.addColorStop(1,"rgba(53,208,192,0)");
+  g.fillStyle=halo;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(190,210,215,.09)";g.lineWidth=1;
+  for(let i=0;i<90;i++){const x=(i*131)%W,y=(i*67)%H;g.beginPath();g.moveTo(x,y);g.lineTo(x-6,y+26);g.stroke();}
+  g.fillStyle="#101317";g.fillRect(0,H*0.78,W,H*0.22);
+  g.fillStyle="#1A1D23";
+  g.fillRect(W*0.08,H*0.62,150,120);
+  g.beginPath();g.moveTo(W*0.06,H*0.62);g.lineTo(W*0.36,H*0.56);g.lineTo(W*0.66,H*0.62);g.closePath();g.fill();
+  g.fillStyle="#0E1116";g.fillRect(W*0.30,H*0.66,44,70);
+  g.fillStyle="rgba(53,208,192,.22)";g.fillRect(W*0.32,H*0.70,40,26);
+  for(let i=0;i<6;i++){
+    const x=W*(0.10+i*0.17),y=H*0.70+(i%2)*6;
+    g.fillStyle="#1A1D23";
+    g.beginPath();g.ellipse(x,y+24,13,26,0,0,6.3);g.fill();
+    g.beginPath();g.arc(x,y-4,7,0,6.3);g.fill();
+  }
+  const cx=W*0.52, cy=H*0.60;
+  g.fillStyle="#202329";
+  g.beginPath();g.moveTo(cx-30,cy+92);g.lineTo(cx-23,cy-4);g.lineTo(cx+23,cy-4);g.lineTo(cx+30,cy+92);g.closePath();g.fill();
+  g.fillStyle="#D9D6CF";
+  g.beginPath();g.moveTo(cx-7,cy-2);g.lineTo(cx,cy+46);g.lineTo(cx+7,cy-2);g.closePath();g.fill();
+  g.fillStyle="#7A2A2A";g.fillRect(cx-3,cy+4,6,30);
+  g.fillStyle="#E8E6E1";g.beginPath();g.arc(cx-27,cy+52,7,0,6.3);g.fill();
+  g.beginPath();g.arc(cx+27,cy+52,7,0,6.3);g.fill();
+  g.fillStyle="#4A5058";g.beginPath();g.arc(cx,cy-38,24,0,6.3);g.fill();
+  g.beginPath();g.moveTo(cx-22,cy-50);g.lineTo(cx-27,cy-80);g.lineTo(cx-7,cy-60);g.closePath();g.fill();
+  g.beginPath();g.moveTo(cx+22,cy-50);g.lineTo(cx+27,cy-80);g.lineTo(cx+7,cy-60);g.closePath();g.fill();
+  g.fillStyle="#2A2F36";g.beginPath();g.ellipse(cx,cy-24,12,9,0,0,6.3);g.fill();
+  g.fillStyle="#E8E6E1";
+  g.beginPath();g.arc(cx-8,cy-42,3,0,6.3);g.fill();g.beginPath();g.arc(cx+8,cy-42,3,0,6.3);g.fill();
+  g.fillStyle="#6B4B37";g.beginPath();g.arc(cx,cy-62,50,Math.PI,0);g.fill();
+  g.strokeStyle="#3A2A20";g.lineWidth=2;g.beginPath();g.moveTo(cx,cy-62);g.lineTo(cx,cy+4);g.stroke();
+  const sx=W*0.22, sy=H*0.88;
+  g.fillStyle="#E5D8BF";g.fillRect(sx-12,sy-38,24,38);
+  g.fillStyle="#2A2F36";for(let k=0;k<4;k++)g.fillRect(sx-12,sy-34+k*9,24,4);
+  g.fillStyle="#C9B79C";g.beginPath();g.arc(sx,sy-49,14,0,6.3);g.fill();
+  g.beginPath();g.moveTo(sx-13,sy-55);g.lineTo(sx-15,sy-72);g.lineTo(sx-4,sy-60);g.closePath();g.fill();
+  g.beginPath();g.moveTo(sx+13,sy-55);g.lineTo(sx+15,sy-72);g.lineTo(sx+4,sy-60);g.closePath();g.fill();
+  g.fillStyle="#14181E";
+  g.beginPath();g.arc(sx-5,sy-51,2,0,6.3);g.fill();g.beginPath();g.arc(sx+5,sy-51,2,0,6.3);g.fill();
+  g.fillStyle="rgba(6,8,10,.92)";g.fillRect(W*0.26,16,W*0.48,32);
+  g.fillStyle="#F2EFE8";g.font="700 15px Tahoma,sans-serif";g.textAlign="center";g.textBaseline="middle";
+  g.fillText("حكمة الليل",W*0.5,32);
+  g.fillStyle="rgba(6,8,10,.88)";g.fillRect(0,H-38,W,38);
+  g.font="600 14px Tahoma,sans-serif";
+  g.fillStyle="#F2EFE8";g.fillText("إذن لماذا",W*0.29,H-19);
+  g.fillStyle="#35D0C0";g.fillText("الليل",W*0.54,H-19);
+  g.fillStyle="#F2EFE8";g.fillText("بكل هذا الصمت؟",W*0.79,H-19);
+  cap.textContent="نفس المشهد بالستايل الجديد: ليل، مطر، سيلويت واحد قوي، وكلمة واحدة مضاءة في الكابشن. الشغل هنا على الحيوانات والحكايات الأخلاقية — زي ما الريل بيعمل.";
+}
+
+const b1=document.getElementById("b1"), b2=document.getElementById("b2");
+function paint(which){
+  g.setTransform(2,0,0,2,0,0);
+  if(which==="b"){b1.classList.remove("on");b2.classList.add("on");after();}
+  else{b2.classList.remove("on");b1.classList.add("on");before();}
+}
+b1.onclick=()=>paint("a"); b2.onclick=()=>paint("b");
+paint("a");
+</script>
+</body>
+</html>

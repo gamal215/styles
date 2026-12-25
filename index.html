@@ -972,6 +972,157 @@ function drawCinderOmega(cv){
   g.restore();
 }
 
+
+/* ---------- #122 photo-city-ride (from Bytes HQ reel) ---------- */
+function drawPhotoCityRide(cv){
+  const g=cv.getContext("2d");
+  const sky=g.createLinearGradient(0,0,0,H*0.60);
+  sky.addColorStop(0,"#7EAAC9");sky.addColorStop(1,"#DED3D4");
+  g.fillStyle=sky;g.fillRect(0,0,W,H*0.60);
+  const cols=[[0.02,0.17,0.50],[0.20,0.13,0.33],[0.34,0.15,0.43],[0.62,0.14,0.39],[0.77,0.11,0.29],[0.89,0.09,0.45]];
+  cols.forEach((c,i)=>{const x=W*c[0],bw=W*c[1],bh=H*c[2];
+    g.fillStyle=i===2?"#C7A99E":(i%2?"#807377":"#ADA4AA");
+    g.fillRect(x,H*0.60-bh,bw,bh);
+    g.fillStyle="rgba(222,211,212,.5)";
+    for(let k=0;k<5;k++)g.fillRect(x+bw*0.22,H*0.60-bh+10+k*14,bw*0.56,5);
+  });
+  g.fillStyle="#231E29";g.fillRect(0,H*0.60,W,H*0.40);
+  g.strokeStyle="rgba(222,211,212,.45)";g.lineWidth=2;g.setLineDash([10,10]);
+  g.beginPath();g.moveTo(W*0.5,H*0.63);g.lineTo(W*0.5,H);g.stroke();g.setLineDash([]);
+  const cx=W*0.46, by=H*0.90;
+  g.strokeStyle="#141118";g.lineWidth=2.5;
+  g.beginPath();g.arc(cx-16,by,10,0,6.3);g.stroke();
+  g.beginPath();g.arc(cx+16,by,10,0,6.3);g.stroke();
+  g.beginPath();g.moveTo(cx-16,by);g.lineTo(cx,by-14);g.lineTo(cx+16,by);g.stroke();
+  g.fillStyle="#141118";g.beginPath();g.arc(cx,H*0.66,7,0,6.3);g.fill();
+  g.fillRect(cx-6,H*0.69,12,18);
+  g.strokeStyle="#D3FD37";g.lineWidth=2;
+  g.beginPath();g.moveTo(cx,H*0.72);g.lineTo(cx,by-11);g.stroke();
+  g.save();g.direction="ltr";g.textAlign="left";
+  g.fillStyle="rgba(255,255,255,.85)";g.font="700 10px Tahoma,sans-serif";
+  g.fillText("18.1s · one take",10,H-10);
+  g.fillStyle="rgba(255,255,255,.55)";g.font="9px Tahoma,sans-serif";
+  g.fillText("three.js · 22 workers",10,H-24);
+  g.restore();
+}
+
+/* ---------- #124 market-fable (from the lobster-cartoon reel) ---------- */
+function drawMarketFable(cv){
+  const g=cv.getContext("2d");
+  g.fillStyle="#24374C";g.fillRect(0,0,W,H);
+  g.fillStyle="#1D2C3C";g.fillRect(0,H*0.34,W,H*0.34);
+  g.strokeStyle="rgba(242,228,198,.14)";g.lineWidth=1;
+  for(let x=18;x<W;x+=46){g.beginPath();g.moveTo(x,H*0.34);g.lineTo(x,H*0.68);g.stroke();}
+  const gl=g.createRadialGradient(W*0.14,H*0.22,4,W*0.14,H*0.22,90);
+  gl.addColorStop(0,"rgba(232,194,122,.55)");gl.addColorStop(1,"rgba(232,194,122,0)");
+  g.fillStyle=gl;g.fillRect(0,0,W*0.45,H*0.6);
+  g.fillStyle="#E8C27A";g.fillRect(W*0.14-2,H*0.16,4,16);
+  g.beginPath();g.moveTo(W*0.14-13,H*0.16);g.lineTo(W*0.14+13,H*0.16);g.lineTo(W*0.14,H*0.09);g.closePath();g.fill();
+  g.fillStyle="#EDE3D2";g.fillRect(0,H*0.68,W,H*0.32);
+  g.fillStyle="#D9CCB6";g.fillRect(0,H*0.68,W,4);
+  // three guests at the table
+  function guest(x,y,s,bg,jacket,shirt){
+    g.fillStyle=jacket;g.beginPath();g.ellipse(x,y+34*s,30*s,34*s,0,0,6.3);g.fill();
+    g.fillStyle=shirt;g.beginPath();g.moveTo(x-7*s,y+10*s);g.lineTo(x,y+34*s);g.lineTo(x+7*s,y+10*s);g.closePath();g.fill();
+    g.fillStyle=bg;g.beginPath();g.arc(x,y-4*s,20*s,0,6.3);g.fill();
+    g.beginPath();g.moveTo(x-19*s,y-12*s);g.lineTo(x-9*s,y-30*s);g.lineTo(x-3*s,y-12*s);g.closePath();g.fill();
+    g.beginPath();g.moveTo(x+19*s,y-12*s);g.lineTo(x+9*s,y-30*s);g.lineTo(x+3*s,y-12*s);g.closePath();g.fill();
+    g.fillStyle="#14181E";
+    g.beginPath();g.arc(x-7*s,y-6*s,2.6*s,0,6.3);g.fill();
+    g.beginPath();g.arc(x+7*s,y-6*s,2.6*s,0,6.3);g.fill();
+    g.fillStyle=bg;g.beginPath();g.ellipse(x,y+6*s,9*s,6*s,0,0,6.3);g.fill();
+  }
+  guest(W*0.30,H*0.60,1.05,"#E2A493","#257058","#F3E7DA");
+  guest(W*0.50,H*0.58,1.15,"#F2F0EA","#1B1F27","#EDE9E2");
+  guest(W*0.71,H*0.60,1.05,"#6E7480","#1D2733","#E8E6E1");
+  g.fillStyle="#F5F1E8";g.beginPath();g.ellipse(W*0.5,H*0.80,64,17,0,0,6.3);g.fill();
+  g.fillStyle="#B32B1E";
+  g.beginPath();g.ellipse(W*0.5,H*0.775,26,11,0,0,6.3);g.fill();
+  g.beginPath();g.moveTo(W*0.5-26,H*0.775);g.lineTo(W*0.5-38,H*0.79);g.lineTo(W*0.5-30,H*0.80);g.closePath();g.fill();
+  g.beginPath();g.moveTo(W*0.5+26,H*0.775);g.lineTo(W*0.5+38,H*0.79);g.lineTo(W*0.5+30,H*0.80);g.closePath();g.fill();
+  // price tags
+  function tag(x,y,txt,rot){
+    g.save();g.translate(x,y);g.rotate(rot);
+    g.fillStyle="#F2E4C6";g.fillRect(-30,-13,60,26);
+    g.strokeStyle="#A20001";g.lineWidth=1.4;g.strokeRect(-30,-13,60,26);
+    g.fillStyle="#A20001";g.font="700 14px Tahoma,sans-serif";g.textAlign="center";g.textBaseline="middle";
+    g.fillText(txt,0,0);g.restore();
+  }
+  tag(W*0.19,H*0.44,"\u2066$0.50\u2069",-0.12);
+  tag(W*0.81,H*0.46,"\u2066$50+\u2069",0.10);
+  // banner
+  g.fillStyle="#A20001";g.fillRect(0,0,W,30);
+  g.fillStyle="#F2E4C6";g.font="700 15px Tahoma,sans-serif";g.textAlign="center";g.textBaseline="middle";
+  g.direction="rtl";g.fillText("حكاية سعر — من رخيص لفاخر",W/2,16);
+  // caption band
+  g.fillStyle="rgba(10,14,20,.86)";g.fillRect(0,H-34,W,34);
+  g.fillStyle="#F7F3EA";g.font="600 14px Tahoma,sans-serif";g.textAlign="center";
+  g.fillText("جراد البحر كان طعام المساجين",W/2,H-13);
+}
+
+/* ---------- #125 fable-noir (from the «حكمة ذئب» reel) ---------- */
+function drawFableNoir(cv){
+  const g=cv.getContext("2d");
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,"#0B0D10");bg.addColorStop(1,"#14171C");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const halo=g.createRadialGradient(W*0.52,H*0.30,6,W*0.52,H*0.30,W*0.42);
+  halo.addColorStop(0,"rgba(53,208,192,.14)");halo.addColorStop(1,"rgba(53,208,192,0)");
+  g.fillStyle=halo;g.fillRect(0,0,W,H);
+  g.strokeStyle="rgba(190,210,215,.10)";g.lineWidth=1;
+  for(let i=0;i<70;i++){const x=(i*97)%W,y=(i*53)%H;g.beginPath();g.moveTo(x,y);g.lineTo(x-5,y+22);g.stroke();}
+  g.fillStyle="#101317";g.fillRect(0,H*0.78,W,H*0.22);
+  // mourners with umbrellas
+  for(let i=0;i<7;i++){
+    const x=W*(0.06+i*0.145),y=H*0.70+(i%2)*8;
+    g.fillStyle="#1A1D23";
+    g.beginPath();g.ellipse(x,y+26,15,30,0,0,6.3);g.fill();
+    g.beginPath();g.arc(x,y-6,8,0,6.3);g.fill();
+    g.fillStyle="#20242B";
+    g.beginPath();g.arc(x,y-16,20,Math.PI,0);g.fill();
+  }
+  // the wolf at the centre
+  const cx=W*0.52, cy=H*0.62;
+  g.fillStyle="#202329";
+  g.beginPath();g.moveTo(cx-34,cy+96);g.lineTo(cx-26,cy-6);g.lineTo(cx+26,cy-6);g.lineTo(cx+34,cy+96);g.closePath();g.fill();
+  g.fillStyle="#D9D6CF";
+  g.beginPath();g.moveTo(cx-8,cy-4);g.lineTo(cx,cy+52);g.lineTo(cx+8,cy-4);g.closePath();g.fill();
+  g.fillStyle="#7A2A2A";g.fillRect(cx-4,cy+4,8,34);
+  g.fillStyle="#E8E6E1";g.beginPath();g.arc(cx-30,cy+58,8,0,6.3);g.fill();
+  g.beginPath();g.arc(cx+30,cy+58,8,0,6.3);g.fill();
+  g.fillStyle="#4A5058";
+  g.beginPath();g.arc(cx,cy-40,26,0,6.3);g.fill();
+  g.beginPath();g.moveTo(cx-24,cy-52);g.lineTo(cx-30,cy-84);g.lineTo(cx-8,cy-64);g.closePath();g.fill();
+  g.beginPath();g.moveTo(cx+24,cy-52);g.lineTo(cx+30,cy-84);g.lineTo(cx+8,cy-64);g.closePath();g.fill();
+  g.fillStyle="#2A2F36";
+  g.beginPath();g.ellipse(cx,cy-26,13,10,0,0,6.3);g.fill();
+  g.fillStyle="#E8E6E1";
+  g.beginPath();g.arc(cx-9,cy-44,3,0,6.3);g.fill();
+  g.beginPath();g.arc(cx+9,cy-44,3,0,6.3);g.fill();
+  // umbrella over him
+  g.fillStyle="#6B4B37";
+  g.beginPath();g.arc(cx,cy-64,54,Math.PI,0);g.fill();
+  g.strokeStyle="#3A2A20";g.lineWidth=2;g.beginPath();g.moveTo(cx,cy-64);g.lineTo(cx,cy+6);g.stroke();
+  // small one in the foreground
+  const sx=W*0.20, sy=H*0.88;
+  g.fillStyle="#E5D8BF";g.fillRect(sx-13,sy-40,26,40);
+  g.fillStyle="#2A2F36";for(let k=0;k<4;k++)g.fillRect(sx-13,sy-36+k*10,26,4);
+  g.fillStyle="#C9B79C";g.beginPath();g.arc(sx,sy-52,15,0,6.3);g.fill();
+  g.beginPath();g.moveTo(sx-14,sy-58);g.lineTo(sx-16,sy-76);g.lineTo(sx-4,sy-64);g.closePath();g.fill();
+  g.beginPath();g.moveTo(sx+14,sy-58);g.lineTo(sx+16,sy-76);g.lineTo(sx+4,sy-64);g.closePath();g.fill();
+  g.fillStyle="#14181E";g.beginPath();g.arc(sx-5,sy-54,2.2,0,6.3);g.fill();g.beginPath();g.arc(sx+5,sy-54,2.2,0,6.3);g.fill();
+  // title card
+  g.fillStyle="rgba(6,8,10,.92)";g.fillRect(W*0.24,14,W*0.52,34);
+  g.fillStyle="#F2EFE8";g.font="700 16px Tahoma,sans-serif";g.textAlign="center";g.textBaseline="middle";
+  g.direction="rtl";g.fillText("حكمة الليل",W*0.5,31);
+  // caption with one lit word
+  g.fillStyle="rgba(6,8,10,.88)";g.fillRect(0,H-40,W,40);
+  g.textAlign="center";g.font="600 15px Tahoma,sans-serif";
+  g.fillStyle="#F2EFE8";g.fillText("إذن لماذا",W*0.30,H-20);
+  g.fillStyle="#35D0C0";g.fillText("الحزن",W*0.56,H-20);
+  g.fillStyle="#F2EFE8";g.fillText("بكل هذا؟",W*0.80,H-20);
+}
+
 const EXTRA=[
  {id:"anime-cel",name:"أنمي cel (بورتريه)",src:"بورتريه شخصية في قرية وقت الغروب: خطوط سرعة، rim light، ظل بحافة واحدة",meta:"أنمي cel: سما ⁦#FFD9A0⁩→⁦#E88E5A⁩، بشرة ⁦#F2C49B⁩ وظلّها ⁦#E0A87E⁩، شعر ⁦#3A3350⁩، عين ⁦#7EC8F0⁩، rim ⁦#FFE9B0⁩ 5px، خطوط سرعة ⁦35%⁩، تدرّج ممنوع جوه أي شكل.",sw:["#FFD9A0","#FFB877","#F2C49B","#E0A87E","#3A3350","#7EC8F0","#FFE9B0"],draw:drawAnimePortrait,shell:"s4"},
  {id:"manga",name:"مانجا / ويبتون (بانل)",src:"بانل أبيض وأسود: وش بتعبير، بالونة كلام، screentone وسرعة خطوط",meta:"بانل مانجا: حبر ⁦#111⁩ على ورق ⁦#F7F4EC⁩، screentone 45°، خطوط سرعة، بالونة كلام، إطار 8px.",sw:["#F7F4EC","#111111"],draw:drawMangaPanel},
@@ -7129,6 +7280,9 @@ function drawMotionTools(cv){
 const UI=[
  {id:"glass-ui",name:"زجاج / Glass (واجهة) — ⁦#112⁩",src:"من ريل Zeepalm Labs (إعادة تصميم تليجرام بـFlutter) — القواعد بس، مفيش أي أصل منسوخ",meta:"زجاج: خلفية بنفسجي عميق ⁦#1A1036⁩ + بقع لون ⁦#6E4BFF⁩/⁦#2FD3C6⁩/⁦#FF7AB6⁩، لوح أبيض شفاف ١٠–١٣٪ بحد 1px أبيض ٣٠٪، blur خلفي 11px، أيقونات دايرية، شريط تبويب سفلي، أكسنت واحد ⁦#9BF3E4⁩. مفيش ظل ناعم تقيل ولا خطوط سودة. ينفع في: مشغل الموسيقى بتاع جيمي، أي شاشة تطبيق، HUD في الألعاب.",sw:["#1A1036","#6E4BFF","#2FD3C6","#FF7AB6","#9BF3E4"],draw:drawGlassUI,shell:"s84"},
  {id:"travel-dash",name:"داشبورد سفر (واجهة) — ⁦#113⁩",src:"من ريل تخطيط داشبورد حجز سفر — التخطيط والترتيب بس، مش نسخ شاشة حد",meta:"داشبورد: ورق ⁦#F7F8F7⁩، حبر ⁦#1D2A33⁩، رمادي ⁦#6F7F84⁩، مريمية ⁦#7C9A92⁩، رمل ⁦#E7DFD2⁩، أكسنت واحد ⁦#2E7D6E⁩. شريط علوي + فلتر جانبي + خريطة في النص + كروت رحلات على اليمين، مسافات واسعة وألوان هادية، صفر تدرّج. ينفع في: أي شاشة كثيفة المعلومات — لوحة إدارة نور، صفحات «دَفْتَر»، حجز/لوحة تحكم.",sw:["#F7F8F7","#1D2A33","#7C9A92","#E7DFD2","#2E7D6E"],draw:drawTravelDash,shell:"s78"},
+ {id:"photo-city-ride",name:"مدينة مصوّرة تحت العجل (Photo City Ride) — ⁦#122⁩",src:"من ريل Bytes HQ (facebook.com/share/r/1CFwLfM8a8) — موقع bikenyc.netlify.app، اتفحص حي في المتصفح",meta:"مدينة مصوّرة: أسفلت ونصف داكِن ⁦#231E29⁩، ظل مباني ⁦#807377⁩، حجر ورصيف ⁦#ADA4AA⁩، واجهات مضيئة ⁦#DED3D4⁩، سما ⁦#7EAAC9⁩، طوب دافي ⁦#C7A99E⁩، كاميرا تالت شخص ثابتة، HUD رقمين، مدى رمادي أساس ولون دافي واحد.",sw:["#231E29","#807377","#ADA4AA","#DED3D4","#7EAAC9","#C7A99E"],draw:drawPhotoCityRide},
+ {id:"market-fable",name:"حكاية سوق مرسومة (Market Fable) — ⁦#124⁩",src:"من ريل «صحة، قوة، وحياة أفضل» (facebook.com/share/v/1CeHnr3V4r) — ٩٤.٥ ثانية، ⁦540×960⁩",meta:"كرتون حيوانات مسطّح: خلفية ⁦#24374C⁩، أحمر العنوان ⁦#A20001⁩، ورق كريمي ⁦#F2E4C6⁩، أخضر كنبة ⁦#257058⁩، أبيض وشوش ⁦#F2F0EA⁩، أسود بدلة ⁦#1B1F27⁩. عنوان بأحرف مطبعية قديمة، شريط كابشن سفلي، ومشهد فلاش باك أبيض وأسود.",sw:["#24374C","#A20001","#F2E4C6","#257058","#F2F0EA","#1B1F27"],draw:drawMarketFable},
+ {id:"fable-noir",name:"حكمة الليل (Fable Noir) — ⁦#125⁩",src:"من ريل «حكمة ذئب» (facebook.com/share/v/1Cq81nk7X7) — ١٤٤.٥ ثانية، ⁦540×960⁩",meta:"حكاية حيوانات سينمائية: أسود ⁦#0B0D10⁩→⁦#14171C⁩، سيلويت حشود ⁦#1A1D23⁩، بدلة ⁦#202329⁩، شمعة تيل ⁦#35D0C0⁩ كلمة واحدة مضاءة، مظلة بنّي ⁦#6B4B37⁩، كابشن شريط سفلي، صفر إضاءة مسطّحة.",sw:["#0B0D10","#14171C","#1A1D23","#202329","#6B4B37","#35D0C0"],draw:drawFableNoir},
 ];
 
 const NEW_SHELL={ "cozy-melancholy":1, "ghibli-food-asmr":1, "anan-dusk":1, "aurora-meadow":1, "aegis-skyline":1, "cinder-omega":1 };
