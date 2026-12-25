@@ -7323,7 +7323,156 @@ const UI=[
  {id:"lab-neon",name:"معمل نيون (Lab Neon) — ⁦#126⁩",src:"من ريل Maciek Majdecki (facebook.com/share/r/1E8noJWwHL) — ١٠ ثواني، ⁦540×960⁩، كادر واحد ثابت",meta:"معمل غامق: أسود ⁦#05060A⁩، كحلي ⁦#121D4E⁩، أزرق السايل ⁦#2B62BB⁩، بنفسجي الحلزون ⁦#4D60B9⁩، تركواز التوهج ⁦#28CBC0⁩، أخضر فاتح ⁦#84EECD⁩، فيال أحمر ⁦#E8000E⁩ — مصدر ضوء واحد جوه الكادر، حركة بطيئة جدًا، مفيش نص.",sw:["#05060A","#121D4E","#2B62BB","#4D60B9","#28CBC0","#84EECD","#E8000E"],draw:drawLabNeon},
  {id:"vast-grey",name:"رمادي واسع (Vast Grey) — ⁦#127⁩",src:"من ريل Let's Play DZ (Death Stranding) — facebook.com/share/v/18u5TonzYU — ٣٠ ثانية، ⁦540×960⁩",meta:"صحراء رمادية: بازلت ⁦#14181D⁩، صخر ⁦#2A303A⁩، تلال ⁦#49515E⁩، أرض ⁦#A6A3A8⁩، رمل ⁦#B5B7B9⁩، سما ⁦#8BA6D2⁩ — شخصية أقل من ٣٪ من الكادر، ضباب على الأفق، مفيش لون دافي.",sw:["#14181D","#2A303A","#49515E","#8BA6D2","#A6A3A8","#B5B7B9"],draw:drawVastGrey},
  {id:"cat-cursor",name:"قطة المؤشر (Cat Cursor) — ⁦#128⁩",src:"من ريل PURRsonality لـ Bitan Paul (facebook.com/share/v/1MNCCHQLs3) — ٩٥ ثانية، ⁦720×1280⁩",meta:"واجهة بيضا: خلفية ⁦#EAEAEA⁩، سطح ⁦#F7F7F5⁩، حدود ⁦#D4D4D2⁩، أسود ⁦#050505⁩، أصفر العينين ⁦#FFD600⁩، أزرق رابط ⁦#5AA7FF⁩ — أزرار pill، سيلويت ستيكر، أصفر لعنصر واحد بس.",sw:["#EAEAEA","#F7F7F5","#D4D4D2","#050505","#FFD600","#5AA7FF"],draw:drawCatCursor},
-];
+{id:"uv-lab-glow",name:"مختبر بنفسجي بوهج حمضي (UV Lab Glow) — ⁦#129⁩",
+ src:"من ريل «Molecular Viral» (Maciek Majdecki): بيشر زجاج تحت ضوء بنفسجي، وقطرة فسفورية بتنوّر أصفر حمضي وتنتشر في السايل — دراسة، مش فن صاحب الفيديو.",
+ meta:"UV Lab Glow: أسود بنفسجي ⁦#060413⁩/⁦#0B0914⁩ (أغمق 20% من الكادر)، وسط بنفسجي ⁦#1E1B29⁩، بنتش/حيطة ⁦#262631⁩، غلالة بنفسجي ⁦#211C51⁩، حرف الزجاج لافندر ⁦#4D427D⁩ وهايلايت ⁦#9D8AC8⁩، والأكسنت الوحيد أصفر-أخضر حمضي ⁦#C1C50F⁩→⁦#E6D315⁩ مع أبيض سبيكولار ⁦#F4F3F4⁩. قواعد: مصدر نور واحد (UV من فوق)؛ الزجاج بس هو اللي بياخد لون على حوافه والباقي أسود؛ الوهج بيبدأ من نقطة واحدة ويكبر لكتلة؛ مفيش لون تالت ومفيش رمادي محايد (الغامق متلوّن بنفسجي)؛ مفيش تدرّجات ناعمة في الواجهة — خط 1px وأكسنت واحد. الكاميرا ثابتة، فريم رأسي ضيق، والفوكس على السايل مش على الحيطة.",
+ sw:["#060413","#0B0914","#1E1B29","#262631","#211C51","#4D427D","#9D8AC8","#C1C50F","#E6D315","#F4F3F4"],
+ draw:drawUvLab},];
+
+function drawUvLab(cv){
+  const g=cv.getContext("2d"), W=cv.width, H=cv.height;
+  const BG0="#05040F", BG1="#0B0920", BG2="#1A1740", WALL="#262631",
+        VIO="#211C51", GLASS="#4D427D", HI="#645B76", UV="#6C5CE0",
+        GLO="#E6D315", GLO2="#C1C50F";
+
+  // ---- background: near-black violet, floor falls to true black
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,BG1); bg.addColorStop(0.52,BG0); bg.addColorStop(1,"#020106");
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+
+  const cx=W*0.5, benchY=H*0.855, bW=W*0.235, bL=cx-bW/2, bR=cx+bW/2,
+        bTop=H*0.07, bBot=benchY, liqY=H*0.415;
+
+  // ---- UV haze behind the glassware (the one light source)
+  let hz=g.createRadialGradient(cx,H*0.40,10,cx,H*0.40,W*0.40);
+  hz.addColorStop(0,"rgba(108,92,224,0.26)"); hz.addColorStop(0.45,"rgba(58,44,122,0.12)");
+  hz.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=hz; g.fillRect(0,0,W,H);
+
+  // ---- bench: dark band + violet light pool under the beaker
+  g.fillStyle="#0A0912"; g.fillRect(0,benchY,W,H-benchY);
+  g.fillStyle=WALL; g.globalAlpha=0.55; g.fillRect(0,benchY,W,3); g.globalAlpha=1;
+  let pool=g.createRadialGradient(cx,benchY+8,6,cx,benchY+8,bW*1.5);
+  pool.addColorStop(0,"rgba(108,92,224,0.34)"); pool.addColorStop(0.55,"rgba(58,44,122,0.14)");
+  pool.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle=pool; g.beginPath(); g.ellipse(cx,benchY+8,bW*1.5,bW*0.34,0,0,Math.PI*2); g.fill();
+
+  // ---- glassware behind: condenser coil + clamp, out of focus in violet
+  g.save(); g.globalAlpha=0.55;
+  g.strokeStyle=VIO; g.lineWidth=13; g.lineCap="round";
+  for(let i=0;i<5;i++){ g.beginPath(); g.ellipse(cx-bW*0.34, H*0.115+i*15, bW*0.20, 11, 0, 0, Math.PI*2); g.stroke(); }
+  g.lineWidth=9; g.strokeStyle="#191533";
+  g.beginPath(); g.moveTo(cx-bW*0.34,H*0.10); g.lineTo(cx-bW*0.34,H*0.24); g.stroke();
+  g.beginPath(); g.moveTo(cx-bW*0.16,H*0.30); g.lineTo(cx+bW*0.30,H*0.24); g.stroke();
+  g.strokeStyle="rgba(100,91,118,0.35)"; g.lineWidth=3;
+  g.beginPath(); g.ellipse(cx-bW*0.34,H*0.115,bW*0.20,11,0,Math.PI,Math.PI*2); g.stroke();
+  g.restore();
+
+  // ---- the beaker body (glass, only edges carry colour)
+  const bodyPath=()=>{ g.beginPath();
+    g.moveTo(bL,bTop+26); g.quadraticCurveTo(bL,bTop,bL+18,bTop);
+    g.lineTo(bR-18,bTop); g.quadraticCurveTo(bR,bTop,bR,bTop+26);
+    g.lineTo(bR,bBot-14); g.quadraticCurveTo(bR,bBot,bR-16,bBot);
+    g.lineTo(bL+16,bBot); g.quadraticCurveTo(bL,bBot,bL,bBot-14); g.closePath(); };
+  bodyPath(); g.fillStyle="rgba(77,66,125,0.10)"; g.fill();
+
+  // liquid: faint acid tint through the glass
+  g.save(); bodyPath(); g.clip();
+  const liq=g.createLinearGradient(0,liqY,0,bBot);
+  liq.addColorStop(0,"rgba(230,211,21,0.20)"); liq.addColorStop(0.45,"rgba(193,197,15,0.10)");
+  liq.addColorStop(1,"rgba(230,211,21,0.05)");
+  g.fillStyle=liq; g.fillRect(bL,liqY,bW,bBot-liqY);
+  // the bloom: acid-yellow mass, brightest at the top of the liquid
+  g.globalCompositeOperation="lighter";
+  let core=g.createRadialGradient(cx,liqY+bW*0.42,4,cx,liqY+bW*0.42,bW*0.62);
+  core.addColorStop(0,"rgba(230,211,21,0.92)"); core.addColorStop(0.30,"rgba(211,216,18,0.55)");
+  core.addColorStop(0.62,"rgba(150,160,20,0.20)"); core.addColorStop(1,"rgba(80,90,20,0)");
+  g.fillStyle=core; g.fillRect(bL,liqY,bW,bBot-liqY);
+  // cloudy wisps: soft uneven glow so the mass never looks like a lit rectangle
+  const wisps=[[-0.22,0.26,0.30],[0.20,0.34,0.26],[0.02,0.50,0.34],[-0.10,0.66,0.24],[0.16,0.20,0.18]];
+  for(const [wx,wy,wr] of wisps){
+    const wg=g.createRadialGradient(cx+wx*bW,liqY+wy*(bBot-liqY),2,cx+wx*bW,liqY+wy*(bBot-liqY),wr*bW);
+    wg.addColorStop(0,"rgba(230,211,21,0.28)"); wg.addColorStop(0.5,"rgba(180,190,18,0.12)");
+    wg.addColorStop(1,"rgba(90,100,15,0)");
+    g.fillStyle=wg; g.fillRect(bL,liqY,bW,bBot-liqY);
+  }
+  // tendrils: curls of glow that bloom downward out of the drop point
+  g.lineCap="round";
+  const NT=11, liqH=bBot-liqY;
+  for(let i=0;i<NT;i++){
+    const a=(-1+2*i/(NT-1))*0.85,                 // spread angle from vertical
+          len=liqH*(0.34+0.34*Math.abs(Math.sin(i*1.7))),
+          curl=0.55+0.9*Math.abs(Math.cos(i*2.3)),
+          ph=i*1.9, reach=bW*0.40;
+    let px=cx+Math.sin(a)*6, py=liqY+4;
+    const steps=16;
+    for(let s=1;s<=steps;s++){
+      const t=s/steps;
+      const nx=cx+Math.sin(a)*reach*t + Math.sin(t*5.2+ph)*curl*10*t,
+            ny=liqY+4+len*t;
+      g.beginPath(); g.moveTo(px,py); g.lineTo(nx,ny);
+      const fade=1-t*0.85;
+      g.strokeStyle="rgba(230,211,21,"+(0.34*fade).toFixed(3)+")";
+      g.lineWidth=Math.max(1.2,6.5*(1-t*0.8)); g.stroke();
+      g.strokeStyle="rgba(255,250,170,"+(0.22*fade*fade).toFixed(3)+")";
+      g.lineWidth=Math.max(0.8,2.4*(1-t*0.7)); g.stroke();
+      px=nx; py=ny;
+    }
+  }
+  // small bubbles riding the bloom
+  for(let i=0;i<12;i++){
+    const bx=cx+Math.sin(i*2.1)*bW*0.28, by=liqY+0.10*liqH+((i*53)%(liqH*0.8));
+    const r=1.2+((i*13)%4);
+    g.beginPath(); g.arc(bx,by,r,0,Math.PI*2);
+    g.fillStyle="rgba(255,250,170,"+(0.34-((i*7)%5)/18).toFixed(2)+")"; g.fill();
+  }
+  g.globalCompositeOperation="source-over";
+  g.restore();
+
+  // meniscus: the brightest line in the frame
+  g.save(); g.globalCompositeOperation="lighter";
+  g.strokeStyle="rgba(230,211,21,0.85)"; g.lineWidth=3;
+  g.beginPath(); g.moveTo(bL+3,liqY); g.lineTo(bR-3,liqY); g.stroke();
+  g.strokeStyle="rgba(255,250,160,0.55)"; g.lineWidth=1;
+  g.beginPath(); g.moveTo(bL+3,liqY-1.6); g.lineTo(bR-3,liqY-1.6); g.stroke();
+  g.restore();
+
+  // ---- the falling drop, still above the surface, with a violet-lit trail
+  const dY=liqY-0.085*H;
+  g.save(); g.globalCompositeOperation="lighter";
+  const tr=g.createLinearGradient(cx,dY-70,cx,dY);
+  tr.addColorStop(0,"rgba(230,211,21,0)"); tr.addColorStop(1,"rgba(230,211,21,0.45)");
+  g.strokeStyle=tr; g.lineWidth=2; g.beginPath(); g.moveTo(cx,dY-70); g.lineTo(cx,dY-6); g.stroke();
+  let dg=g.createRadialGradient(cx,dY,1,cx,dY,18);
+  dg.addColorStop(0,"rgba(255,252,190,0.95)"); dg.addColorStop(0.4,"rgba(230,211,21,0.6)");
+  dg.addColorStop(1,"rgba(230,211,21,0)");
+  g.fillStyle=dg; g.beginPath(); g.arc(cx,dY,18,0,Math.PI*2); g.fill();
+  g.fillStyle="#FFF7A8"; g.beginPath(); g.ellipse(cx,dY,4,6,0,0,Math.PI*2); g.fill();
+  g.restore();
+
+  // ---- glass edges: lavender rim, stronger on the light side
+  g.save();
+  bodyPath(); g.strokeStyle="rgba(77,66,125,0.75)"; g.lineWidth=2.2; g.stroke();
+  g.strokeStyle="rgba(100,91,118,0.85)"; g.lineWidth=4;
+  g.beginPath(); g.moveTo(bL+2,bTop+30); g.lineTo(bL+2,bBot-18); g.stroke();
+  g.strokeStyle="rgba(100,91,118,0.45)"; g.lineWidth=2.4;
+  g.beginPath(); g.moveTo(bR-2,bTop+30); g.lineTo(bR-2,bBot-18); g.stroke();
+  // vertical specular strips on the glass
+  g.strokeStyle="rgba(160,150,190,0.16)"; g.lineWidth=9;
+  g.beginPath(); g.moveTo(bL+bW*0.18,bTop+40); g.lineTo(bL+bW*0.18,bBot-30); g.stroke();
+  g.strokeStyle="rgba(160,150,190,0.10)"; g.lineWidth=4;
+  g.beginPath(); g.moveTo(bL+bW*0.30,bTop+46); g.lineTo(bL+bW*0.30,bBot-40); g.stroke();
+  // the lip catches the UV
+  g.strokeStyle="rgba(108,92,224,0.55)"; g.lineWidth=3;
+  g.beginPath(); g.ellipse(cx,bTop+14,bW/2-14,10,0,0,Math.PI*2); g.stroke();
+  g.restore();
+
+  // ---- vignette: the lab falls away at the edges
+  const vg=g.createRadialGradient(cx,H*0.45,H*0.20,cx,H*0.45,W*0.72);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.72)");
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
+
 
 /* ---------- #126 lab-neon (from the chemistry double-helix reel) ---------- */
 function drawLabNeon(cv){
