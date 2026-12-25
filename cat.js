@@ -14,7 +14,16 @@
   var Z = 2147482000;
   var reduce = false;
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  if (window.innerWidth < 300) return;
+  /* desktop only: a cat chasing a finger on a phone is a nuisance, so it never mounts there */
+  function enabled() {
+    if (d.force === '1') return true;
+    try {
+      if (!matchMedia('(pointer: fine)').matches) return false;
+      if (innerWidth < 768) return false;
+    } catch (e) { return false; }
+    return true;
+  }
+  if (!enabled()) { window.__kitty = { el: null, disabled: true, enabled: enabled }; return; }
 
   var cv = document.createElement('canvas');
   var ctx = cv.getContext('2d');
@@ -197,6 +206,7 @@
       ctx.globalAlpha = 1;
     }
   }
+  addEventListener('resize', function () { cv.style.display = enabled() ? '' : 'none'; }, { passive: true });
   requestAnimationFrame(step);
-  window.__kitty = { el: cv, version: '1.0' };
+  window.__kitty = { el: cv, version: '1.1', enabled: enabled };
 })();
