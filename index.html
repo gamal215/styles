@@ -7428,9 +7428,11 @@ function drawVastGrey(cv){
   // far ridge
   g.fillStyle="#767C86";
   g.beginPath();g.moveTo(0,H*0.60);
-  const fr=[[0.06,0.50],[0.13,0.545],[0.20,0.47],[0.27,0.53],[0.35,0.485],[0.44,0.535],[0.52,0.49],[0.60,0.545],[0.68,0.50],[0.76,0.55],[0.84,0.505],[0.92,0.545],[1,0.50]];
+  const fr=[[0.03,0.545],[0.07,0.512],[0.11,0.535],[0.16,0.495],[0.19,0.518],[0.24,0.505],[0.29,0.541],[0.33,0.512],[0.38,0.528],[0.43,0.500],[0.47,0.522],[0.52,0.508],[0.57,0.538],[0.61,0.514],[0.66,0.532],[0.71,0.503],[0.75,0.524],[0.80,0.512],[0.85,0.539],[0.90,0.516],[0.95,0.531],[1,0.512]];
   fr.forEach(p=>g.lineTo(W*p[0],H*p[1]));
   g.lineTo(W,H*0.62);g.lineTo(0,H*0.62);g.closePath();g.fill();
+  // haze over the far ridge so it sits back
+  g.fillStyle="rgba(198,195,193,.45)";g.fillRect(0,H*0.44,W,H*0.18);
   // fog band across the horizon
   const fog=g.createLinearGradient(0,H*0.44,0,H*0.66);
   fog.addColorStop(0,"rgba(214,214,216,0)");fog.addColorStop(.55,"rgba(214,214,216,.55)");fog.addColorStop(1,"rgba(214,214,216,.25)");
@@ -7451,22 +7453,28 @@ function drawVastGrey(cv){
     g.beginPath();g.moveTo(W*c[0],H*c[1]);g.quadraticCurveTo(W*((c[0]+c[2])/2),H*(c[1]+0.02),W*c[2],H*c[3]);g.stroke();
   });
   // black basalt pillars, centre, taller than the horizon
-  function pillar(x,w,hh,tilt){
+  function pillar(x,w,topY,tilt){
+    const baseY=H*0.685;
     g.fillStyle="#14181D";
     g.beginPath();
-    g.moveTo(x-w/2,H*0.70);
-    g.lineTo(x-w*0.30-tilt,H*0.28);
-    g.lineTo(x-w*0.10,H*0.235);
-    g.lineTo(x+w*0.12-tilt*0.4,H*0.30);
-    g.lineTo(x+w/2,H*0.70);
+    g.moveTo(x-w*0.55,baseY);
+    g.lineTo(x-w*0.40,baseY-(baseY-topY)*0.55);
+    g.lineTo(x-w*0.30-tilt,topY+H*0.03);
+    g.lineTo(x-w*0.12-tilt,topY);
+    g.lineTo(x+w*0.10-tilt*0.5,topY+H*0.045);
+    g.lineTo(x+w*0.26,baseY-(baseY-topY)*0.50);
+    g.lineTo(x+w*0.50,baseY);
     g.closePath();g.fill();
     // rim light on the left edge
-    g.strokeStyle="rgba(200,200,206,.45)";g.lineWidth=1.6;
-    g.beginPath();g.moveTo(x-w/2,H*0.70);g.lineTo(x-w*0.30-tilt,H*0.28);g.stroke();
+    g.strokeStyle="rgba(205,205,212,.42)";g.lineWidth=1.4;
+    g.beginPath();g.moveTo(x-w*0.55,baseY);g.lineTo(x-w*0.30-tilt,topY+H*0.03);g.stroke();
+    // darker foot shadow
+    g.fillStyle="rgba(20,24,29,.35)";
+    g.beginPath();g.ellipse(x,baseY+3,w*0.75,H*0.012,0,0,6.3);g.fill();
   }
-  pillar(W*0.50,W*0.075,H*0.4,3);
-  pillar(W*0.545,W*0.045,H*0.3,-2);
-  pillar(W*0.455,W*0.032,H*0.24,2);
+  pillar(W*0.505,W*0.085,H*0.245,2);
+  pillar(W*0.560,W*0.052,H*0.335,-2);
+  pillar(W*0.462,W*0.040,H*0.385,1);
   // scattered rocks
   g.fillStyle="#2A303A";
   [[0.22,0.845,10,5],[0.28,0.86,7,4],[0.63,0.83,12,6],[0.70,0.88,8,4],[0.83,0.80,9,5],[0.13,0.90,14,6],[0.40,0.93,11,5]].forEach(r=>{
@@ -7525,7 +7533,7 @@ function drawCatCursor(cv){
   // stage
   const sx=W*0.10,sy=H*0.17,sw=W*0.56,sh=H*0.50;
   g.fillStyle="#F1F1EF";g.fillRect(sx,sy,sw,sh);
-  g.strokeStyle="#DADAD8";g.lineWidth=1;g.strokeRect(sx,sy,sw,sh);
+  g.strokeStyle="#CFCFCD";g.lineWidth=1.4;g.strokeRect(sx,sy,sw,sh);
   // drop zone, dashed
   g.strokeStyle="#BFBFBD";g.setLineDash([6,5]);g.lineWidth=1.4;
   g.strokeRect(sx+sw*0.06,sy+sh*0.14,sw*0.30,sh*0.42);g.setLineDash([]);
@@ -7535,7 +7543,7 @@ function drawCatCursor(cv){
   g.fillStyle="#959595";for(let i=0;i<3;i++)g.fillRect(sx+sw*0.12,sy+sh*0.24+i*8,sw*0.09,2);
   g.fillStyle="#5AA7FF";g.fillRect(sx+sw*0.09,sy+sh*0.48,sw*0.16,6);
   // the cat: black sticker silhouette, yellow eyes, sitting
-  const cx=sx+sw*0.63, cy=sy+sh*0.70, r=sh*0.20;
+  const cx=sx+sw*0.63, cy=sy+sh*0.72, r=sh*0.245;
   g.fillStyle="rgba(0,0,0,.10)";
   g.beginPath();g.ellipse(cx,cy+r*0.92,r*1.15,r*0.20,0,0,6.3);g.fill();
   g.save();
@@ -7882,5 +7890,6 @@ function drawGameGround(cv,opt){
 
 <!-- © notice -->
 <div id="copyright" style="text-align:center;font:11px/1.6 system-ui,-apple-system,sans-serif;color:#6b6257;padding:10px 8px 14px"><span dir="ltr" style="unicode-bidi:isolate;display:inline-flex;gap:.32em">©<span>جمال أيمن</span><span>2026</span></span></div>
+<script src="cat.js" defer></script>
 </body>
 </html>
