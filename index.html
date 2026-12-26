@@ -7936,7 +7936,7 @@ STYLES.forEach(s=>{
 
 UI.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||"v0");
-  const h=document.createElement("h2");h.textContent=s.name;
+  const h=document.createElement("h2");h.textContent=s.name;if(s.star){const bd=document.createElement("span");bd.textContent="★ مميز";bd.style.cssText="font-size:10px;color:#D3FD37;border:1px solid #3a3a22;border-radius:99px;padding:1px 7px;margin-inline-start:8px;vertical-align:middle";h.appendChild(bd);}
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
   const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
   const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;cv.style.imageRendering="auto";
