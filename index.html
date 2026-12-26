@@ -7925,23 +7925,23 @@ const NEW_SHELL={ "cozy-melancholy":1, "ghibli-food-asmr":1, "anan-dusk":1, "aur
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,shell:(NEW_SHELL[x.id]?x.shell:undefined),draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
-  const h=document.createElement("h2");h.textContent=s.name;if(s.star){const bd=document.createElement("span");bd.textContent="\u2605";bd.title="من المميزين";bd.style.cssText="font-size:9px;color:#D3FD37;opacity:.85;margin-inline-start:6px;vertical-align:2px;font-weight:400";h.appendChild(bd);}
+  const h=document.createElement("h2");h.textContent=s.name;
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
   const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
   const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;cv.style.imageRendering="auto";
-  d.appendChild(h);d.appendChild(m);d.appendChild(sd);
+  d.appendChild(h);d.appendChild(m);d.appendChild(sd);if(s.star){const bd=document.createElement("span");bd.textContent="\u2605";bd.title="\u0645\u0646 \u0627\u0644\u0645\u0645\u064a\u0632\u064a\u0646";bd.style.cssText="font-size:9px;color:#D3FD37;opacity:.85;margin-inline-start:6px;vertical-align:2px;font-weight:400";h.appendChild(bd);}if(s.details){const _cell=d,_det=s.details;setTimeout(function(){if(_cell.querySelector("details"))return;const cv=_cell.querySelector("canvas");const dt=document.createElement("details");dt.style.cssText="padding:0 14px 10px";const sm=document.createElement("summary");sm.textContent="\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u2014 \u0627\u0644\u0628\u0627\u0644\u0650\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062f";sm.style.cssText="cursor:pointer;color:#D3FD37;font-size:10.5px;padding:2px 0 4px";const dv=document.createElement("div");dv.textContent=_det;dv.style.cssText="font-size:11px;line-height:1.75;color:#8b8b96;white-space:pre-line;border-top:1px solid #2E2D2C;padding-top:8px";dt.appendChild(sm);dt.appendChild(dv);if(cv){_cell.insertBefore(dt,cv);}else{_cell.appendChild(dt);}},0);}
   if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
-  if(s.details){const dt=document.createElement("details");dt.style.cssText="padding:0 14px 10px";const sm=document.createElement("summary");sm.textContent="التفاصيل — البالِت والقواعد";sm.style.cssText="cursor:pointer;color:#D3FD37;font-size:10.5px;padding:2px 0 4px;list-style:none";const dv=document.createElement("div");dv.textContent=s.details;dv.style.cssText="font-size:11px;line-height:1.75;color:#8b8b96;white-space:pre-line;border-top:1px solid #2E2D2C;padding-top:8px";dt.appendChild(sm);dt.appendChild(dv);d.appendChild(dt);}d.appendChild(cv);grid.appendChild(d);
+  d.appendChild(cv);grid.appendChild(d);
   try{const ctx0=cv.getContext("2d");ctx0.setTransform(2,0,0,2,0,0);s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
 });
 
 UI.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||"v0");
-  const h=document.createElement("h2");h.textContent=s.name;if(s.star){const bd=document.createElement("span");bd.textContent="★ مميز";bd.style.cssText="font-size:10px;color:#D3FD37;border:1px solid #3a3a22;border-radius:99px;padding:1px 7px;margin-inline-start:8px;vertical-align:middle";h.appendChild(bd);}
+  const h=document.createElement("h2");h.textContent=s.name;
   const m=document.createElement("div");m.className="meta";m.textContent=s.meta;
   const sd=document.createElement("div");sd.className="src";sd.textContent=s.src||"";
   const cv=document.createElement("canvas");cv.width=W*2;cv.height=H*2;cv.style.imageRendering="auto";
-  d.appendChild(h);d.appendChild(m);d.appendChild(sd);
+  d.appendChild(h);d.appendChild(m);d.appendChild(sd);if(s.star){const bd=document.createElement("span");bd.textContent="\u2605";bd.title="\u0645\u0646 \u0627\u0644\u0645\u0645\u064a\u0632\u064a\u0646";bd.style.cssText="font-size:9px;color:#D3FD37;opacity:.85;margin-inline-start:6px;vertical-align:2px;font-weight:400";h.appendChild(bd);}if(s.details){const _cell=d,_det=s.details;setTimeout(function(){if(_cell.querySelector("details"))return;const cv=_cell.querySelector("canvas");const dt=document.createElement("details");dt.style.cssText="padding:0 14px 10px";const sm=document.createElement("summary");sm.textContent="\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u2014 \u0627\u0644\u0628\u0627\u0644\u0650\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0639\u062f";sm.style.cssText="cursor:pointer;color:#D3FD37;font-size:10.5px;padding:2px 0 4px";const dv=document.createElement("div");dv.textContent=_det;dv.style.cssText="font-size:11px;line-height:1.75;color:#8b8b96;white-space:pre-line;border-top:1px solid #2E2D2C;padding-top:8px";dt.appendChild(sm);dt.appendChild(dv);if(cv){_cell.insertBefore(dt,cv);}else{_cell.appendChild(dt);}},0);}
   if(s.sw){const sw=document.createElement("div");sw.className="sw";s.sw.forEach(c=>{const i=document.createElement("i");i.style.background=c;i.title=c;sw.appendChild(i)});d.appendChild(sw);}
   d.appendChild(cv);document.getElementById("uigrid").appendChild(d);
   try{const ctx0=cv.getContext("2d");ctx0.setTransform(2,0,0,2,0,0);s.draw(cv)}catch(e){console.error("DRAWFAIL "+s.id+": "+e.message)}
@@ -8198,5 +8198,7 @@ function drawGameGround(cv,opt){
 <!-- © notice -->
 <div id="copyright" style="text-align:center;font:11px/1.6 system-ui,-apple-system,sans-serif;color:#6b6257;padding:10px 8px 14px"><span dir="ltr" style="unicode-bidi:isolate;display:inline-flex;gap:.32em">©<span>جمال أيمن</span><span>2026</span></span></div>
 <script src="cat.js" defer></script>
+
+
 </body>
 </html>
