@@ -7347,7 +7347,12 @@ const UI=[
  src:"من ريل Akram diaa (٢٦ ديسمبر ٢٠٢٦) — «خمس تطبيقات»: خلفية داكنة، كروت أيقونات متراكبة، وبادج نيون.",
  meta:"Dark Stack: خلفية بنّي-أسود دافي، عنوان عربي كبير فوق، كروت مدوّرة متراكبة في النص، وبادج واحد بإطار نيون. البالِت مقيس بـPIL: ⁦#000000⁩، ⁦#0A0504⁩، ⁦#100706⁩، ⁦#160B08⁩، ⁦#1D0E0A⁩، ⁦#291510⁩، ⁦#2B1611⁩، كريمي ⁦#E6E7C8⁩، وردة مغبّرة ⁦#7D5654⁩، أحمر النيون ⁦#993E3A⁩. قواعد: الخلفية مش رمادية — بنّي محروق؛ الكروت متراكبة بميل ٦–١٠ درجات وكل واحدة أعلى من اللي قبلها؛ الأيقونة على كارت ساطع عشان تنفصل؛ بادج واحد بس؛ مفيش ظل ناعم كبير.",
  sw:["#000000","#0A0504","#100706","#1D0E0A","#291510","#2B1611","#E6E7C8","#993E3A"],
- draw:drawDarkStack},
+ draw:drawDarkStack}, {id:"ugc-whitecard",name:"UGC + كارت أبيض (Talking-Head Card) ⁦#134⁩",
+ src:"من ريل Ahmed Murad (٢٦ ديسمبر ٢٠٢٦، وصله جيمي على تيليجرام) — سيلفي من العربية + كارت أبيض بعنوان «ادرس الماجستير وتخرّج بثلاث شهادات». نفس عيلة ريلَي المنح في #132، بس الصيغة هنا UGC مش بوستر.",
+ meta:"UGC + كارت أبيض: فيديو رأسي بكاميرا سيلفي في مكان حقيقي (عربية، أوضة، شارع)، وكارت أبيض مدوّر في التلت العلوي فيه نقطة حمراء وسطرين عرب عريضين، وفوقه صورتين مربّعتين (مبنى الجامعة + كارت اللوجو)، وكابشن صغير تحت. البالِت مقيس بـPIL: كارت أبيض ⁦#FAF7FA⁩/⁦#EFECEF⁩، نص ⁦#111827⁩، كحلي اللوجو ⁦#05193B⁩، ماجنتا ⁦#532844⁩، رمادي داخل العربية ⁦#B5B9BA⁩ و⁦#7C909F⁩ و⁦#56626C⁩، برقوقي ⁦#453A40⁩، بشرة ⁦#D3B59A⁩/⁦#C09986⁩. قواعد: الكارت أبيض نقي بلا تدرّج وبلا ظل كبير؛ نقطة حمراء واحدة بس؛ صورتين مربّعتين بالظبط؛ الكادر كله من إيد حد مش من ترايبود؛ مفيش موشن جرافيك ولا انتقالات.",
+ sw:["#FAF7FA","#EFECEF","#111827","#05193B","#532844","#B5B9BA","#56626C","#D3B59A"],
+ draw:drawUgcWhiteCard},
+
 ];
 
 function drawOppPoster(cv){
@@ -7405,6 +7410,43 @@ function drawDarkStack(cv){
   g.beginPath(); g.moveTo(px+r2,py); g.arcTo(px+pw,py,px+pw,py+ph,r2); g.arcTo(px+pw,py+ph,px,py+ph,r2);
   g.arcTo(px,py+ph,px,py,r2); g.arcTo(px,py,px+pw,py,r2); g.closePath(); g.stroke();
   g.shadowBlur=0; g.fillStyle="#E6E7C8"; g.globalAlpha=0.9; g.fillRect(px+26,py+13,pw-52,6); g.globalAlpha=1; g.restore();
+}
+function drawUgcWhiteCard(cv){
+  const g=cv.getContext("2d"), W=560, H=330;
+  // car interior background (soft grey-beige, out of focus)
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#7C909F"); bg.addColorStop(0.45,"#B5B9BA"); bg.addColorStop(1,"#56626C");
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.globalAlpha=0.35; g.fillStyle="#453A40";
+  g.fillRect(0,H*0.55,W,H*0.45); g.globalAlpha=1;
+  // window sliver
+  g.fillStyle="#D0D8DD"; g.globalAlpha=0.5; g.fillRect(W*0.04,H*0.10,W*0.14,H*0.30); g.globalAlpha=1;
+  // two square thumbnails
+  const tw=64, ty=34, tx1=W*0.5-72, tx2=W*0.5+8;
+  g.fillStyle="#AB9D96"; g.fillRect(tx1,ty,tw,tw);
+  g.fillStyle="#CEC6BF"; g.fillRect(tx1+8,ty+10,tw-16,42);
+  g.fillStyle="#05193B"; g.fillRect(tx2,ty,tw,tw);
+  g.fillStyle="#532844"; g.fillRect(tx2,ty+tw*0.62,tw,tw*0.38);
+  g.fillStyle="#FAF7FA"; g.fillRect(tx2+10,ty+18,tw-20,6);
+  g.fillRect(tx2+16,ty+30,tw-32,4);
+  // white card
+  const cw=W*0.62, ch=74, cx=(W-cw)/2, cy=ty+tw+10;
+  g.fillStyle="#FAF7FA"; g.fillRect(cx,cy,cw,ch);
+  g.fillStyle="#EFECEF"; g.fillRect(cx,cy+ch-3,cw,3);
+  // red dot
+  g.fillStyle="#D22B2B"; g.beginPath(); g.arc(cx+cw-16,cy+20,4,0,7); g.fill();
+  // two bold text lines
+  g.fillStyle="#111827"; g.fillRect(cx+18,cy+22,cw*0.62,10); g.fillRect(cx+34,cy+42,cw*0.52,9);
+  // talking-head silhouette
+  const hx=W*0.5, hy=H*0.80;
+  g.fillStyle="#E8E6E3"; g.beginPath();
+  g.moveTo(hx-96,hy+90); g.lineTo(hx-64,hy+8); g.lineTo(hx+64,hy+8); g.lineTo(hx+96,hy+90); g.closePath(); g.fill();
+  g.fillStyle="#D3B59A"; g.beginPath(); g.ellipse(hx,hy-18,34,42,0,0,7); g.fill();
+  g.fillStyle="#5B3E3B"; g.beginPath(); g.ellipse(hx,hy-44,36,20,0,Math.PI,0); g.fill();
+  g.fillStyle="#C09986"; g.globalAlpha=0.6; g.beginPath(); g.ellipse(hx,hy-4,22,14,0,0,7); g.fill(); g.globalAlpha=1;
+  // caption bars bottom
+  g.fillStyle="#FAF7FA"; g.globalAlpha=0.85;
+  g.fillRect(W*0.30,H-30,W*0.40,5); g.fillRect(W*0.36,H-20,W*0.28,4); g.globalAlpha=1;
 }
 function drawDuskKeyArt(cv){
   const g=cv.getContext("2d"), W=560, H=330;
