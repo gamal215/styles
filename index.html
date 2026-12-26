@@ -7338,8 +7338,74 @@ const UI=[
  meta:"ستايل ورقي دافي: شمس واطية، ظلال طويلة، ومفيش أي خط أسود — من فيلم «مشوار» (A Day Out).",
  details:"البالِت مقيس بـPIL من كادرات الفيلم الأربعة: ورق كريمي ⁦#F6E6CB⁩/⁦#E0D5C1⁩، شمس ⁦#F9E3B8⁩، خوخي دافي ⁦#D29C6A⁩، تراكوتا ⁦#AB7248⁩ و⁦#9F5733⁩، أزرق مغبّر ⁦#70757D⁩ (مضاء ⁦#8B8C96⁩)، أخضر مريمي ⁦#9E9F92⁩، أخضر غامق ⁦#3F4332⁩، بني غامق ⁦#3F2D25⁩/⁦#543A2D⁩، رمّان ⁦#925036⁩، برتقان ⁦#BF6E34⁩، تين ⁦#714832⁩، أرضية ⁦#847262⁩، ونص الكارت تراكوتا ⁦#8C482E⁩.\n\nقواعد الرسم: فرشاة أويل/أكواريل هجين بملمس ورق؛ ممنوع أي خط أسود — الشكل بيتعرّف من الضوء والظل بس؛ شمس طبيعية واطية وظلال طويلة وbacklight قوي وقت الغروب؛ كاميرا على مستوى العين، ثابتة أو دفع بطيء ٢–٣٪؛ نسب شبه واقعية بس مدوّرة وناعمة من غير تفاصيل زيادة؛ حركة: لفتات صغيرة وحركة ثانوية في الهدوم والشعر.",
  sw:["#F6E6CB","#F9E3B8","#D29C6A","#AB7248","#9F5733","#70757D","#9E9F92","#3F4332","#3F2D25","#8C482E"],
- draw:drawMeshwar},];
+ draw:drawMeshwar}, {id:"opp-poster",name:"بوستر فرصة (Opportunity Poster) ⁦#132⁩",
+ src:"من ريلين لجيمي (٢٦ ديسمبر ٢٠٢٦): Quick خدمات — منحة تميم ٢٠٢٧، وAkadeemy — منحة AUC. الاتنين بنفس النظام: صورة دافية + بار عنوان غامق + جملة واحدة.",
+ meta:"بوستر فرصة: صورة معمارية دافية جوّه إطار قوس، سيلويت شخص صغير في نص الفتحة، وبار عنوان غامق فوق أو تحت بكلمة واحدة كبيرة. البالِت مقيس بـPIL من كادرات الريل: رمل ⁦#D7BAA7⁩، كريمي ⁦#E3D2C6⁩ و⁦#ECEBE6⁩، جصّ ⁦#CDAC95⁩، ظل بنّي ⁦#BB9E8B⁩، طوب ⁦#70493E⁩ و⁦#5C3A30⁩، بار العنوان ⁦#25171C⁩ و⁦#12070E⁩. قواعد: القوس هو الإطار — مفيش عناصر برّاه؛ الشخص سيلويت صغير في نص الفتحة؛ البار بنّي-أسود غامق مش أسود صريح؛ سطر واحد بس في البار؛ مفيش لوجو ولا أيقونات.",
+ sw:["#ECEBE6","#E3D2C6","#D7BAA7","#CDAC95","#BB9E8B","#70493E","#5C3A30","#25171C"],
+ draw:drawOppPoster},
+ {id:"dark-stack",name:"كروت متراكبة داكنة (Dark Stack) ⁦#133⁩",
+ src:"من ريل Akram diaa (٢٦ ديسمبر ٢٠٢٦) — «خمس تطبيقات»: خلفية داكنة، كروت أيقونات متراكبة، وبادج نيون.",
+ meta:"Dark Stack: خلفية بنّي-أسود دافي، عنوان عربي كبير فوق، كروت مدوّرة متراكبة في النص، وبادج واحد بإطار نيون. البالِت مقيس بـPIL: ⁦#000000⁩، ⁦#0A0504⁩، ⁦#100706⁩، ⁦#160B08⁩، ⁦#1D0E0A⁩، ⁦#291510⁩، ⁦#2B1611⁩، كريمي ⁦#E6E7C8⁩، وردة مغبّرة ⁦#7D5654⁩، أحمر النيون ⁦#993E3A⁩. قواعد: الخلفية مش رمادية — بنّي محروق؛ الكروت متراكبة بميل ٦–١٠ درجات وكل واحدة أعلى من اللي قبلها؛ الأيقونة على كارت ساطع عشان تنفصل؛ بادج واحد بس؛ مفيش ظل ناعم كبير.",
+ sw:["#000000","#0A0504","#100706","#1D0E0A","#291510","#2B1611","#E6E7C8","#993E3A"],
+ draw:drawDarkStack},
+];
 
+function drawOppPoster(cv){
+  const g=cv.getContext("2d"), W=560, H=330;
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,"#E3D2C6"); bg.addColorStop(0.55,"#D7BAA7"); bg.addColorStop(1,"#CDAC95");
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  const ax=150, aw=260, ay=54;
+  const inner=g.createLinearGradient(0,ay,0,H);
+  inner.addColorStop(0,"#ECEBE6"); inner.addColorStop(0.6,"#E6DCCF"); inner.addColorStop(1,"#BB9E8B");
+  g.fillStyle=inner;
+  g.beginPath(); g.moveTo(ax,H); g.lineTo(ax,ay+aw/2);
+  g.arc(ax+aw/2,ay+aw/2,aw/2,Math.PI,0); g.lineTo(ax+aw,H); g.closePath(); g.fill();
+  g.strokeStyle="#70493E"; g.globalAlpha=0.35; g.lineWidth=10; g.stroke(); g.globalAlpha=1;
+  g.fillStyle="#5C3A30"; g.globalAlpha=0.22; g.fillRect(ax+40,H-96,aw-80,60); g.globalAlpha=1;
+  g.fillStyle="#2A1D1A";
+  const fx=ax+aw/2-9, fy=H-118;
+  g.beginPath(); g.arc(fx+9,fy,7,0,7); g.fill();
+  g.fillRect(fx,fy+6,18,34); g.fillRect(fx+2,fy+40,6,26); g.fillRect(fx+11,fy+40,6,26);
+  g.fillStyle="#25171C"; g.fillRect(0,238,W,44);
+  g.fillStyle="#ECEBE6"; g.fillRect(W*0.30,254,W*0.40,7);
+  g.globalAlpha=0.55; g.fillRect(W*0.36,267,W*0.28,5); g.globalAlpha=1;
+  g.fillStyle="#12070E"; g.fillRect(0,H-26,W,26);
+  g.fillStyle="#D7BAA7"; g.globalAlpha=0.7; g.fillRect(W*0.06,H-17,W*0.34,5); g.globalAlpha=1;
+  for(let i=0;i<520;i++){ g.fillStyle=Math.random()<0.5?"rgba(0,0,0,0.05)":"rgba(255,255,255,0.05)";
+    g.fillRect(Math.random()*W,Math.random()*H,1,1); }
+}
+
+function drawDarkStack(cv){
+  const g=cv.getContext("2d"), W=560, H=330;
+  const bg=g.createRadialGradient(W*0.5,H*0.45,30,W*0.5,H*0.5,H*0.95);
+  bg.addColorStop(0,"#2B1611"); bg.addColorStop(0.45,"#1D0E0A"); bg.addColorStop(0.8,"#0A0504"); bg.addColorStop(1,"#000000");
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.fillStyle="#7D5654"; g.globalAlpha=0.85;
+  g.fillRect(W*0.30,26,W*0.12,4); g.fillRect(W*0.44,26,W*0.10,4); g.fillRect(W*0.56,26,W*0.12,4); g.globalAlpha=1;
+  g.fillStyle="#E6E7C8"; g.fillRect(W*0.22,44,W*0.56,13); g.fillRect(W*0.30,66,W*0.40,10);
+  const cols=["#F2F0E6","#C8D94B","#6E4BD1","#F2C14E","#8FB3E0"];
+  const glyph=["#6E4BD1","#1B1B1B","#F2F0E6","#1B1B1B","#F2F0E6"];
+  const cx=W*0.5, cy=H*0.60;
+  for(let i=0;i<5;i++){
+    const a=(-24+i*12)*Math.PI/180, dx=(i-2)*44, dy=Math.abs(i-2)*7;
+    g.save(); g.translate(cx+dx,cy+dy); g.rotate(a);
+    g.shadowColor="rgba(0,0,0,0.55)"; g.shadowBlur=16; g.shadowOffsetY=6;
+    g.fillStyle=cols[i];
+    const w=86,h=112,r=18;
+    g.beginPath(); g.moveTo(-w/2+r,-h/2); g.arcTo(w/2,-h/2,w/2,h/2,r); g.arcTo(w/2,h/2,-w/2,h/2,r);
+    g.arcTo(-w/2,h/2,-w/2,-h/2,r); g.arcTo(-w/2,-h/2,w/2,-h/2,r); g.closePath(); g.fill();
+    g.shadowColor="transparent"; g.shadowBlur=0; g.shadowOffsetY=0;
+    g.fillStyle=glyph[i]; g.beginPath(); g.arc(0,0,24,0,7); g.fill();
+    g.restore();
+  }
+  const pw=170, ph=34, px=cx-pw/2, py=H-58;
+  g.save(); g.strokeStyle="#993E3A"; g.lineWidth=2.5; g.shadowColor="#993E3A"; g.shadowBlur=14;
+  const r2=ph/2;
+  g.beginPath(); g.moveTo(px+r2,py); g.arcTo(px+pw,py,px+pw,py+ph,r2); g.arcTo(px+pw,py+ph,px,py+ph,r2);
+  g.arcTo(px,py+ph,px,py,r2); g.arcTo(px,py,px+pw,py,r2); g.closePath(); g.stroke();
+  g.shadowBlur=0; g.fillStyle="#E6E7C8"; g.globalAlpha=0.9; g.fillRect(px+26,py+13,pw-52,6); g.globalAlpha=1; g.restore();
+}
 function drawDuskKeyArt(cv){
   const g=cv.getContext("2d"), W=560, H=330;
   const HOR=H*0.62, SUNX=W*0.72, SUNY=HOR-10;
