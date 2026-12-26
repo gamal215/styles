@@ -7371,64 +7371,97 @@ const UI=[
 ];
 
 
+
 function drawSmallGesture(cv){
   const g=cv.getContext("2d"), W=560, H=330;
-  const sky=g.createLinearGradient(0,0,0,H*0.62);
-  sky.addColorStop(0,"#E7D1B2"); sky.addColorStop(0.55,"#E0D1BA"); sky.addColorStop(1,"#C7B297");
-  g.fillStyle=sky; g.fillRect(0,0,W,H);
-  for(let i=0;i<90;i++){
-    const x=Math.random()*W, y=Math.random()*H*0.5;
-    g.fillStyle="rgba(255,248,236,"+(0.04+Math.random()*0.06).toFixed(3)+")";
-    g.beginPath(); g.ellipse(x,y,20+Math.random()*60,3+Math.random()*7,0,0,7); g.fill();
+  const HZ=H*0.62;
+  const P=["#E7D1B2","#E0D1BA","#C7B297","#B1A28B","#867663","#6A572E","#464124","#4A3E26"];
+  const sky=g.createLinearGradient(0,0,0,HZ+10);
+  sky.addColorStop(0,"#EBDCC0"); sky.addColorStop(0.45,"#E7D1B2"); sky.addColorStop(0.82,"#D8C2A3"); sky.addColorStop(1,"#C7B297");
+  g.fillStyle=sky; g.fillRect(0,0,W,HZ+12);
+  for(let i=0;i<300;i++){
+    const y=Math.random()*HZ, w=18+Math.random()*90, h=2+Math.random()*7;
+    const c=P[Math.random()<0.6?1:(Math.random()<0.5?0:2)];
+    g.globalAlpha=0.03+Math.random()*0.07;
+    g.fillStyle=c;
+    g.beginPath(); g.ellipse(Math.random()*W, y, w/2, h/2, 0, 0, 7); g.fill();
   }
-  const hz=H*0.60;
-  const sg=g.createRadialGradient(W*0.56,hz-14,4,W*0.56,hz-14,150);
-  sg.addColorStop(0,"rgba(255,244,220,0.95)"); sg.addColorStop(0.35,"rgba(240,220,180,0.45)"); sg.addColorStop(1,"rgba(240,220,180,0)");
-  g.fillStyle=sg; g.fillRect(0,0,W,H);
-  g.fillStyle="#B1A28B"; g.fillRect(0,hz,W,H*0.10);
-  for(let i=0;i<70;i++){
-    const y=hz+Math.random()*H*0.10, w=6+Math.random()*46;
-    g.fillStyle="rgba(255,240,214,"+(0.10+Math.random()*0.35).toFixed(3)+")";
-    g.fillRect(W*0.56-w/2+(Math.random()-0.5)*40, y, w, 1.6);
+  g.globalAlpha=1;
+  const sx=W*0.57, sy=HZ-16;
+  const glow=g.createRadialGradient(sx,sy,3,sx,sy,150);
+  glow.addColorStop(0,"rgba(255,247,226,0.98)");
+  glow.addColorStop(0.16,"rgba(255,238,205,0.55)");
+  glow.addColorStop(0.5,"rgba(246,225,190,0.22)");
+  glow.addColorStop(1,"rgba(246,225,190,0)");
+  g.fillStyle=glow; g.fillRect(0,0,W,HZ+20);
+  g.fillStyle="#FFF8E9"; g.beginPath(); g.arc(sx,sy,10,0,7); g.fill();
+  g.fillStyle="rgba(255,252,242,0.9)"; g.beginPath(); g.arc(sx,sy,5.5,0,7); g.fill();
+  const sea=g.createLinearGradient(0,HZ,0,HZ+20);
+  sea.addColorStop(0,"#B8AA92"); sea.addColorStop(1,"#9E9080");
+  g.fillStyle=sea; g.fillRect(0,HZ,W,20);
+  for(let i=0;i<110;i++){
+    const y=HZ+1+Math.random()*18, w=4+Math.random()*44;
+    const d=Math.abs((Math.random()-0.5));
+    g.fillStyle="rgba(255,244,220,"+(0.06+Math.random()*0.32).toFixed(3)+")";
+    g.fillRect(sx-w/2+(Math.random()-0.5)*70*d, y, w, 1.4);
   }
-  g.fillStyle="#867663";
-  g.beginPath(); g.moveTo(0,hz+8);
-  g.bezierCurveTo(W*0.2,hz-16,W*0.42,hz+6,W*0.6,hz-6);
-  g.bezierCurveTo(W*0.78,hz-18,W*0.9,hz+4,W,hz-2);
+  g.fillStyle="#A2937B";
+  g.beginPath(); g.moveTo(0,HZ+6);
+  g.bezierCurveTo(W*0.16,HZ-14,W*0.38,HZ+4,W*0.56,HZ-8);
+  g.bezierCurveTo(W*0.74,HZ-20,W*0.9,HZ+2,W,HZ-4);
+  g.lineTo(W,HZ+22); g.lineTo(0,HZ+22); g.closePath(); g.fill();
+  g.fillStyle="#7C6B48";
+  g.beginPath(); g.moveTo(0,HZ+30);
+  g.bezierCurveTo(W*0.18,HZ+4,W*0.34,HZ+30,W*0.53,HZ+15);
+  g.bezierCurveTo(W*0.72,HZ+1,W*0.88,HZ+26,W,HZ+16);
   g.lineTo(W,H); g.lineTo(0,H); g.closePath(); g.fill();
-  g.fillStyle="#6A572E";
-  g.beginPath(); g.moveTo(0,hz+34);
-  g.bezierCurveTo(W*0.18,hz+2,W*0.36,hz+30,W*0.55,hz+16);
-  g.bezierCurveTo(W*0.74,hz+2,W*0.88,hz+28,W,hz+18);
-  g.lineTo(W,H); g.lineTo(0,H); g.closePath(); g.fill();
-  g.strokeStyle="rgba(231,209,178,0.55)"; g.lineWidth=2.4;
-  g.beginPath(); g.moveTo(0,hz+34);
-  g.bezierCurveTo(W*0.18,hz+2,W*0.36,hz+30,W*0.55,hz+16);
-  g.bezierCurveTo(W*0.74,hz+2,W*0.88,hz+28,W,hz+18); g.stroke();
+  g.strokeStyle="rgba(231,209,178,0.75)"; g.lineWidth=2.6;
+  g.beginPath(); g.moveTo(0,HZ+30);
+  g.bezierCurveTo(W*0.18,HZ+4,W*0.34,HZ+30,W*0.53,HZ+15);
+  g.bezierCurveTo(W*0.72,HZ+1,W*0.88,HZ+26,W,HZ+16); g.stroke();
   const fg=g.createLinearGradient(0,H*0.72,0,H);
-  fg.addColorStop(0,"#4A3E26"); fg.addColorStop(1,"#2E2718");
+  fg.addColorStop(0,"#57482C"); fg.addColorStop(0.5,"#4A3E26"); fg.addColorStop(1,"#2F2718");
   g.fillStyle=fg;
-  g.beginPath(); g.moveTo(0,H*0.78);
-  g.bezierCurveTo(W*0.3,H*0.66,W*0.66,H*0.92,W,H*0.74);
+  g.beginPath(); g.moveTo(0,H*0.84);
+  g.bezierCurveTo(W*0.26,H*0.70,W*0.6,H*0.95,W,H*0.78);
   g.lineTo(W,H); g.lineTo(0,H); g.closePath(); g.fill();
-  for(let i=0;i<260;i++){
-    const x=Math.random()*W, y=H*0.62+Math.random()*H*0.38;
-    g.strokeStyle="rgba("+(70+Math.random()*60|0)+","+(64+Math.random()*50|0)+","+(38+Math.random()*30|0)+",0.35)";
-    g.lineWidth=1.4; g.beginPath(); g.moveTo(x,y); g.lineTo(x+(Math.random()-0.5)*3, y-2-Math.random()*6); g.stroke();
+  g.strokeStyle="rgba(199,178,151,0.5)"; g.lineWidth=2;
+  g.beginPath(); g.moveTo(0,H*0.84);
+  g.bezierCurveTo(W*0.26,H*0.70,W*0.6,H*0.95,W,H*0.78); g.stroke();
+  for(let i=0;i<620;i++){
+    const x=Math.random()*W, y=HZ+14+Math.random()*(H-HZ-14);
+    const deep=(y-HZ)/(H-HZ);
+    const col=deep<0.35?"rgba(106,87,46,0.55)":(deep<0.7?"rgba(70,65,36,0.55)":"rgba(58,49,28,0.6)");
+    g.strokeStyle=col; g.lineWidth=1+Math.random()*1.2;
+    const len=2+Math.random()*7;
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+(Math.random()-0.5)*4, y-len); g.stroke();
   }
-  const bx=W*0.52, by=hz+22;
-  g.fillStyle="#867663"; g.beginPath(); g.ellipse(bx,by-7,3.4,7,0,0,7); g.fill();
-  g.fillStyle="#E0D1BA"; g.beginPath(); g.arc(bx,by-15,2.6,0,7); g.fill();
-  g.fillStyle="#E7D1B2"; g.beginPath(); g.moveTo(bx+6,by); g.lineTo(bx+4.2,by-11); g.lineTo(bx+8,by-11); g.lineTo(bx+10.4,by); g.closePath(); g.fill();
-  g.fillStyle="#E0D1BA"; g.beginPath(); g.arc(bx+7,by-14,2.4,0,7); g.fill();
-  g.fillStyle="rgba(40,32,18,0.35)"; g.beginPath(); g.ellipse(bx+3,by+1,11,2.2,0,0,7); g.fill();
-  for(let i=0;i<520;i++){
-    const x=Math.random()*W, y=Math.random()*H, r=1+Math.random()*3.4;
-    g.fillStyle="rgba("+(200+Math.random()*55|0)+","+(180+Math.random()*50|0)+","+(150+Math.random()*50|0)+","+(0.02+Math.random()*0.05).toFixed(3)+")";
+  const bx=W*0.505, by=HZ+22;
+  g.fillStyle="rgba(40,32,18,0.38)";
+  g.beginPath(); g.ellipse(bx+5,by+1.5,17,3,0,0,7); g.fill();
+  g.fillStyle="#6E6455";
+  g.beginPath(); g.moveTo(bx-6,by); g.lineTo(bx-4.6,by-17); g.lineTo(bx+4.2,by-17); g.lineTo(bx+6,by); g.closePath(); g.fill();
+  g.fillStyle="#C7B297"; g.beginPath(); g.arc(bx-0.4,by-20.5,3.4,0,7); g.fill();
+  g.fillStyle="#4A3E26"; g.beginPath(); g.arc(bx-0.4,by-22.6,3.3,Math.PI,0); g.fill();
+  g.fillStyle="#E7D1B2";
+  g.beginPath(); g.moveTo(bx+9,by); g.lineTo(bx+7.2,by-15); g.lineTo(bx+13.4,by-15); g.lineTo(bx+15,by); g.closePath(); g.fill();
+  g.fillStyle="#E0D1BA"; g.beginPath(); g.arc(bx+10.4,by-18,3.1,0,7); g.fill();
+  g.fillStyle="#464124"; g.beginPath(); g.arc(bx+10.4,by-19.6,3.2,Math.PI,0); g.fill();
+  g.strokeStyle="rgba(255,244,222,0.7)"; g.lineWidth=1.1;
+  g.beginPath(); g.moveTo(bx+6,by-1); g.lineTo(bx+4.2,by-17); g.stroke();
+  g.beginPath(); g.moveTo(bx+15,by-1); g.lineTo(bx+13.4,by-15); g.stroke();
+  for(let i=0;i<26;i++){
+    const x=Math.random()*W, y=H*0.9+Math.random()*H*0.1;
+    g.strokeStyle="rgba(40,34,20,0.55)"; g.lineWidth=1.6;
+    g.beginPath(); g.moveTo(x,y); g.lineTo(x+(Math.random()-0.5)*5, y-6-Math.random()*10); g.stroke();
+  }
+  for(let i=0;i<700;i++){
+    const x=Math.random()*W, y=Math.random()*H, r=0.8+Math.random()*2.6;
+    g.fillStyle="rgba("+(210+Math.random()*45|0)+","+(190+Math.random()*45|0)+","+(160+Math.random()*45|0)+","+(0.015+Math.random()*0.045).toFixed(3)+")";
     g.beginPath(); g.arc(x,y,r,0,7); g.fill();
   }
-  const vg=g.createRadialGradient(W/2,H*0.5,H*0.32,W/2,H*0.5,H*0.95);
-  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(46,39,24,0.35)");
+  const vg=g.createRadialGradient(W/2,H*0.52,H*0.30,W/2,H*0.52,H*0.98);
+  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(43,36,22,0.42)");
   g.fillStyle=vg; g.fillRect(0,0,W,H);
 }
 function drawOppPoster(cv){
