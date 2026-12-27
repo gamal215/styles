@@ -85,9 +85,9 @@
     x.fillStyle=g; x.fillRect(0,0,256,256);
     return new THREE.CanvasTexture(c);
   }
-  var sun = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, fog:false}));
+  var sun = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:true, blending:THREE.AdditiveBlending, fog:false}));
   sun.scale.set(300,300,1); sun.position.set(-430,70,-1500); scene.add(sun);
-  var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, opacity:0.30, fog:false}));
+  var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:true, blending:THREE.AdditiveBlending, opacity:0.30, fog:false}));
   glow.scale.set(900,900,1); glow.position.set(-430,90,-1550); scene.add(glow);
 
   // ---------- light ----------
@@ -187,7 +187,20 @@
     boats.push(this);
   }
 
-  var wakeMat = new THREE.MeshBasicMaterial({color:0xdff7ff, transparent:true, opacity:0.0, depthWrite:false});
+  function wakeTexture(){
+    var c=document.createElement('canvas'); c.width=64; c.height=128;
+    var x=c.getContext('2d'), g=x.createLinearGradient(0,0,0,128);
+    g.addColorStop(0,'rgba(255,255,255,0.85)');
+    g.addColorStop(0.45,'rgba(255,255,255,0.35)');
+    g.addColorStop(1,'rgba(255,255,255,0)');
+    x.fillStyle=g; x.fillRect(0,0,64,128);
+    var gx=x.createLinearGradient(0,0,64,0);
+    gx.addColorStop(0,'rgba(0,0,0,0)'); gx.addColorStop(0.5,'rgba(0,0,0,1)'); gx.addColorStop(1,'rgba(0,0,0,0)');
+    x.globalCompositeOperation='destination-in'; x.fillStyle=gx; x.fillRect(0,0,64,128);
+    return new THREE.CanvasTexture(c);
+  }
+  var wakeTex = wakeTexture();
+  var wakeMat = new THREE.MeshBasicMaterial({map:wakeTex, color:0xeaffff, transparent:true, opacity:0.0, depthWrite:false});
   function makeWake(){
     var m = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 10), wakeMat.clone());
     m.rotation.x = -Math.PI/2; scene.add(m); return m;
@@ -366,7 +379,7 @@
       b.wake.rotation.z = -b.heading;
       var sp = Math.min(1, Math.abs(b.speed)/40);
       b.wake.scale.set(0.35+sp*0.55, 0.4+sp*0.85, 1);
-      b.wake.material.opacity = 0.02 + sp*0.13;
+      b.wake.material.opacity = 0.06 + sp*0.30;
     }
 
     b.cool -= dt; b.heat = Math.max(0, b.heat - 22*dt);
