@@ -61,13 +61,13 @@
   function skyTexture(){
     var c=document.createElement('canvas'); c.width=8; c.height=256;
     var g=c.getContext('2d').createLinearGradient(0,0,0,256);
-    g.addColorStop(0.00,'#31143a');
-    g.addColorStop(0.30,'#75204e');
-    g.addColorStop(0.48,'#b23350');
-    g.addColorStop(0.62,'#e15a3a');
-    g.addColorStop(0.74,'#f78a2c');
-    g.addColorStop(0.86,'#ffc247');
-    g.addColorStop(1.00,'#fff0b8');
+    g.addColorStop(0.00,'#ffd873');
+    g.addColorStop(0.06,'#ffab48');
+    g.addColorStop(0.12,'#e8593c');
+    g.addColorStop(0.20,'#b02a4f');
+    g.addColorStop(0.30,'#7a1c47');
+    g.addColorStop(0.55,'#541442');
+    g.addColorStop(1.00,'#3a0f38');
     var ctx=c.getContext('2d'); ctx.fillStyle=g; ctx.fillRect(0,0,8,256);
     var t=new THREE.CanvasTexture(c); t.needsUpdate=true; return t;
   }
@@ -122,13 +122,13 @@
   var palmMat = new THREE.MeshStandardMaterial({color:0x2f6b3a, roughness:1, flatShading:true});
   function island(x,z,s){
     var g = new THREE.Group();
-    var base = new THREE.Mesh(new THREE.ConeGeometry(26*s, 14*s, 7), rockMat); base.position.y = 4*s; g.add(base);
-    var cap = new THREE.Mesh(new THREE.CylinderGeometry(24*s, 27*s, 3*s, 7), sandMat); cap.position.y = 10*s; g.add(cap);
+    var base = new THREE.Mesh(new THREE.ConeGeometry(24*s, 30*s, 7), rockMat); base.position.y = 10*s; g.add(base);
+    var cap = new THREE.Mesh(new THREE.CylinderGeometry(20*s, 23*s, 2.5*s, 7), sandMat); cap.position.y = 24*s; g.add(cap);
     for(var i=0;i<4;i++){
       var tr = new THREE.Mesh(new THREE.CylinderGeometry(0.6*s,1.1*s,16*s,5), rockMat);
-      tr.position.set((Math.random()-0.5)*30*s, 17*s, (Math.random()-0.5)*30*s); g.add(tr);
+      tr.position.set((Math.random()-0.5)*26*s, 32*s, (Math.random()-0.5)*26*s); g.add(tr);
       var lv = new THREE.Mesh(new THREE.ConeGeometry(7*s, 5*s, 5), palmMat);
-      lv.position.set(tr.position.x, 25*s, tr.position.z); g.add(lv);
+      lv.position.set(tr.position.x, 41*s, tr.position.z); g.add(lv);
     }
     g.position.set(x, -2, z); scene.add(g); return g;
   }
@@ -177,13 +177,20 @@
     this.heat = 0;
     this.boost = 100;
     this.speed = 0;
-    this.heading = Math.random()*Math.PI*2;
+    this.heading = isPlayer ? Math.PI : Math.random()*Math.PI*2;
     var ang = (i/5)*Math.PI*2;
     var r = isPlayer ? 0 : 320;
     this.pos = new THREE.Vector3(Math.cos(ang)*r, 0, Math.sin(ang)*r - (isPlayer?0:120));
     this.mesh.position.copy(this.pos);
     this.mesh.rotation.y = this.heading;
+    this.wake = makeWake();
     boats.push(this);
+  }
+
+  var wakeMat = new THREE.MeshBasicMaterial({color:0xdff7ff, transparent:true, opacity:0.0, depthWrite:false});
+  function makeWake(){
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 14), wakeMat.clone());
+    m.rotation.x = -Math.PI/2; scene.add(m); return m;
   }
 
   var bullets = [];
@@ -247,7 +254,7 @@
   // ---------- game state ----------
   var player, running=false, score=0, t0=0;
   function reset(){
-    boats.forEach(function(b){ scene.remove(b.mesh); });
+    boats.forEach(function(b){ scene.remove(b.mesh); if(b.wake) scene.remove(b.wake); });
     bullets.forEach(function(x){ scene.remove(x.mesh); });
     boats = []; bullets = []; score = 0; touchSteer = 0; touchFire = false;
     player = new Boat(0, true);
@@ -352,6 +359,15 @@
     var ahead = waveAt(b.mesh.position.x + Math.sin(b.heading)*4, b.mesh.position.z + Math.cos(b.heading)*4, t);
     var side = waveAt(b.mesh.position.x + Math.cos(b.heading)*3, b.mesh.position.z - Math.sin(b.heading)*3, t);
     b.mesh.rotation.set((ahead-wy)*0.18, b.heading, (side-wy)*0.22);
+    if(b.wake){
+      var sx = b.mesh.position.x - Math.sin(b.heading)*11;
+      var sz = b.mesh.position.z - Math.cos(b.heading)*11;
+      b.wake.position.set(sx, waveAt(sx, sz, t)+0.35, sz);
+      b.wake.rotation.z = -b.heading;
+      var sp = Math.min(1, Math.abs(b.speed)/40);
+      b.wake.scale.set(0.5+sp*0.9, 0.6+sp*1.5, 1);
+      b.wake.material.opacity = 0.05 + sp*0.32;
+    }
 
     b.cool -= dt; b.heat = Math.max(0, b.heat - 22*dt);
     if(wantFire && b.cool <= 0 && b.heat < 100){
