@@ -87,12 +87,12 @@
   }
   var sun = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, fog:false}));
   sun.scale.set(300,300,1); sun.position.set(-430,70,-1500); scene.add(sun);
-  var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, opacity:0.45, fog:false}));
+  var glow = new THREE.Sprite(new THREE.SpriteMaterial({map:sunTexture(), transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, opacity:0.30, fog:false}));
   glow.scale.set(900,900,1); glow.position.set(-430,90,-1550); scene.add(glow);
 
   // ---------- light ----------
   scene.add(new THREE.HemisphereLight(0xffc08a, 0x123040, 1.15));
-  var dir = new THREE.DirectionalLight(0xffc38a, 2.0); dir.position.set(-260,150,-460); scene.add(dir);
+  var dir = new THREE.DirectionalLight(0xffc38a, 1.55); dir.position.set(-260,150,-460); scene.add(dir);
   var fill = new THREE.DirectionalLight(0x3f7fd8, 0.5); fill.position.set(320,140,380); scene.add(fill);
   scene.add(new THREE.AmbientLight(0x53284a, 0.6));
 
@@ -100,7 +100,7 @@
   var SEG = 128, SIZE = 2600;
   var seaGeo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
   seaGeo.rotateX(-Math.PI/2);
-  var seaMat = new THREE.MeshStandardMaterial({color:0x147a86, roughness:0.22, metalness:0.45, flatShading:true});
+  var seaMat = new THREE.MeshStandardMaterial({color:0x147a86, roughness:0.46, metalness:0.18, flatShading:true});
   var sea = new THREE.Mesh(seaGeo, seaMat); scene.add(sea);
   var basePos = seaGeo.attributes.position.array.slice(0);
   function waveAt(x,z,t){
@@ -189,7 +189,7 @@
 
   var wakeMat = new THREE.MeshBasicMaterial({color:0xdff7ff, transparent:true, opacity:0.0, depthWrite:false});
   function makeWake(){
-    var m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 14), wakeMat.clone());
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 10), wakeMat.clone());
     m.rotation.x = -Math.PI/2; scene.add(m); return m;
   }
 
@@ -360,13 +360,13 @@
     var side = waveAt(b.mesh.position.x + Math.cos(b.heading)*3, b.mesh.position.z - Math.sin(b.heading)*3, t);
     b.mesh.rotation.set((ahead-wy)*0.18, b.heading, (side-wy)*0.22);
     if(b.wake){
-      var sx = b.mesh.position.x - Math.sin(b.heading)*11;
-      var sz = b.mesh.position.z - Math.cos(b.heading)*11;
+      var sx = b.mesh.position.x - Math.sin(b.heading)*9;
+      var sz = b.mesh.position.z - Math.cos(b.heading)*9;
       b.wake.position.set(sx, waveAt(sx, sz, t)+0.35, sz);
       b.wake.rotation.z = -b.heading;
       var sp = Math.min(1, Math.abs(b.speed)/40);
-      b.wake.scale.set(0.5+sp*0.9, 0.6+sp*1.5, 1);
-      b.wake.material.opacity = 0.05 + sp*0.32;
+      b.wake.scale.set(0.35+sp*0.55, 0.4+sp*0.85, 1);
+      b.wake.material.opacity = 0.02 + sp*0.13;
     }
 
     b.cool -= dt; b.heat = Math.max(0, b.heat - 22*dt);
