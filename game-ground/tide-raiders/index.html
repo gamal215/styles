@@ -55,6 +55,8 @@
   var renderer = new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
   renderer.setSize(W,H);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.85;
   document.getElementById('app').appendChild(renderer.domElement);
 
   // ---------- sky ----------
@@ -92,7 +94,7 @@
 
   // ---------- light ----------
   scene.add(new THREE.HemisphereLight(0xffc08a, 0x123040, 1.15));
-  var dir = new THREE.DirectionalLight(0xffc38a, 1.55); dir.position.set(-260,150,-460); scene.add(dir);
+  var dir = new THREE.DirectionalLight(0xffc38a, 1.35); dir.position.set(-260,150,-460); scene.add(dir);
   var fill = new THREE.DirectionalLight(0x3f7fd8, 0.5); fill.position.set(320,140,380); scene.add(fill);
   scene.add(new THREE.AmbientLight(0x53284a, 0.6));
 
@@ -100,7 +102,7 @@
   var SEG = 128, SIZE = 2600;
   var seaGeo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
   seaGeo.rotateX(-Math.PI/2);
-  var seaMat = new THREE.MeshStandardMaterial({color:0x147a86, roughness:0.46, metalness:0.18, flatShading:true});
+  var seaMat = new THREE.MeshStandardMaterial({color:0x147a86, roughness:0.68, metalness:0.06, flatShading:true});
   var sea = new THREE.Mesh(seaGeo, seaMat); scene.add(sea);
   var basePos = seaGeo.attributes.position.array.slice(0);
   function waveAt(x,z,t){
@@ -123,7 +125,7 @@
   function island(x,z,s){
     var g = new THREE.Group();
     var base = new THREE.Mesh(new THREE.ConeGeometry(24*s, 30*s, 7), rockMat); base.position.y = 10*s; g.add(base);
-    var cap = new THREE.Mesh(new THREE.CylinderGeometry(20*s, 23*s, 2.5*s, 7), sandMat); cap.position.y = 24*s; g.add(cap);
+    var cap = new THREE.Mesh(new THREE.CylinderGeometry(13*s, 17*s, 3*s, 7), sandMat); cap.position.y = 19*s; g.add(cap);
     for(var i=0;i<4;i++){
       var tr = new THREE.Mesh(new THREE.CylinderGeometry(0.6*s,1.1*s,16*s,5), rockMat);
       tr.position.set((Math.random()-0.5)*26*s, 32*s, (Math.random()-0.5)*26*s); g.add(tr);
