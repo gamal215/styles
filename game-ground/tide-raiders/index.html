@@ -60,22 +60,29 @@
   document.getElementById('app').appendChild(renderer.domElement);
 
   // ---------- sky ----------
-  function skyTexture(){
-    var c=document.createElement('canvas'); c.width=8; c.height=256;
-    var g=c.getContext('2d').createLinearGradient(0,0,0,256);
-    g.addColorStop(0.00,'#2a0b30');
-    g.addColorStop(0.24,'#4a1140');
-    g.addColorStop(0.28,'#8f1f52');
-    g.addColorStop(0.305,'#d64a48');
-    g.addColorStop(0.318,'#f07a34');
-    g.addColorStop(0.330,'#ffb552');
-    g.addColorStop(0.345,'#ffe08a');
-    g.addColorStop(0.40,'#2f0d38');
-    g.addColorStop(1.00,'#2a0b30');
-    var ctx=c.getContext('2d'); ctx.fillStyle=g; ctx.fillRect(0,0,8,256);
-    var t=new THREE.CanvasTexture(c); t.needsUpdate=true; return t;
-  }
-  var sky = new THREE.Mesh(new THREE.SphereGeometry(2600,32,20), new THREE.MeshBasicMaterial({map:skyTexture(), side:THREE.BackSide, fog:false}));
+  var skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite:false, fog:false,
+    uniforms:{
+      cTop:{value:new THREE.Color(0x3a0f38)},
+      cMid:{value:new THREE.Color(0xa82750)},
+      cHor:{value:new THREE.Color(0xffab52)},
+      cGlow:{value:new THREE.Color(0xffe6a0)}
+    },
+    vertexShader:'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader:[
+      'varying vec3 vP; uniform vec3 cTop; uniform vec3 cMid; uniform vec3 cHor; uniform vec3 cGlow;',
+      'void main(){',
+      '  vec3 d = normalize(vP);',
+      '  float y = max(d.y, 0.0);',
+      '  vec3 c = mix(cHor, cMid, smoothstep(0.0, 0.20, y));',
+      '  c = mix(c, cTop, smoothstep(0.16, 0.62, y));',
+      '  float s = pow(max(0.0, dot(d, normalize(vec3(-0.30, 0.07, -1.0)))), 6.0);',
+      '  c += cGlow * s * 0.55;',
+      '  gl_FragColor = vec4(c, 1.0);',
+      '}'
+    ].join('\n')
+  });
+  var sky = new THREE.Mesh(new THREE.SphereGeometry(2600,32,20), skyMat);
   scene.add(sky);
 
   // ---------- sun ----------
