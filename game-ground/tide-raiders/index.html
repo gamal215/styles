@@ -56,20 +56,22 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
   renderer.setSize(W,H);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.85;
+  renderer.toneMappingExposure = 1.05;
   document.getElementById('app').appendChild(renderer.domElement);
 
   // ---------- sky ----------
   function skyTexture(){
     var c=document.createElement('canvas'); c.width=8; c.height=256;
     var g=c.getContext('2d').createLinearGradient(0,0,0,256);
-    g.addColorStop(0.00,'#ffd873');
-    g.addColorStop(0.06,'#ffab48');
-    g.addColorStop(0.12,'#e8593c');
-    g.addColorStop(0.20,'#b02a4f');
-    g.addColorStop(0.30,'#7a1c47');
-    g.addColorStop(0.55,'#541442');
-    g.addColorStop(1.00,'#3a0f38');
+    g.addColorStop(0.00,'#2a0b30');
+    g.addColorStop(0.24,'#4a1140');
+    g.addColorStop(0.28,'#8f1f52');
+    g.addColorStop(0.305,'#d64a48');
+    g.addColorStop(0.318,'#f07a34');
+    g.addColorStop(0.330,'#ffb552');
+    g.addColorStop(0.345,'#ffe08a');
+    g.addColorStop(0.40,'#2f0d38');
+    g.addColorStop(1.00,'#2a0b30');
     var ctx=c.getContext('2d'); ctx.fillStyle=g; ctx.fillRect(0,0,8,256);
     var t=new THREE.CanvasTexture(c); t.needsUpdate=true; return t;
   }
