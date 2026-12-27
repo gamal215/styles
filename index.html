@@ -267,12 +267,22 @@
 .s94 h2{color:#27160B}.s94 .src,.s94 .meta{color:#4A3A18}.s94 .sw{padding-top:0}
 .s95{padding:0;background:#E4C060;border:2px solid #27160B;border-radius:0}
 .s95 h2{color:#27160B}.s95 .src,.s95 .meta{color:#4A3A18}.s95 .sw{padding-top:0}
+
+/* search bar — تصفية الستايلات */
+.ctl{display:flex;gap:10px;align-items:center;margin:16px 0 4px;flex-wrap:wrap}
+.ctl input{flex:1 1 260px;max-width:460px;background:#151619;border:1px solid #2E2D2C;border-radius:10px;color:#fff;padding:10px 14px;font:13px Tahoma,'Segoe UI',Arial,sans-serif;outline:none}
+.ctl input:focus{border-color:#D3FD37;box-shadow:0 0 0 2px rgba(211,253,55,.12)}
+.ctl input::placeholder{color:#5d6053}
+.ctl .qn{color:#8b8f7d;font-size:12px;direction:rtl}
+.ctl .qn.empty{color:#D3FD37}
 </style>
 </head>
 <body>
 <h1>مكتبة الستايلات <span class="badge">مقارنة</span></h1>
 <div class="sub">نفس المشهد بالظبط — سما، تلال، بيت، شجرة، أرضية، شخص، ومصدر نور واحد — مرسوم بنفس الهندسة في كل ستايل. الستايلات خيارات متساوية للمقارنة والاختيار، مفيش ستايل افتراضي مفروض.</div>
 <div style="margin-top:14px"><a href="./display-rules.html" style="display:inline-block;background:#D3FD37;color:#121114;font-weight:700;font-size:13px;padding:8px 16px;border-radius:99px;text-decoration:none">قواعد العرض — اقرأها قبل أول شاشة ↗</a></div>
+
+<div class="ctl"><input id="q" type="search" autocomplete="off" placeholder="دوّر على ستايل: اسم، لون، مصدر، أو كلمة في القواعد"><span class="qn" id="qn"></span></div>
 <div class="grid" id="grid"></div>
 <section class="deep" id="uisec">
   <h2>واجهات / UI — مش ستايلات رسم</h2>
@@ -8486,6 +8496,35 @@ function drawGameGround(cv,opt){
 
 <!-- © notice -->
 <div id="copyright" style="text-align:center;font:11px/1.6 system-ui,-apple-system,sans-serif;color:#6b6257;padding:10px 8px 14px"><span dir="ltr" style="unicode-bidi:isolate;display:inline-flex;gap:.32em">©<span>جمال أيمن</span><span>2026</span></span></div>
+
+<script>
+(function(){
+  function boot(){
+    var cells=[].slice.call(document.querySelectorAll(".cell"));
+    var q=document.getElementById("q"), n=document.getElementById("qn");
+    if(!q||!n||cells.length<10){ return setTimeout(boot,300); }
+    var total=cells.length;
+    n.textContent=total+" ستايل";
+    function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ");}
+    var idx=cells.map(function(c){return {el:c,txt:norm(c.textContent)};});
+    var t=null;
+    function apply(){
+      var v=norm(q.value.trim()), shown=0;
+      idx.forEach(function(o){
+        var ok=!v||o.txt.indexOf(v)>=0;
+        o.el.style.display=ok?"":"none";
+        if(ok)shown++;
+      });
+      if(!v){n.className="qn";n.textContent=total+" ستايل";}
+      else if(shown===0){n.className="qn empty";n.textContent="مفيش نتايج";}
+      else {n.className="qn";n.textContent=shown+" من "+total+" ستايل";}
+    }
+    q.addEventListener("input",function(){clearTimeout(t);t=setTimeout(apply,120);});
+    q.addEventListener("keydown",function(e){if(e.key==="Escape"){q.value="";apply();}});
+  }
+  boot();
+})();
+</script>
 <script src="cat.js" defer></script>
 
 
