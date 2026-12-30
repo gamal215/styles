@@ -8293,6 +8293,71 @@ function drawCatCursor(cv){
 
 const NEW_SHELL={ "cozy-melancholy":1, "ghibli-food-asmr":1, "anan-dusk":1, "aurora-meadow":1, "aegis-skyline":1, "cinder-omega":1 };
 EXTRA.forEach(x=>{STYLES.push({id:x.id,name:x.name,meta:x.meta,src:x.src,sw:x.sw,shell:(NEW_SHELL[x.id]?x.shell:undefined),draw:x.draw?(cv)=>x.draw(cv):(cv)=>x.o.d2?draw2(cv,x.o.d2):styleDraw(cv,x.o)})});
+
+/* ===== #139 — مسطرة وخُرَز — من فيديو أرسله جمال ٣٠ ديسمبر ٢٠٢٦ ===== */
+function drawRaqma(cv){
+  const g=cv.getContext("2d"), W2=cv.width, H2=cv.height;
+  const NAVY1="#27335B", NAVY2="#445884", SAND="#CAAA73", SAND2="#CDBE9E",
+        BRASS="#BE9254", BRASS2="#E8C68A", LEATHER="#875B37", PAPER="#EFE2C6", INK="#1C2240";
+  const bg=g.createLinearGradient(0,0,0,H2); bg.addColorStop(0,NAVY1); bg.addColorStop(1,NAVY2);
+  g.fillStyle=bg; g.fillRect(0,0,W2,H2);
+  g.save(); g.globalAlpha=.13; g.strokeStyle="#8FA8D8"; g.lineWidth=1.4;
+  for(let x=-H2;x<W2+H2;x+=6){ g.beginPath(); g.moveTo(x,0); g.lineTo(x-H2,H2); g.stroke(); }
+  g.restore();
+  const px=W2*0.60;
+  const sg=g.createLinearGradient(px,0,W2,H2); sg.addColorStop(0,SAND); sg.addColorStop(1,SAND2);
+  g.fillStyle=sg; g.fillRect(px,0,W2-px,H2);
+  g.save(); g.beginPath(); g.rect(px,0,W2-px,H2); g.clip();
+  g.strokeStyle="rgba(247,238,214,.42)"; g.lineWidth=1.6;
+  for(let yy=18;yy<H2;yy+=46){ for(let xx=px+16;xx<W2;xx+=46){
+    for(let a=0;a<8;a++){ const r=a*Math.PI/4;
+      g.beginPath(); g.moveTo(xx,yy); g.lineTo(xx+Math.cos(r)*11, yy+Math.sin(r)*11); g.stroke(); }
+  }}
+  g.restore();
+  g.strokeStyle="rgba(232,198,138,.95)"; g.lineWidth=2.4;
+  for(let yy=0;yy<H2;yy+=13){ g.beginPath(); g.moveTo(px-5,yy); g.lineTo(px+5,yy+6.5); g.lineTo(px-5,yy+13); g.stroke(); }
+  g.strokeStyle="rgba(50,34,20,.5)"; g.lineWidth=1.6; g.beginPath(); g.moveTo(px,0); g.lineTo(px,H2); g.stroke();
+  const cx=W2*0.30, cy=H2*0.62, R=86;
+  g.fillStyle=SAND; g.beginPath(); g.arc(cx,cy,R-10,0,Math.PI*2); g.fill();
+  g.strokeStyle=BRASS2; g.lineWidth=5; g.stroke();
+  g.strokeStyle="rgba(170,128,74,.75)"; g.lineWidth=1.6; g.beginPath(); g.arc(cx,cy,R-18,0,Math.PI*2); g.stroke();
+  const cols=[BRASS2,"#2E7D6E","#C9535F"];
+  for(let i=0;i<16;i++){ const a=-Math.PI/2+i*Math.PI*2/16;
+    const bx=cx+Math.cos(a)*R, by=cy+Math.sin(a)*R;
+    g.fillStyle=cols[i%3]; g.beginPath(); g.arc(bx,by,7,0,Math.PI*2); g.fill();
+    g.strokeStyle="rgba(26,30,52,.85)"; g.lineWidth=1.5; g.stroke();
+    g.fillStyle="rgba(255,255,255,.45)"; g.beginPath(); g.arc(bx-2,by-2.5,2,0,Math.PI*2); g.fill();
+  }
+  g.textAlign="center"; g.textBaseline="middle";
+  g.font="bold 30px 'Noto Naskh Arabic','Segoe UI',serif";
+  g.strokeStyle="#7A4A24"; g.lineWidth=4; g.strokeText("رَحْمَة",cx,cy+1);
+  g.fillStyle="#FFF8E8"; g.fillText("رَحْمَة",cx,cy+1);
+  const rh=34, ry=14;
+  g.fillStyle=BRASS; g.fillRect(0,ry,W2,rh);
+  g.fillStyle=BRASS2; g.fillRect(0,ry+3,W2,rh-6);
+  g.fillStyle="rgba(120,80,40,.85)";
+  for(let x=6;x<W2;x+=22){ g.fillRect(x,ry+3,2,10); }
+  g.font="bold 13px 'Noto Naskh Arabic',serif"; g.fillStyle="#5C3A1C";
+  const ar="٠١٢٣٤٥٦٧٨٩";
+  for(let i=0,x=18;x<W2;x+=44,i++){ g.fillText(ar[i%10],x,ry+rh-9); }
+  g.strokeStyle="rgba(150,110,60,.9)"; g.lineWidth=2; g.strokeRect(0,ry,W2,rh);
+  const lw=170, lh=50, lx=px+14, ly=76;
+  g.fillStyle=LEATHER;
+  if(g.roundRect){ g.beginPath(); g.roundRect(lx,ly,lw,lh,9); g.fill(); } else { g.fillRect(lx,ly,lw,lh); }
+  g.strokeStyle="rgba(94,60,34,.95)"; g.lineWidth=2; g.stroke();
+  g.strokeStyle="rgba(222,190,140,.9)"; g.lineWidth=1.4;
+  g.setLineDash([5,4]); g.strokeRect(lx+5,ly+5,lw-10,lh-10); g.setLineDash([]);
+  g.fillStyle="#FFFAEE"; g.font="bold 26px 'Noto Naskh Arabic',serif";
+  g.fillText("الرَّحْمَة", lx+lw/2, ly+lh/2+2);
+  const pw=118, ph=32, pxx=px+40, pyy=ly+lh+16;
+  g.fillStyle=PAPER;
+  if(g.roundRect){ g.beginPath(); g.roundRect(pxx,pyy,pw,ph,5); g.fill(); } else { g.fillRect(pxx,pyy,pw,ph); }
+  g.strokeStyle="rgba(200,186,158,.95)"; g.lineWidth=1.6; g.stroke();
+  g.fillStyle=INK; g.font="bold 17px system-ui,-apple-system,sans-serif";
+  g.fillText("Mercy", pxx+pw/2, pyy+ph/2+1);
+}
+
+STYLES.push({id:"raqma-ruler-beads",name:"مسطرة وخُرَز (Ruler & Beads) — ⁦#139⁩",src:"من فيديو أرسله جمال على تليجرام ٣٠ ديسمبر ٢٠٢٦ — ١٦ ثانية، ⁦720×1280⁩؛ المصدر مش معروف (مفيش واترمارك ولا ميتاداتا).",meta:"جوخ كحلي ⁦#27335B⁩/⁦#445884⁩ + رمل ⁦#CAAA73⁩/⁦#CDBE9E⁩ + نحاس ⁦#BE9254⁩/⁦#E8C68A⁩ + جلد ⁦#875B37⁩. مسطرة خشب بأرقام هندية فوق = شريط تقدّم، حلقة مسبحة (دهبي/أخضر/وردي) بتنوّر بالتدريج، لوحة جلد بغُرز للعربي وبلاطة ورق كريمي للإنجليزي تحتها، خياطة متعرّجة بتفصل الكحلي عن الرمل، المشهد ٤ ثواني.",sw:["#27335B","#445884","#CAAA73","#CDBE9E","#BE9254","#875B37"],draw:(cv)=>drawRaqma(cv)});
 STYLES.forEach(s=>{
   const d=document.createElement("div");d.className="cell "+(s.shell||("v"+(STYLES.indexOf(s)%4)))+(s.todo?" todo":"");
   const h=document.createElement("h2");h.textContent=s.name;
